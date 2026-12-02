@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 8.1.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/blog/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/blog/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/blog/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/blog/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/blog/css/main.css">
+
+
+<link rel="stylesheet" href="/blog/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"dslztx.github.io","root":"/blog/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="HTTP&#x2F;3于2022年正式定稿（RFC9114），是目前最新的HTTP官方标准协议，传输层抛弃TCP协议，改为基于QUIC协议，针对性解决HTTP&#x2F;2的遗留短板，是当下高性能网络的首选协议。 一、选用的传输层协议选用的传输层协议：QUIC协议。 QUIC协议简单介绍（详细介绍见专门的博文）：  QUIC协议基于UDP协议，自己在UDP之上实现可靠性、重传、拥塞控制 如同TCP">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HTTP#3协议">
+<meta property="og:url" content="https://dslztx.github.io/blog/2026/07/12/HTTP-3/index.html">
+<meta property="og:site_name" content="dslztx">
+<meta property="og:description" content="HTTP&#x2F;3于2022年正式定稿（RFC9114），是目前最新的HTTP官方标准协议，传输层抛弃TCP协议，改为基于QUIC协议，针对性解决HTTP&#x2F;2的遗留短板，是当下高性能网络的首选协议。 一、选用的传输层协议选用的传输层协议：QUIC协议。 QUIC协议简单介绍（详细介绍见专门的博文）：  QUIC协议基于UDP协议，自己在UDP之上实现可靠性、重传、拥塞控制 如同TCP">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.dslztx.top/imgs/20260712-1-1.svg">
+<meta property="og:image" content="https://blog.dslztx.top/imgs/20260712-1-2.svg">
+<meta property="og:image" content="https://blog.dslztx.top/imgs/20260712-1-3.svg">
+<meta property="article:published_time" content="2026-07-12T09:12:35.000Z">
+<meta property="article:modified_time" content="2026-12-02T10:00:46.539Z">
+<meta property="article:author" content="dslztx">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.dslztx.top/imgs/20260712-1-1.svg">
+
+<link rel="canonical" href="https://dslztx.github.io/blog/2026/07/12/HTTP-3/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>HTTP#3协议 | dslztx</title>
+  
+
+
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?49fef4ace861beab604aeacea5240e39";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/blog/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">dslztx</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/blog/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/blog/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/blog/categories/" rel="section"><i class="fa fa-th fa-fw"></i>专题</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://dslztx.github.io/blog/2026/07/12/HTTP-3/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/blog/images/head.png">
+      <meta itemprop="name" content="dslztx">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="dslztx">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          HTTP#3协议
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-07-12 17:12:35" itemprop="dateCreated datePublished" datetime="2026-07-12T17:12:35+08:00">2026-07-12</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-02 18:00:46" itemprop="dateModified" datetime="2026-12-02T18:00:46+08:00">2026-12-02</time>
+              </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">专题于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/blog/categories/%E7%BD%91%E7%BB%9C%E5%8E%9F%E7%90%86/" itemprop="url" rel="index"><span itemprop="name">网络原理</span></a>
+                </span>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus：</span>
+    
+    <a title="disqus" href="/blog/2026/07/12/HTTP-3/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2026/07/12/HTTP-3/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>HTTP&#x2F;3于2022年正式定稿（RFC9114），是目前最新的HTTP官方标准协议，传输层抛弃TCP协议，改为基于QUIC协议，针对性解决HTTP&#x2F;2的遗留短板，是当下高性能网络的首选协议。</p>
+<h2 id="一、选用的传输层协议"><a href="#一、选用的传输层协议" class="headerlink" title="一、选用的传输层协议"></a><strong>一、选用的传输层协议</strong></h2><p>选用的传输层协议：QUIC协议。</p>
+<p>QUIC协议简单介绍（详细介绍见专门的博文）：</p>
+<ul>
+<li>QUIC协议基于UDP协议，自己在UDP之上实现可靠性、重传、拥塞控制</li>
+<li>如同TCP，使用QUIC之前，须建立一条QUIC连接</li>
+<li>QUIC原生支持流（Stream）机制，即在一条QUIC连接上可以同时建立多条流。QUIC流分为4种，通过QUIC报文流序号（Stream ID）最低2比特进行区分，详细见表1</li>
+<li>队头阻塞发生影响范围优化：TCP发生队头阻塞影响范围是整条TCP连接；QUIC发生队头阻塞影响范围是QUIC连接的特定流，其他流不受影响</li>
+</ul>
+<p>表1</p>
+<table>
+<thead>
+<tr>
+<th>流序号次低1比特</th>
+<th>流序号最低1比特</th>
+<th>发起方</th>
+<th>QUIC流类型</th>
+<th>流序号偶数&#x2F;奇数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>客户端</td>
+<td>双向流(Bidirectional Stream)</td>
+<td>流序号为偶数</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>服务器</td>
+<td>双向流(Bidirectional Stream)</td>
+<td>流序号为奇数</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>客户端</td>
+<td>单向流(Unidirectional Stream)</td>
+<td>流序号为偶数</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>服务器</td>
+<td>单向流(Unidirectional Stream)</td>
+<td>流序号为奇数</td>
+</tr>
+</tbody></table>
+<h2 id="二、报文格式"><a href="#二、报文格式" class="headerlink" title="二、报文格式"></a><strong>二、报文格式</strong></h2><p>首先介绍“连接”、“流”和“帧”三层模型：</p>
+<ol>
+<li>HTTP&#x2F;3连接：所有数据都在HTTP&#x2F;3连接上传输，HTTP&#x2F;3连接底层是QUIC连接</li>
+<li>HTTP&#x2F;3流：HTTP&#x2F;3连接内的逻辑通道，所有数据都在HTTP&#x2F;3流上传输，不同流序号的流互相独立，分类见表2，HTTP&#x2F;3流底层是QUIC流</li>
+<li>4类数据：<ul>
+<li>流类型字节</li>
+<li>PUSH_ID</li>
+<li>QPACK指令序列</li>
+<li>HTTP&#x2F;3帧</li>
+</ul>
+</li>
+</ol>
+<p>表2</p>
+<table>
+<thead>
+<tr>
+<th>HTTP&#x2F;3流</th>
+<th>作用</th>
+<th>所基于QUIC流</th>
+<th>流类型字节（流首字节）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>业务请求流&lt;双向-客户端发起&gt;</code></td>
+<td>承载业务请求和响应数据</td>
+<td>客户端发起的双向流</td>
+<td>无需流类型字节</td>
+</tr>
+<tr>
+<td><code>控制流&lt;单向-客户端发起&gt;</code></td>
+<td>承载控制数据</td>
+<td>客户端发起的单向流</td>
+<td><code>0x00</code></td>
+</tr>
+<tr>
+<td><code>控制流&lt;单向-服务器发起&gt;</code></td>
+<td>承载控制数据</td>
+<td>服务器发起的单向流</td>
+<td><code>0x00</code></td>
+</tr>
+<tr>
+<td><code>QPACK指令编码流&lt;单向-客户端发起&gt;</code></td>
+<td>承载QPACK指令编码数据</td>
+<td>客户端发起的单向流</td>
+<td><code>0x02</code></td>
+</tr>
+<tr>
+<td><code>QPACK指令编码流&lt;单向-服务器发起&gt;</code></td>
+<td>承载QPACK指令编码数据</td>
+<td>服务器发起的单向流</td>
+<td><code>0x02</code></td>
+</tr>
+<tr>
+<td><code>QPACK指令解码流&lt;单向-客户端发起&gt;</code></td>
+<td>承载QPACK指令解码数据</td>
+<td>客户端发起的单向流</td>
+<td><code>0x03</code></td>
+</tr>
+<tr>
+<td><code>QPACK指令解码流&lt;单向-服务器发起&gt;</code></td>
+<td>承载QPACK指令解码数据</td>
+<td>服务器发起的单向流</td>
+<td><code>0x03</code></td>
+</tr>
+<tr>
+<td><code>服务器推送流&lt;单向-服务器发起&gt;</code></td>
+<td>承载服务器主动向客户端推送的数据</td>
+<td>服务器发起的单向流</td>
+<td><code>0x01</code></td>
+</tr>
+</tbody></table>
+<h3 id="2-1、流类型字节"><a href="#2-1、流类型字节" class="headerlink" title="2.1、流类型字节"></a><strong>2.1、流类型字节</strong></h3><p>HTTP&#x2F;3流基于QUIC流，使用流类型字节（流首字节）区分“使用相同类型QUIC流”的不同类型HTTP&#x2F;3流，当不存在使用冲突时可不用流类型字节。<br>流类型字节值见表2。</p>
+<h3 id="2-2、PUSH-ID"><a href="#2-2、PUSH-ID" class="headerlink" title="2.2、PUSH_ID"></a><strong>2.2、PUSH_ID</strong></h3><p>在服务器推送事务中，<code>服务器推送流&lt;单向-服务器发起&gt;</code>第二字节（首字节是流类型字节<code>0x01</code>）开始是<code>PUSH_ID</code>对应的字节流（<code>PUSH_ID</code>长度变长，具体长度根据其首字节最高两位进行自描述），以标识本次推送归属的推送事务。<br>详细见“3.5、服务器推送事务”。</p>
+<h3 id="2-3、QPACK指令序列"><a href="#2-3、QPACK指令序列" class="headerlink" title="2.3、QPACK指令序列"></a><strong>2.3、QPACK指令序列</strong></h3><p>QPACK是用于压缩HTTP头部减少传输体积的技术方案，相较于HTTP&#x2F;2中的HPACK技术方案，QPACK解决了HPACK在HTTP&#x2F;3场景存在的队头阻塞问题（细节此文不展开）。<br>QPACK主要涉及到静态表、动态表和Huffman编码。</p>
+<p>为安全同步客户端和服务器之间的动态表，且考虑到HTTP头部双向传输引致动态表被双向需要，设计动态表同步方案：</p>
+<ul>
+<li>对于&lt;客户端，服务器&gt;向动态表A，建立<code>QPACK指令编码流&lt;单向-客户端发起&gt;</code>和<code>QPACK指令解码流&lt;单向-服务器发起&gt;</code>两条流：<ul>
+<li><code>QPACK指令编码流&lt;单向-客户端发起&gt;</code>：传输QPACK指令编码序列，通知对动态表A的更新</li>
+<li><code>QPACK指令解码流&lt;单向-服务器发起&gt;</code>：传输QPACK指令解码序列，确认对动态表A的更新</li>
+</ul>
+</li>
+<li>对于&lt;服务器，客户端&gt;向动态表B，建立<code>QPACK指令编码流&lt;单向-服务器发起&gt;</code>和<code>QPACK指令解码流&lt;单向-客户端发起&gt;</code>两条流：<ul>
+<li><code>QPACK指令编码流&lt;单向-服务器发起&gt;</code>：传输QPACK指令编码序列，通知对动态表B的更新</li>
+<li><code>QPACK指令解码流&lt;单向-客户端发起&gt;</code>：传输QPACK指令解码序列，确认对动态表B的更新</li>
+</ul>
+</li>
+</ul>
+<h4 id="2-3-1、QPACK指令编码序列"><a href="#2-3-1、QPACK指令编码序列" class="headerlink" title="2.3.1、QPACK指令编码序列"></a><strong>2.3.1、QPACK指令编码序列</strong></h4><table>
+<thead>
+<tr>
+<th>指令序列类型</th>
+<th>首比特模式</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Insert With Name Reference</td>
+<td><code>1</code>（即首字节形如<code>1xxxxxxx</code>）</td>
+<td>引用静态或动态表，添加新条目</td>
+</tr>
+<tr>
+<td>Insert With Literal Name</td>
+<td><code>01</code>（即首字节形如<code>01xxxxxx</code>）</td>
+<td>直接提供名称和值，添加新条目</td>
+</tr>
+<tr>
+<td>Duplicate</td>
+<td><code>000</code>（即首字节形如<code>000xxxxx</code>）</td>
+<td>复制动态表中已有条目</td>
+</tr>
+<tr>
+<td>Set Dynamic Table Capacity</td>
+<td><code>001</code>（即首字节形如<code>001xxxxx</code>）</td>
+<td>调整动态表的最大容量</td>
+</tr>
+</tbody></table>
+<h4 id="2-3-2、QPACK指令解码序列"><a href="#2-3-2、QPACK指令解码序列" class="headerlink" title="2.3.2、QPACK指令解码序列"></a><strong>2.3.2、QPACK指令解码序列</strong></h4><table>
+<thead>
+<tr>
+<th>指令序列类型</th>
+<th>首比特模式</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Section Acknowledgment</td>
+<td><code>1</code>（即首字节形如<code>1xxxxxxx</code>）</td>
+<td>通知编码器某个流已成功解码，所涉及动态表条目引用计数可减1，以便后续该动态表条目可以顺利被驱逐</td>
+</tr>
+<tr>
+<td>Stream Cancellation</td>
+<td><code>01</code>（即首字节形如<code>01xxxxxx</code>）</td>
+<td>通知编码器某个流已重置或放弃，所涉及动态表条目引用计数可减1，以便后续该动态表条目可以顺利被驱逐</td>
+</tr>
+<tr>
+<td>Insert Count Increment</td>
+<td><code>00</code>（即首字节形如<code>00xxxxxx</code>）</td>
+<td>告知已处理动态表插入数量</td>
+</tr>
+</tbody></table>
+<h3 id="2-4、HTTP-3帧格式"><a href="#2-4、HTTP-3帧格式" class="headerlink" title="2.4、HTTP&#x2F;3帧格式"></a><strong>2.4、HTTP&#x2F;3帧格式</strong></h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">+------------------+------------------+--------------------------+</span><br><span class="line">|  Frame Type      |  Length          |     Frame Payload        |</span><br><span class="line">+------------------+------------------+--------------------------+</span><br></pre></td></tr></table></figure>
+
+<p>字段说明：</p>
+<ul>
+<li><code>Frame Type</code>：表示帧类型，变长整数，1‑8字节，具体长度根据其首字节最高两位进行自描述</li>
+<li><code>Length</code>：表示后面Payload的字节长度，变长整数，1‑8字节，具体长度根据其首字节最高两位进行自描述</li>
+<li><code>Payload</code>：该帧的有效载荷，随帧类型变化</li>
+</ul>
+<p>至成文时间，HTTP&#x2F;3所有帧如表3。</p>
+<p>表3</p>
+<table>
+<thead>
+<tr>
+<th>帧类型值</th>
+<th>帧名称</th>
+<th>作用</th>
+<th>帧方向</th>
+<th>帧类别</th>
+<th>允许在什么HTTP&#x2F;3流发送</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0x00</td>
+<td>DATA</td>
+<td>传输HTTP请求或者响应的负载数据</td>
+<td>双向</td>
+<td>业务帧</td>
+<td><code>业务请求流&lt;双向-客户端发起&gt;</code></td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>HEADERS</td>
+<td>传输QPACK压缩后的HTTP头部</td>
+<td>双向</td>
+<td>业务帧</td>
+<td><code>业务请求流&lt;双向-客户端发起&gt;</code></td>
+</tr>
+<tr>
+<td>0x03</td>
+<td>CANCEL_PUSH</td>
+<td>用于取消本次服务器推送</td>
+<td>单向：客户端-&gt;服务器</td>
+<td>控制帧</td>
+<td><code>控制流&lt;单向-客户端发起&gt;</code></td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>SETTINGS</td>
+<td>连接级配置协商数据，HTTP&#x2F;3连接建立第一件事必须发SETTINGS帧</td>
+<td>双向</td>
+<td>控制帧</td>
+<td><code>控制流&lt;单向-客户端发起&gt;</code>、<code>控制流&lt;单向-服务器发起&gt;</code></td>
+</tr>
+<tr>
+<td>0x05</td>
+<td>PUSH_PROMISE</td>
+<td>传输本次服务器推送的<code>Push ID</code>和<code>欲推送资源的等价HTTP头部（即欲推送资源是该等价HTTP头部的响应内容，跟HEADERS格式一致）</code></td>
+<td>单向：服务器-&gt;客户端</td>
+<td>业务帧</td>
+<td><code>业务请求流&lt;双向-客户端发起&gt;</code></td>
+</tr>
+<tr>
+<td>0x07</td>
+<td>GOAWAY</td>
+<td>优雅关闭连接，告知停止新建请求</td>
+<td>双向</td>
+<td>控制帧</td>
+<td><code>控制流&lt;单向-客户端发起&gt;</code>、<code>控制流&lt;单向-服务器发起&gt;</code></td>
+</tr>
+<tr>
+<td>0x0c</td>
+<td>ORIGIN</td>
+<td>告知客户端当前连接可以代表哪些源，用于连接合并</td>
+<td>单向：服务器-&gt;客户端</td>
+<td>控制帧</td>
+<td><code>控制流&lt;单向-服务器发起&gt;</code></td>
+</tr>
+<tr>
+<td>0x0d</td>
+<td>MAX_PUSH_ID</td>
+<td>限制服务器推送的<code>PUSH_ID</code>最大值</td>
+<td>单向：客户端-&gt;服务器</td>
+<td>控制帧</td>
+<td><code>控制流&lt;单向-客户端发起&gt;</code></td>
+</tr>
+<tr>
+<td>0xf0700-0xf0701</td>
+<td>PRIORITY_UPDATE</td>
+<td>用于更新请求响应优先级</td>
+<td>单向：客户端-&gt;服务器</td>
+<td>控制帧</td>
+<td><code>控制流&lt;单向-客户端发起&gt;</code></td>
+</tr>
+</tbody></table>
+<h2 id="三、HTTP事务"><a href="#三、HTTP事务" class="headerlink" title="三、HTTP事务"></a><strong>三、HTTP事务</strong></h2><p>HTTP事务有：</p>
+<ul>
+<li>业务事务</li>
+<li>控制事务</li>
+<li>QPACK指令编码事务</li>
+<li>QPACK指令解码事务</li>
+<li>服务器推送事务</li>
+</ul>
+<h3 id="3-1、业务事务"><a href="#3-1、业务事务" class="headerlink" title="3.1、业务事务"></a><strong>3.1、业务事务</strong></h3><ol>
+<li>内容：客户端发起请求（由<code>HEADERS帧</code>和<code>DATA帧</code>构成），服务器进行响应（由<code>HEADERS帧</code>和<code>DATA帧</code>构成），服务器推送<code>PUSH_PROMISE帧</code></li>
+<li>生命周期：交谈级</li>
+<li>传输载体：<code>传输载体生命周期要求大于等于业务事务 + 内部请求响应关联通过“有序发送接收”实现 + 为简单健壮设计故 -&gt; 最终要求传输载体生命周期须跟该事务一致都为交谈级</code>，最后选用<code>业务请求流&lt;双向-客户端发起&gt;</code>方案，即：<code>业务请求流&lt;双向-客户端发起&gt;</code>上载且只承载一个业务事务，伴随该事务结束该流关闭</li>
+<li>请求响应关联<ul>
+<li>内部：业务请求有序发送接收，服务器推送<code>PUSH_PROMISE帧</code>无需响应</li>
+<li><code>业务事务</code>之间：不同流（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+<li><code>业务事务</code>与其他事务之间：不同流（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+</ul>
+</li>
+</ol>
+<p>性能：</p>
+<ol>
+<li>客户端服务器会话有N个业务事务，一条HTTP&#x2F;3连接可承接N条<code>业务请求流&lt;双向-客户端发起&gt;</code>，因此只需要一条HTTP&#x2F;3连接（流序号单调递增，当超出上限，新建立一条HTTP&#x2F;3连接），为高可用实际常为2条HTTP&#x2F;3连接，最终：会话最多HTTP&#x2F;3连接数量 &#x3D; 1-2条</li>
+<li>单次业务事务RT &#x3D; 单次业务事务本身RT + 0（绝大多数情形）&#x2F;HTTP&#x2F;3连接建立RT（极少数情形，比如“流序号耗尽新建HTTP&#x2F;3连接”，“原HTTP&#x2F;3连接故障中断”）</li>
+</ol>
+<h3 id="3-2、控制事务"><a href="#3-2、控制事务" class="headerlink" title="3.2、控制事务"></a><strong>3.2、控制事务</strong></h3><p>分为“客户端单向”和“服务器单向”两类。</p>
+<h4 id="3-2-1、客户端单向控制事务"><a href="#3-2-1、客户端单向控制事务" class="headerlink" title="3.2.1、客户端单向控制事务"></a><strong>3.2.1、客户端单向控制事务</strong></h4><ol>
+<li>内容：客户端单向向服务器发送一系列控制帧，包括<code>CANCEL_PUSH帧</code>、<code>SETTINGS帧</code>、<code>GOAWAY帧</code>、<code>MAX_PUSH_ID帧</code>、<code>PRIORITY_UPDATE帧</code></li>
+<li>生命周期：连接级</li>
+<li>传输载体：<code>传输载体生命周期要求大于等于客户端单向控制事务 + 该事务生命周期为连接级 -&gt; 最终要求传输载体生命周期须跟该事务一致都为连接级</code>，最后选用<code>控制流&lt;单向-客户端发起&gt;</code>方案，即：<code>控制流&lt;单向-客户端发起&gt;</code>上载且只承载一个客户端单向控制事务，伴随该事务结束该流关闭</li>
+<li>请求响应关联<ul>
+<li>内部：单向无需响应</li>
+<li><code>客户端单向控制事务</code>之间：单HTTP&#x2F;3连接只有1个<code>控制流&lt;单向-客户端发起&gt;</code>（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+<li><code>客户端单向控制事务</code>与其他事务之间：不同流（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+</ul>
+</li>
+</ol>
+<p>性能：</p>
+<ol>
+<li>客户端服务器会话中<code>客户端单向控制事务</code>数量不似<code>业务事务</code>为主动型，而为被动型——1条HTTP&#x2F;3连接1个事务：在“3.1、业务事务”小结可知，会话实际建立2条HTTP&#x2F;3连接，HTTP&#x2F;3连接一建立就建立<code>控制流&lt;单向-客户端发起&gt;</code>，开启<code>客户端单向控制事务</code></li>
+<li>控制事务RT不影响业务事务RT</li>
+</ol>
+<h4 id="3-2-2、服务器单向控制事务"><a href="#3-2-2、服务器单向控制事务" class="headerlink" title="3.2.2、服务器单向控制事务"></a><strong>3.2.2、服务器单向控制事务</strong></h4><ol>
+<li>内容：服务器单向向客户端发送一系列控制帧，包括<code>SETTINGS帧</code>、<code>GOAWAY帧</code>、<code>ORIGIN帧</code></li>
+<li>生命周期：连接级</li>
+<li>传输载体：<code>传输载体生命周期要求大于等于服务器单向控制事务 + 该事务生命周期为连接级 -&gt; 最终要求传输载体生命周期须跟该事务一致都为连接级</code>，最后选用<code>控制流&lt;单向-服务器发起&gt;</code>方案，即：<code>控制流&lt;单向-服务器发起&gt;</code>上载且只承载一个服务器单向控制事务，伴随该事务结束该流关闭</li>
+<li>请求响应关联<ul>
+<li>内部：单向无需响应</li>
+<li><code>服务器单向控制事务</code>之间：单HTTP&#x2F;3连接只有1个<code>控制流&lt;单向-服务器发起&gt;</code>（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+<li><code>服务器单向控制事务</code>与其他事务之间：不同流（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+</ul>
+</li>
+</ol>
+<p>性能：</p>
+<ol>
+<li>客户端服务器会话中<code>服务器单向控制事务</code>数量不似<code>业务事务</code>为主动型，而为被动型——1条HTTP&#x2F;3连接1个事务：在“3.1、业务事务”小结可知，会话实际建立2条HTTP&#x2F;3连接，HTTP&#x2F;3连接一建立就建立<code>控制流&lt;单向-服务器发起&gt;</code>，开启<code>服务器单向控制事务</code></li>
+<li>控制事务RT不影响业务事务RT</li>
+</ol>
+<h3 id="3-3、QPACK指令编码事务"><a href="#3-3、QPACK指令编码事务" class="headerlink" title="3.3、QPACK指令编码事务"></a><strong>3.3、QPACK指令编码事务</strong></h3><p>分为“客户端单向”和“服务器单向”两类。</p>
+<h4 id="3-3-1、客户端单向QPACK指令编码事务"><a href="#3-3-1、客户端单向QPACK指令编码事务" class="headerlink" title="3.3.1、客户端单向QPACK指令编码事务"></a><strong>3.3.1、客户端单向QPACK指令编码事务</strong></h4><ol>
+<li>内容：客户端单向向服务器传输QPACK指令编码序列</li>
+<li>生命周期：连接级</li>
+<li>传输载体：<code>传输载体生命周期要求大于等于客户端单向QPACK指令编码事务 + 该事务生命周期为连接级 -&gt; 最终要求传输载体生命周期须跟该事务一致都为连接级</code>，最后选用<code>QPACK指令编码流&lt;单向-客户端发起&gt;</code>方案，即：<code>QPACK指令编码流&lt;单向-客户端发起&gt;</code>上载且只承载一个客户端单向QPACK指令编码事务，伴随该事务结束该流结束</li>
+<li>请求响应关联<ul>
+<li>内部：单向无需响应</li>
+<li><code>客户端单向QPACK指令编码事务</code>之间：单HTTP&#x2F;3连接只有1个<code>QPACK指令编码流&lt;单向-客户读发起&gt;</code>（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+<li><code>客户端单向QPACK指令编码事务</code>与其他事务之间：不同流（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+</ul>
+</li>
+</ol>
+<p>性能：</p>
+<ol>
+<li>客户端服务器会话中<code>客户端单向QPACK指令编码事务</code>数量不似<code>业务事务</code>为主动型，而为被动型——1条HTTP&#x2F;3连接1个事务：在“3.1、业务事务”小结可知，会话实际建立2条HTTP&#x2F;3连接，HTTP&#x2F;3连接一建立就<font color='red'>按需</font>建立<code>QPACK指令编码流&lt;单向-客户端发起&gt;</code>，开启<code>客户端单向QPACK指令编码事务</code></li>
+<li>QPACK指令编码事务RT不影响业务事务RT</li>
+</ol>
+<h4 id="3-3-2、服务器单向QPACK指令编码事务"><a href="#3-3-2、服务器单向QPACK指令编码事务" class="headerlink" title="3.3.2、服务器单向QPACK指令编码事务"></a><strong>3.3.2、服务器单向QPACK指令编码事务</strong></h4><ol>
+<li>内容：服务器单向向客户端传输QPACK指令编码序列</li>
+<li>生命周期：连接级</li>
+<li>传输载体：<code>传输载体生命周期要求大于等于服务器单向QPACK指令编码事务 + 该事务生命周期为连接级 -&gt; 最终要求传输载体生命周期须跟该事务一致都为连接级</code>，最后选用<code>QPACK指令编码流&lt;单向-服务器发起&gt;</code>方案，即：<code>QPACK指令编码流&lt;单向-服务器发起&gt;</code>上载且只承载一个服务器单向QPACK指令编码事务，伴随该事务结束该流结束</li>
+<li>请求响应关联<ul>
+<li>内部：单向无需响应</li>
+<li><code>服务器单向QPACK指令编码事务</code>之间：单HTTP&#x2F;3连接只有1个<code>QPACK指令编码流&lt;单向-服务器发起&gt;</code>（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+<li><code>服务器单向QPACK指令编码事务</code>与其他事务之间：不同流（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+</ul>
+</li>
+</ol>
+<p>性能：</p>
+<ol>
+<li>客户端服务器会话中<code>服务器单向QPACK指令编码事务</code>数量不似<code>业务事务</code>为主动型，而为被动型——1条HTTP&#x2F;3连接1个事务：在“3.1、业务事务”小结可知，会话实际建立2条HTTP&#x2F;3连接，HTTP&#x2F;3连接一建立就<font color='red'>按需</font>建立<code>QPACK指令编码流&lt;单向-服务器发起&gt;</code>，开启<code>服务器单向QPACK指令编码事务</code></li>
+<li>QPACK指令编码事务RT不影响业务事务RT</li>
+</ol>
+<h3 id="3-4、QPACK指令解码事务"><a href="#3-4、QPACK指令解码事务" class="headerlink" title="3.4、QPACK指令解码事务"></a><strong>3.4、QPACK指令解码事务</strong></h3><p>分为“客户端单向”和“服务器单向”两类。</p>
+<h4 id="3-4-1、客户端单向QPACK指令解码事务"><a href="#3-4-1、客户端单向QPACK指令解码事务" class="headerlink" title="3.4.1、客户端单向QPACK指令解码事务"></a><strong>3.4.1、客户端单向QPACK指令解码事务</strong></h4><ol>
+<li>内容：客户端单向向服务器传输QPACK指令解码序列</li>
+<li>生命周期：连接级</li>
+<li>传输载体：<code>传输载体生命周期要求大于等于客户端单向QPACK指令解码事务 + 该事务生命周期为连接级 -&gt; 最终要求传输载体生命周期须跟该事务一致都为连接级</code>，最后选用<code>QPACK指令解码流&lt;单向-客户端发起&gt;</code>方案，即：<code>QPACK指令解码流&lt;单向-客户端发起&gt;</code>上载且只承载一个客户端单向QPACK指令解码事务，伴随该事务结束该流结束</li>
+<li>请求响应关联<ul>
+<li>内部：单向无需响应</li>
+<li><code>客户端单向QPACK指令解码事务</code>之间：单HTTP&#x2F;3连接只有1个<code>QPACK指令解码流&lt;单向-客户端发起&gt;</code>（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+<li><code>客户端单向QPACK指令解码事务</code>与其他事务之间：不同流（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+</ul>
+</li>
+</ol>
+<p>性能：</p>
+<ol>
+<li>客户端服务器会话中<code>客户端单向QPACK指令解码事务</code>数量不似<code>业务事务</code>为主动型，而为被动型——1条HTTP&#x2F;3连接1个事务：在“3.1、业务事务”小结可知，会话实际建立2条HTTP&#x2F;3连接，HTTP&#x2F;3连接一建立就<font color='red'>按需</font>建立<code>QPACK指令解码流&lt;单向-客户端发起&gt;</code>，开启<code>客户端单向QPACK指令解码事务</code></li>
+<li>QPACK指令解码事务RT不影响业务事务RT</li>
+</ol>
+<h4 id="3-4-2、服务器单向QPACK指令解码事务"><a href="#3-4-2、服务器单向QPACK指令解码事务" class="headerlink" title="3.4.2、服务器单向QPACK指令解码事务"></a><strong>3.4.2、服务器单向QPACK指令解码事务</strong></h4><ol>
+<li>内容：服务器单向向客户端传输QPACK指令解码序列</li>
+<li>生命周期：连接级</li>
+<li>传输载体：<code>传输载体生命周期要求大于等于服务器单向QPACK指令解码事务 + 该事务生命周期为连接级 -&gt; 最终要求传输载体生命周期须跟该事务一致都为连接级</code>，最后选用<code>QPACK指令解码流&lt;单向-服务器发起&gt;</code>方案，即：<code>QPACK指令解码流&lt;单向-服务器发起&gt;</code>上载且只承载一个服务器单向QPACK指令解码事务，伴随该事务结束该流结束</li>
+<li>请求响应关联<ul>
+<li>内部：单向无需响应</li>
+<li><code>服务器单向QPACK指令解码事务</code>之间：单HTTP&#x2F;3连接只有1个<code>QPACK指令解码流&lt;单向-服务器发起&gt;</code>（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+<li><code>服务器单向QPACK指令解码事务</code>与其他事务之间：不同流（不同HTTP&#x2F;3连接相同序号流也归属不同流）</li>
+</ul>
+</li>
+</ol>
+<p>性能：</p>
+<ol>
+<li>客户端服务器会话中<code>服务器单向QPACK指令解码事务</code>数量不似<code>业务事务</code>为主动型，而为被动型——1条HTTP&#x2F;3连接1个事务：在“3.1、业务事务”小结可知，会话实际建立2条HTTP&#x2F;3连接，HTTP&#x2F;3连接一建立就<font color='red'>按需</font>建立<code>QPACK指令解码流&lt;单向-服务器发起&gt;</code>，开启<code>服务器单向QPACK指令解码事务</code></li>
+<li>QPACK指令解码事务RT不影响业务事务RT</li>
+</ol>
+<h3 id="3-5、服务器推送事务"><a href="#3-5、服务器推送事务" class="headerlink" title="3.5、服务器推送事务"></a><strong>3.5、服务器推送事务</strong></h3><p>允许服务器在客户端明确请求之前，主动“承诺”并发送资源，整个过程通过特定的流和帧来协调。</p>
+<p>服务器推送依赖三类流和四种帧来协同工作：</p>
+<ul>
+<li>三类流<ul>
+<li><code>控制流&lt;单向-客户端发起&gt;</code></li>
+<li><code>业务请求流&lt;双向-客户端发起&gt;</code></li>
+<li><code>服务器推送流&lt;单向-服务器发起&gt;</code></li>
+</ul>
+</li>
+<li>四种帧<ul>
+<li><code>MAX_PUSH_ID</code> (0x0d)：限制服务器可用的最大<code>Push ID</code>，是服务器推送事务的前提，由客户端通过<code>控制流&lt;单向-客户端发起&gt;</code>发送</li>
+<li><code>PUSH_PROMISE</code> (0x05)：帧包括<code>Push ID</code>和<code>欲推送资源的等价HTTP头部（即欲推送资源是该等价HTTP头部的响应内容，跟HEADERS一样采用QPACK压缩）</code>，由服务器通过<code>业务请求流&lt;双向-客户端发起&gt;</code>发送</li>
+<li><code>CANCEL_PUSH</code> (0x03)：帧包括<code>欲取消服务器推送Push ID</code>，由客户端通过<code>控制流&lt;单向-客户端发起&gt;</code>发送</li>
+<li><code>HEADERS</code>&#x2F;<code>DATA</code>：承载推送资源的实际内容，由服务器通过<code>服务器推送流&lt;单向-服务器发起&gt;</code>发送</li>
+</ul>
+</li>
+</ul>
+<p>完整推送流程</p>
+<ol>
+<li><strong>客户端授权</strong>：客户端首先在<code>控制流&lt;单向-客户端发起&gt;</code>上发送<code>MAX_PUSH_ID帧</code>，限制服务器可用的最大<code>Push ID</code>，在收到此帧之前，服务器不能发起任何推送</li>
+<li><strong>服务器承诺</strong>：服务器在一条已有的<code>业务请求流&lt;双向-客户端发起&gt;</code>上发送<code>PUSH_PROMISE帧</code>，告知客户端：“你接下来会收到这个等价请求头的响应内容，该推送事务的标识是<code>Push ID</code></li>
+<li><strong>服务器兑现</strong>：服务器随后发起一条新的<code>服务器推送流&lt;单向-服务器发起&gt;</code>，首先是立即写入与上相同的<code>PUSH_ID</code>对应的字节流，以标识本次推送归属的推送事务，再后在该流上发送<code>HEADERS帧</code>和<code>DATA帧</code>，传输推送资源实际内容</li>
+<li><strong>客户端取消（可选）</strong>：客户端在收到推送流之前或之后，都可以通过<code>控制流&lt;单向-客户端发起&gt;</code>发送<code>CANCEL_PUSH帧</code>，来取消相应的服务器推送</li>
+</ol>
+<p><code>Push ID</code>的作用：标识具体推送事务，以进行“服务器承诺”、“服务器兑现”和“客户端取消（可选）”过程中服务器推送事务的关联。</p>
+<p>尽管协议设计完整，但服务器推送在实践中已被放弃，原因在于：1）性能收益小，甚至导致“客户端已缓存相应资源，服务器盲目推送造成带宽浪费”情形；2）增加实现复杂度。因此，很多网站不支持该功能，Chrome等主流浏览器也已移除相应支持。<br>作为替代，<code>103 Early Hints</code>状态码方案被推荐。它允许服务器在不直接推送资源的情况下，提前告知客户端哪些资源可能有用，由客户端决定是否请求，从而既保留了预加载的潜在好处，同时也避免了服务器推送带来的带宽浪费和实现复杂度提升问题。</p>
+<h2 id="四、通信时序"><a href="#四、通信时序" class="headerlink" title="四、通信时序"></a><strong>四、通信时序</strong></h2><p>通信时序：</p>
+<ol>
+<li>HTTP&#x2F;3连接建立时机跟客户端具体实现有关，一般是：建立一条主HTTP&#x2F;3连接和一条备HTTP&#x2F;3连接置入HTTP&#x2F;3连接池供后续获取</li>
+<li>HTTP&#x2F;3连接池中的HTTP&#x2F;3连接关闭条件：<ul>
+<li>正常关闭：<ul>
+<li>客户端发送<code>GOAWAY帧</code></li>
+<li>服务器发送<code>GOAWAY帧</code></li>
+<li>服务器设置一个空闲超时时间，连接该时间内没有新的请求</li>
+</ul>
+</li>
+<li>异常关闭<ul>
+<li>HTTP&#x2F;3会话出现严重故障，比如“协议解析失败（例如帧负载长度与帧<code>Length</code>字段不匹配）”，“服务器拒绝响应”</li>
+<li>QUIC连接因网络故障等原因直接关闭</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>时序图见下图1、下图2、下图3</li>
+</ol>
+<p>图1（建立HTTP&#x2F;3连接置入HTTP&#x2F;3连接池）</p>
+<p><img src="https://blog.dslztx.top/imgs/20260712-1-1.svg"></p>
+<p>图2 主时序（未包括服务器推送事务）</p>
+<p><img src="https://blog.dslztx.top/imgs/20260712-1-2.svg"></p>
+<p>图3 HTTP&#x2F;3连接池HTTP&#x2F;3连接关闭</p>
+<p><img src="https://blog.dslztx.top/imgs/20260712-1-3.svg"></p>
+<h2 id="五、实验"><a href="#五、实验" class="headerlink" title="五、实验"></a><strong>五、实验</strong></h2><h3 id="5-1、GET请求"><a href="#5-1、GET请求" class="headerlink" title="5.1、GET请求"></a><strong>5.1、GET请求</strong></h3><p>QUIC协议强制使用TLS 1.3或者更高版本作为其握手协议，故基于QUIC的HTTP&#x2F;3必然是HTTPS。用tcpdump抓到的HTTPS流量，在Wireshark里默认只能看到TLS握手和加密的“乱码”。要看到解密后的明文，必须获得该次会话的密钥。而现代HTTPS普遍使用前向保密（ECDHE），仅靠服务器私钥无法解密，目前最可行且通用的方法是使用<strong>SSLKEYLOGFILE（会话密钥日志文件）</strong>。</p>
+<p>实验说明：</p>
+<ol>
+<li>执行<code>tcpdump -i any -y LINUX_SLL port 443 -w get.pcap</code>命令进行tcpdump抓包监听</li>
+<li>使用以下命令发起HTTP&#x2F;3请求 </li>
+<li>Wireshark查看步骤1抓取网络包：<ol>
+<li>打开Wireshark，打开<code>get.pcap</code></li>
+<li>进入菜单栏：<em>编辑 (Edit)</em> -&gt; <em>首选项 (Preferences)</em> -&gt; <em>协议 (Protocols)</em> -&gt; <em>TLS</em></li>
+<li>在<i>(Pre)-Master-Secret log filename</i>一栏中，浏览并选中第一步生成的<code>SSLKEYLOGFILE（会话密钥日志文件）</code>文件</li>
+<li>点击确定。此时，原本显示为<code>Application Data</code>的加密包，应该会变成可读的HTTP请求或响应内容（查看时：1）<code>QUIC IETF</code>下的<code>Stream ID</code>即流序号；2）<code>Hypertext Transfer Protocol Version 3</code>下的<code>Uni Stream Type</code>即流类型字节）</li>
+</ol>
+</li>
+</ol>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">#!/bin/bash</span><br><span class="line"></span><br><span class="line"># 设置环境变量，指定会话密钥日志文件路径</span><br><span class="line">export SSLKEYLOGFILE=/tmp/sslkey.log</span><br><span class="line"></span><br><span class="line"># 正常发起请求，同时另开终端用 tcpdump 抓包</span><br><span class="line"># https://quic.nginx.org/网站开启了http/3协议</span><br><span class="line">curl --http3-only https://quic.nginx.org/</span><br></pre></td></tr></table></figure>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>您的支持将鼓励我继续分享！</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    打赏
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/blog/images/wechatpay.jpg" alt="dslztx 微信支付">
+        <p>微信支付</p>
+      </div>
+
+  </div>
+</div>
+
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>本文作者： </strong>dslztx
+  </li>
+  <li class="post-copyright-link">
+    <strong>本文链接：</strong>
+    <a href="https://dslztx.github.io/blog/2026/07/12/HTTP-3/" title="HTTP#3协议">https://dslztx.github.io/blog/2026/07/12/HTTP-3/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/blog/2026/07/10/HTTP-2/" rel="prev" title="HTTP#2协议">
+      <i class="fa fa-chevron-left"></i> HTTP#2协议
+    </a></div>
+      <div class="post-nav-item">
+    <a href="/blog/2026/11/26/Go-vs-Java/" rel="next" title="Go vs Java">
+      Go vs Java <i class="fa fa-chevron-right"></i>
+    </a></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+    
+  <div class="comments">
+    <div id="disqus_thread">
+      <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+    </div>
+  </div>
+  
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E9%80%89%E7%94%A8%E7%9A%84%E4%BC%A0%E8%BE%93%E5%B1%82%E5%8D%8F%E8%AE%AE"><span class="nav-text">一、选用的传输层协议</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%8A%A5%E6%96%87%E6%A0%BC%E5%BC%8F"><span class="nav-text">二、报文格式</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1%E3%80%81%E6%B5%81%E7%B1%BB%E5%9E%8B%E5%AD%97%E8%8A%82"><span class="nav-text">2.1、流类型字节</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2%E3%80%81PUSH-ID"><span class="nav-text">2.2、PUSH_ID</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-3%E3%80%81QPACK%E6%8C%87%E4%BB%A4%E5%BA%8F%E5%88%97"><span class="nav-text">2.3、QPACK指令序列</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#2-3-1%E3%80%81QPACK%E6%8C%87%E4%BB%A4%E7%BC%96%E7%A0%81%E5%BA%8F%E5%88%97"><span class="nav-text">2.3.1、QPACK指令编码序列</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2-3-2%E3%80%81QPACK%E6%8C%87%E4%BB%A4%E8%A7%A3%E7%A0%81%E5%BA%8F%E5%88%97"><span class="nav-text">2.3.2、QPACK指令解码序列</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-4%E3%80%81HTTP-3%E5%B8%A7%E6%A0%BC%E5%BC%8F"><span class="nav-text">2.4、HTTP&#x2F;3帧格式</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81HTTP%E4%BA%8B%E5%8A%A1"><span class="nav-text">三、HTTP事务</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-1%E3%80%81%E4%B8%9A%E5%8A%A1%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.1、业务事务</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2%E3%80%81%E6%8E%A7%E5%88%B6%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.2、控制事务</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#3-2-1%E3%80%81%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%8D%95%E5%90%91%E6%8E%A7%E5%88%B6%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.2.1、客户端单向控制事务</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3-2-2%E3%80%81%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8D%95%E5%90%91%E6%8E%A7%E5%88%B6%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.2.2、服务器单向控制事务</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-3%E3%80%81QPACK%E6%8C%87%E4%BB%A4%E7%BC%96%E7%A0%81%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.3、QPACK指令编码事务</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#3-3-1%E3%80%81%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%8D%95%E5%90%91QPACK%E6%8C%87%E4%BB%A4%E7%BC%96%E7%A0%81%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.3.1、客户端单向QPACK指令编码事务</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3-3-2%E3%80%81%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8D%95%E5%90%91QPACK%E6%8C%87%E4%BB%A4%E7%BC%96%E7%A0%81%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.3.2、服务器单向QPACK指令编码事务</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-4%E3%80%81QPACK%E6%8C%87%E4%BB%A4%E8%A7%A3%E7%A0%81%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.4、QPACK指令解码事务</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#3-4-1%E3%80%81%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%8D%95%E5%90%91QPACK%E6%8C%87%E4%BB%A4%E8%A7%A3%E7%A0%81%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.4.1、客户端单向QPACK指令解码事务</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3-4-2%E3%80%81%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8D%95%E5%90%91QPACK%E6%8C%87%E4%BB%A4%E8%A7%A3%E7%A0%81%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.4.2、服务器单向QPACK指令解码事务</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-5%E3%80%81%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%8E%A8%E9%80%81%E4%BA%8B%E5%8A%A1"><span class="nav-text">3.5、服务器推送事务</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E9%80%9A%E4%BF%A1%E6%97%B6%E5%BA%8F"><span class="nav-text">四、通信时序</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%AE%9E%E9%AA%8C"><span class="nav-text">五、实验</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1%E3%80%81GET%E8%AF%B7%E6%B1%82"><span class="nav-text">5.1、GET请求</span></a></li></ol></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="dslztx"
+      src="/blog/images/head.png">
+  <p class="site-author-name" itemprop="name">dslztx</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/blog/archives">
+          <span class="site-state-item-count">344</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/blog/categories/">
+          
+        <span class="site-state-item-count">53</span>
+        <span class="site-state-item-name">专题</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">38</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/blog/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">dslztx</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/blog/lib/anime.min.js"></script>
+  <script src="/blog/lib/velocity/velocity.min.js"></script>
+  <script src="/blog/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/blog/js/utils.js"></script>
+
+<script src="/blog/js/motion.js"></script>
+
+
+<script src="/blog/js/schemes/pisces.js"></script>
+
+
+<script src="/blog/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/blog/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+<script>
+  function loadCount() {
+    var d = document, s = d.createElement('script');
+    s.src = 'https://httpsdslztxgithubioblog.disqus.com/count.js';
+    s.id = 'dsq-count-scr';
+    (d.head || d.body).appendChild(s);
+  }
+  // defer loading until the whole page loading is completed
+  window.addEventListener('load', loadCount, false);
+</script>
+<script>
+  var disqus_config = function() {
+    this.page.url = "https://dslztx.github.io/blog/2026/07/12/HTTP-3/";
+    this.page.identifier = "2026/07/12/HTTP-3/";
+    this.page.title = "HTTP#3协议";
+    };
+  NexT.utils.loadComments(document.querySelector('#disqus_thread'), () => {
+    if (window.DISQUS) {
+      DISQUS.reset({
+        reload: true,
+        config: disqus_config
+      });
+    } else {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://httpsdslztxgithubioblog.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', '' + +new Date());
+      (d.head || d.body).appendChild(s);
+    }
+  });
+</script>
+
+</body>
+</html>
