@@ -122,23 +122,6 @@
       </categories>
   </entry>
   <entry>
-    <title>3个JDK最好一致</title>
-    <url>/blog/2019/05/20/3%E4%B8%AAJDK%E6%9C%80%E5%A5%BD%E4%B8%80%E8%87%B4/</url>
-    <content><![CDATA[<p>3个JDK（源码所使用JDK，目标运行平台JDK，编译所使用JDK）最好一致，以避免一些奇怪的异常或者错误。</p>
-<h2 id="一、3个JDK不一致导致抛出NoClassDefFoundError异常的一种情形"><a href="#一、3个JDK不一致导致抛出NoClassDefFoundError异常的一种情形" class="headerlink" title="一、3个JDK不一致导致抛出NoClassDefFoundError异常的一种情形"></a><strong>一、3个JDK不一致导致抛出NoClassDefFoundError异常的一种情形</strong></h2><p>实验代码如下：</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.Iterator;</span><br><span class="line"><span class="keyword">import</span> java.util.concurrent.ConcurrentHashMap;</span><br><span class="line"><span class="keyword">import</span> java.util.concurrent.atomic.AtomicInteger;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line"></span><br><span class="line">    ConcurrentHashMap&lt;String, AtomicInteger&gt; domainCounts = <span class="keyword">new</span> <span class="title class_">ConcurrentHashMap</span>();</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="type">Main</span> <span class="variable">main</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Main</span>();</span><br><span class="line">        main.f();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">f</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">Iterator</span> <span class="variable">iterator</span> <span class="operator">=</span> domainCounts.keySet().iterator(); ((Iterator)iterator).hasNext();) &#123;</span><br><span class="line">            <span class="type">String</span> <span class="variable">val</span> <span class="operator">=</span> (String)iterator.next();</span><br><span class="line"></span><br><span class="line">            System.out.println(val);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>编译命令为<code>~/jdk1.8/bin/javac -source 1.6 -target 1.6 Main.java</code>，运行命令为<code>~/jdk1.6/bin/java Main</code>，抛出异常如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Exception in thread &quot;main&quot; java.lang.NoSuchMethodError: java.util.concurrent.ConcurrentHashMap.keySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;</span><br><span class="line">        at Main.f(Main.java:15)</span><br><span class="line">        at Main.main(Main.java:11)</span><br></pre></td></tr></table></figure>
-<p>执行<code>javap -v Main</code>命令，发现<code>f()</code>方法对应的内容如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">public void f();</span><br><span class="line">    descriptor: ()V</span><br><span class="line">    flags: ACC_PUBLIC</span><br><span class="line">    Code:</span><br><span class="line">      stack=2, locals=3, args_size=1</span><br><span class="line">         0: aload_0</span><br><span class="line">         1: getfield      #4                  // Field domainCounts:Ljava/util/concurrent/ConcurrentHashMap;</span><br><span class="line">         4: invokevirtual #8                  // Method java/util/concurrent/ConcurrentHashMap.keySet:()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;</span><br><span class="line">         7: invokevirtual #9                  // Method java/util/concurrent/ConcurrentHashMap$KeySetView.iterator:()Ljava/util/Iterator;</span><br><span class="line">        10: astore_1</span><br><span class="line">        11: aload_1</span><br><span class="line">        12: invokeinterface #10,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z</span><br><span class="line">        17: ifeq          40</span><br><span class="line">        20: aload_1</span><br><span class="line">        21: invokeinterface #11,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;</span><br><span class="line">        26: checkcast     #12                 // class java/lang/String</span><br><span class="line">        29: astore_2</span><br><span class="line">        30: getstatic     #13                 // Field java/lang/System.out:Ljava/io/PrintStream;</span><br><span class="line">        33: aload_2</span><br><span class="line">        34: invokevirtual #14                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V</span><br><span class="line">        37: goto          11</span><br><span class="line">        40: return</span><br><span class="line">      LineNumberTable:</span><br><span class="line">        line 15: 0</span><br><span class="line">        line 16: 20</span><br><span class="line">        line 18: 30</span><br><span class="line">        line 19: 37</span><br><span class="line">        line 20: 40</span><br><span class="line">      StackMapTable: number_of_entries = 2</span><br><span class="line">        frame_type = 252 /* append */</span><br><span class="line">          offset_delta = 11</span><br><span class="line">          locals = [ class java/util/Iterator ]</span><br><span class="line">        frame_type = 250 /* chop */</span><br><span class="line">          offset_delta = 28</span><br></pre></td></tr></table></figure>
-<p>查看上述内容，可发现绑定到了属于JDK1.8的<code>java.util.concurrent.ConcurrentHashMap.keySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView</code>，从而可知在使用JDK1.8编译的时候，一些特定于JDK1.8的依赖信息被写入到了CLASS文件中（<font color='red'>笔者认为这是JDK1.8中javac命令实现的bug，因为我们指定了<code>-target 1.6</code>，自然期待的结果应该是特定于JDK1.6的依赖信息被写入到CLASS文件中</font>），这最终导致了当运行于JDK1.6目标平台时会抛出<code>java.lang.NoClassDefFoundError</code>异常。</p>
-]]></content>
-      <categories>
-        <category>语言</category>
-        <category>Java</category>
-      </categories>
-  </entry>
-  <entry>
     <title>12种基础死活棋形</title>
     <url>/blog/2023/11/19/12%E7%A7%8D%E5%9F%BA%E7%A1%80%E6%AD%BB%E6%B4%BB%E6%A3%8B%E5%BD%A2/</url>
     <content><![CDATA[<p>棋形，是棋子在棋盘上组合成的各种形状。<br>本文介绍12种基础死活棋形，包括：两种死形，四种活形，六种半死不活形。</p>
@@ -534,6 +517,45 @@
       </categories>
   </entry>
   <entry>
+    <title>3个JDK最好一致</title>
+    <url>/blog/2019/05/20/3%E4%B8%AAJDK%E6%9C%80%E5%A5%BD%E4%B8%80%E8%87%B4/</url>
+    <content><![CDATA[<p>3个JDK（源码所使用JDK，目标运行平台JDK，编译所使用JDK）最好一致，以避免一些奇怪的异常或者错误。</p>
+<h2 id="一、3个JDK不一致导致抛出NoClassDefFoundError异常的一种情形"><a href="#一、3个JDK不一致导致抛出NoClassDefFoundError异常的一种情形" class="headerlink" title="一、3个JDK不一致导致抛出NoClassDefFoundError异常的一种情形"></a><strong>一、3个JDK不一致导致抛出NoClassDefFoundError异常的一种情形</strong></h2><p>实验代码如下：</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.Iterator;</span><br><span class="line"><span class="keyword">import</span> java.util.concurrent.ConcurrentHashMap;</span><br><span class="line"><span class="keyword">import</span> java.util.concurrent.atomic.AtomicInteger;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line"></span><br><span class="line">    ConcurrentHashMap&lt;String, AtomicInteger&gt; domainCounts = <span class="keyword">new</span> <span class="title class_">ConcurrentHashMap</span>();</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="type">Main</span> <span class="variable">main</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Main</span>();</span><br><span class="line">        main.f();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">f</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">Iterator</span> <span class="variable">iterator</span> <span class="operator">=</span> domainCounts.keySet().iterator(); ((Iterator)iterator).hasNext();) &#123;</span><br><span class="line">            <span class="type">String</span> <span class="variable">val</span> <span class="operator">=</span> (String)iterator.next();</span><br><span class="line"></span><br><span class="line">            System.out.println(val);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>编译命令为<code>~/jdk1.8/bin/javac -source 1.6 -target 1.6 Main.java</code>，运行命令为<code>~/jdk1.6/bin/java Main</code>，抛出异常如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Exception in thread &quot;main&quot; java.lang.NoSuchMethodError: java.util.concurrent.ConcurrentHashMap.keySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;</span><br><span class="line">        at Main.f(Main.java:15)</span><br><span class="line">        at Main.main(Main.java:11)</span><br></pre></td></tr></table></figure>
+<p>执行<code>javap -v Main</code>命令，发现<code>f()</code>方法对应的内容如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">public void f();</span><br><span class="line">    descriptor: ()V</span><br><span class="line">    flags: ACC_PUBLIC</span><br><span class="line">    Code:</span><br><span class="line">      stack=2, locals=3, args_size=1</span><br><span class="line">         0: aload_0</span><br><span class="line">         1: getfield      #4                  // Field domainCounts:Ljava/util/concurrent/ConcurrentHashMap;</span><br><span class="line">         4: invokevirtual #8                  // Method java/util/concurrent/ConcurrentHashMap.keySet:()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;</span><br><span class="line">         7: invokevirtual #9                  // Method java/util/concurrent/ConcurrentHashMap$KeySetView.iterator:()Ljava/util/Iterator;</span><br><span class="line">        10: astore_1</span><br><span class="line">        11: aload_1</span><br><span class="line">        12: invokeinterface #10,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z</span><br><span class="line">        17: ifeq          40</span><br><span class="line">        20: aload_1</span><br><span class="line">        21: invokeinterface #11,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;</span><br><span class="line">        26: checkcast     #12                 // class java/lang/String</span><br><span class="line">        29: astore_2</span><br><span class="line">        30: getstatic     #13                 // Field java/lang/System.out:Ljava/io/PrintStream;</span><br><span class="line">        33: aload_2</span><br><span class="line">        34: invokevirtual #14                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V</span><br><span class="line">        37: goto          11</span><br><span class="line">        40: return</span><br><span class="line">      LineNumberTable:</span><br><span class="line">        line 15: 0</span><br><span class="line">        line 16: 20</span><br><span class="line">        line 18: 30</span><br><span class="line">        line 19: 37</span><br><span class="line">        line 20: 40</span><br><span class="line">      StackMapTable: number_of_entries = 2</span><br><span class="line">        frame_type = 252 /* append */</span><br><span class="line">          offset_delta = 11</span><br><span class="line">          locals = [ class java/util/Iterator ]</span><br><span class="line">        frame_type = 250 /* chop */</span><br><span class="line">          offset_delta = 28</span><br></pre></td></tr></table></figure>
+<p>查看上述内容，可发现绑定到了属于JDK1.8的<code>java.util.concurrent.ConcurrentHashMap.keySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView</code>，从而可知在使用JDK1.8编译的时候，一些特定于JDK1.8的依赖信息被写入到了CLASS文件中（<font color='red'>笔者认为这是JDK1.8中javac命令实现的bug，因为我们指定了<code>-target 1.6</code>，自然期待的结果应该是特定于JDK1.6的依赖信息被写入到CLASS文件中</font>），这最终导致了当运行于JDK1.6目标平台时会抛出<code>java.lang.NoClassDefFoundError</code>异常。</p>
+]]></content>
+      <categories>
+        <category>语言</category>
+        <category>Java</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>7zr命令</title>
+    <url>/blog/2017/08/24/7zr%E5%91%BD%E4%BB%A4/</url>
+    <content><![CDATA[<h2 id="一、安装工具"><a href="#一、安装工具" class="headerlink" title="一、安装工具"></a><strong>一、安装工具</strong></h2><p>Ubuntu下使用如下命令安装7zr命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install p7zip</span><br></pre></td></tr></table></figure>
+<h2 id="二、使用工具"><a href="#二、使用工具" class="headerlink" title="二、使用工具"></a><strong>二、使用工具</strong></h2><h3 id="2-1、创建7z压缩包"><a href="#2-1、创建7z压缩包" class="headerlink" title="2.1、创建7z压缩包"></a><strong>2.1、创建7z压缩包</strong></h3><p>命令格式如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">7zr a 压缩包名称.7z 待压缩文件/目录</span><br></pre></td></tr></table></figure>
+<h3 id="2-2、解压7z压缩包"><a href="#2-2、解压7z压缩包" class="headerlink" title="2.2、解压7z压缩包"></a><strong>2.2、解压7z压缩包</strong></h3><p>命令格式如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">7zr x 压缩包名称.7z</span><br></pre></td></tr></table></figure>
+
+<br/>
+参考文献：
+[1]man 7zr
+]]></content>
+      <categories>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
+      </categories>
+      <tags>
+        <tag>Linux命令</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>5种创建型设计模式</title>
     <url>/blog/2024/08/12/5%E7%A7%8D%E5%88%9B%E5%BB%BA%E5%9E%8B%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/</url>
     <content><![CDATA[<p>创建型设计模式：关注对象的实例化过程。</p>
@@ -682,28 +704,6 @@
       </categories>
   </entry>
   <entry>
-    <title>7zr命令</title>
-    <url>/blog/2017/08/24/7zr%E5%91%BD%E4%BB%A4/</url>
-    <content><![CDATA[<h2 id="一、安装工具"><a href="#一、安装工具" class="headerlink" title="一、安装工具"></a><strong>一、安装工具</strong></h2><p>Ubuntu下使用如下命令安装7zr命令：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install p7zip</span><br></pre></td></tr></table></figure>
-<h2 id="二、使用工具"><a href="#二、使用工具" class="headerlink" title="二、使用工具"></a><strong>二、使用工具</strong></h2><h3 id="2-1、创建7z压缩包"><a href="#2-1、创建7z压缩包" class="headerlink" title="2.1、创建7z压缩包"></a><strong>2.1、创建7z压缩包</strong></h3><p>命令格式如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">7zr a 压缩包名称.7z 待压缩文件/目录</span><br></pre></td></tr></table></figure>
-<h3 id="2-2、解压7z压缩包"><a href="#2-2、解压7z压缩包" class="headerlink" title="2.2、解压7z压缩包"></a><strong>2.2、解压7z压缩包</strong></h3><p>命令格式如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">7zr x 压缩包名称.7z</span><br></pre></td></tr></table></figure>
-
-<br/>
-参考文献：
-[1]man 7zr
-]]></content>
-      <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
-      </categories>
-      <tags>
-        <tag>Linux命令</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>7种结构型设计模式</title>
     <url>/blog/2024/08/22/7%E7%A7%8D%E7%BB%93%E6%9E%84%E5%9E%8B%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/</url>
     <content><![CDATA[<p>结构型设计模式：关注对象之间的组合方式，以达到构建更大结构的目标，践行“组合优于继承”理念。</p>
@@ -808,28 +808,6 @@
       <categories>
         <category>设计模式</category>
       </categories>
-  </entry>
-  <entry>
-    <title>ASCII编码</title>
-    <url>/blog/2018/04/20/ASCII%E7%BC%96%E7%A0%81/</url>
-    <content><![CDATA[<h2 id="一、基本概念"><a href="#一、基本概念" class="headerlink" title="一、基本概念"></a><strong>一、基本概念</strong></h2><p>ASCII，英文全称为“American Standard Code for Information Interchange”，即美国信息交换标准代码，是基于拉丁字母的一套编码方案，现在正逐渐被Unicode所替换。<br>ASCII中一共有128个字符，包括95个可打印字符和33个不可打印字符，其中不可打印字符分为控制字符和通讯专用字符。</p>
-<h2 id="二、不可打印字符"><a href="#二、不可打印字符" class="headerlink" title="二、不可打印字符"></a><strong>二、不可打印字符</strong></h2><p>十进制的0-31和127对应的ASCII字符为不可打印字符。</p>
-<h2 id="三、可打印字符"><a href="#三、可打印字符" class="headerlink" title="三、可打印字符"></a><strong>三、可打印字符</strong></h2><p>除了不可打印字符外都是可打印字符，即十进制的32-126对应的ASCII字符为可打印字符。</p>
-<h2 id="四、ASCII码表"><a href="#四、ASCII码表" class="headerlink" title="四、ASCII码表"></a><strong>四、ASCII码表</strong></h2><p>见图1[3]。</p>
-<p>图1</p>
-<p><img src="https://blog.dslztx.top/imgs/20161101-0-0.gif"></p>
-<br/>
-参考文献：
-[1]https://zh.wikipedia.org/wiki/ASCII
-[2]http://baike.baidu.com/view/1112575.htm
-[3]http://www.asciitable.com/
-]]></content>
-      <categories>
-        <category>协议规范</category>
-      </categories>
-      <tags>
-        <tag>编解码</tag>
-      </tags>
   </entry>
   <entry>
     <title>AQS</title>
@@ -1047,6 +1025,28 @@
         <category>Java</category>
         <category>Java并发</category>
       </categories>
+  </entry>
+  <entry>
+    <title>ASCII编码</title>
+    <url>/blog/2018/04/20/ASCII%E7%BC%96%E7%A0%81/</url>
+    <content><![CDATA[<h2 id="一、基本概念"><a href="#一、基本概念" class="headerlink" title="一、基本概念"></a><strong>一、基本概念</strong></h2><p>ASCII，英文全称为“American Standard Code for Information Interchange”，即美国信息交换标准代码，是基于拉丁字母的一套编码方案，现在正逐渐被Unicode所替换。<br>ASCII中一共有128个字符，包括95个可打印字符和33个不可打印字符，其中不可打印字符分为控制字符和通讯专用字符。</p>
+<h2 id="二、不可打印字符"><a href="#二、不可打印字符" class="headerlink" title="二、不可打印字符"></a><strong>二、不可打印字符</strong></h2><p>十进制的0-31和127对应的ASCII字符为不可打印字符。</p>
+<h2 id="三、可打印字符"><a href="#三、可打印字符" class="headerlink" title="三、可打印字符"></a><strong>三、可打印字符</strong></h2><p>除了不可打印字符外都是可打印字符，即十进制的32-126对应的ASCII字符为可打印字符。</p>
+<h2 id="四、ASCII码表"><a href="#四、ASCII码表" class="headerlink" title="四、ASCII码表"></a><strong>四、ASCII码表</strong></h2><p>见图1[3]。</p>
+<p>图1</p>
+<p><img src="https://blog.dslztx.top/imgs/20161101-0-0.gif"></p>
+<br/>
+参考文献：
+[1]https://zh.wikipedia.org/wiki/ASCII
+[2]http://baike.baidu.com/view/1112575.htm
+[3]http://www.asciitable.com/
+]]></content>
+      <categories>
+        <category>协议规范</category>
+      </categories>
+      <tags>
+        <tag>编解码</tag>
+      </tags>
   </entry>
   <entry>
     <title>Base64编码</title>
@@ -1833,7 +1833,7 @@
 <h3 id="2-1、DNS-Zone当前基准域名"><a href="#2-1、DNS-Zone当前基准域名" class="headerlink" title="2.1、DNS Zone当前基准域名"></a><strong>2.1、DNS Zone当前基准域名</strong></h3><p>DNS Zone当前基准域名：使用当前基准域名可简化Zone文件的配置（具体简化规则见下），其默认为DNS Zone区域域名，可通过<code>$ORIGIN</code>指令重设，重设的当前基准域名须为区域域名本身或其子域名，否则解析错误，支持通过多次<code>$ORIGIN</code>指令进行多次重设。</p>
 <p>具体简化规则：</p>
 <ol>
-<li>在Zone文件中，<code>@</code>会被解析成<code>当前基准域名</code>（相应的，普通语义的<code>@</code>须写成<code>.</code>避免非预期解析，比如“<a href="mailto:&#97;&#x64;&#x6d;&#x69;&#x6e;&#64;&#101;&#120;&#x61;&#x6d;&#112;&#x6c;&#x65;&#46;&#x63;&#111;&#x6d;">admin@example.com</a> -&gt; admin.example.com”）</li>
+<li>在Zone文件中，<code>@</code>会被解析成<code>当前基准域名</code>（相应的，普通语义的<code>@</code>须写成<code>.</code>避免非预期解析，比如“<a href="mailto:&#x61;&#x64;&#x6d;&#x69;&#110;&#x40;&#x65;&#x78;&#x61;&#x6d;&#x70;&#108;&#x65;&#46;&#99;&#x6f;&#x6d;">admin@example.com</a> -&gt; admin.example.com”）</li>
 <li>在Zone文件中，域名A末尾不附加<code>.</code>表示相对域名，会被解析成<code>A.当前基准域名</code>；域名A末尾附加<code>.</code>表示绝对域名，会被解析成<code>A本身</code>。比如“假定当前基准域名为<code>example.com</code>，那么<code>ns1.com</code>会被解析成<code>ns1.com.example.com</code>，<code>ns1.com.</code>会被解析成<code>ns1.com</code>”</li>
 </ol>
 <h3 id="2-2、注释"><a href="#2-2、注释" class="headerlink" title="2.2、注释"></a><strong>2.2、注释</strong></h3><p>以<code>;</code>开头，注释范围从<code>;</code>到该行末尾。</p>
@@ -2311,6 +2311,196 @@
       </categories>
   </entry>
   <entry>
+    <title>DNS资源记录</title>
+    <url>/blog/2026/03/04/DNS%E8%B5%84%E6%BA%90%E8%AE%B0%E5%BD%95/</url>
+    <content><![CDATA[<p>DNS资源记录（Resource Record，RR）是DNS系统的核心，DNS Zone文件，DNS网络协议和DNS系统架构皆围绕其进行。</p>
+<p>介绍DNS资源记录，核心在于3个点：</p>
+<ul>
+<li>本身核心作用</li>
+<li>组织形式是否适配分层结构</li>
+<li>与其他资源记录的关系</li>
+</ul>
+<p>本文分“常见资源记录”和“非常见资源记录”两部分进行介绍。</p>
+<h2 id="一、常见资源记录"><a href="#一、常见资源记录" class="headerlink" title="一、常见资源记录"></a><strong>一、常见资源记录</strong></h2><table>
+<thead>
+<tr>
+<th>资源记录类型</th>
+<th>核心作用</th>
+<th>组织形式是否适配分层结构</th>
+<th>与其他资源记录的关系</th>
+<th>示例（ZONE文件格式）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A记录</td>
+<td>将域名映射到IPv4地址</td>
+<td>索引项为域名天然适配</td>
+<td>同一域名不能同时存在A记录和CNAME记录，否则会导致解析冲突</td>
+<td><code>example.com.   IN   A   1.2.3.4</code></td>
+</tr>
+<tr>
+<td>AAAA记录</td>
+<td>将域名映射到IPv6地址</td>
+<td>索引项为域名天然适配</td>
+<td>同一域名不能同时存在AAAA记录和CNAME记录，否则会导致解析冲突</td>
+<td><code>example.com.   IN   AAAA   2001:db8::1</code></td>
+</tr>
+<tr>
+<td>CNAME记录</td>
+<td>为域名设置别名</td>
+<td>索引项为域名天然适配</td>
+<td>同一域名不能同时存在A&#x2F;AAAA记录和CNAME记录，否则会导致解析冲突</td>
+<td><code>www.example.com.   IN   CNAME   example.com.</code></td>
+</tr>
+<tr>
+<td>PTR记录</td>
+<td>将IP地址映射到域名</td>
+<td>索引项为IP不天然适配，须设计分层结构，见下</td>
+<td>&#x2F;</td>
+<td><code>4.3.2.1.in-addr.arpa.   IN   PTR   host.example.com.</code></td>
+</tr>
+<tr>
+<td>NS记录</td>
+<td>指定域名的权威DNS服务器</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.   IN   NS   ns1.example.com.</code></td>
+</tr>
+<tr>
+<td>MX记录</td>
+<td>指定域名的邮件服务器及对应优先级等</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.  IN  MX  10  mail.example.com.</code></td>
+</tr>
+<tr>
+<td>TXT记录</td>
+<td>存储域名相关的任意文本信息，用于“域名验证”，“邮件安全验证（SPF&#x2F;DKIM&#x2F;DMARC）”等</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.  IN   TXT   &quot;v=spf1 ip4:1.2.3.4 include:spf.qq.com include:spf.163.com ~all&quot;</code><br/><code>example.com.   IN   TXT   &quot;v=DKIM1; k=rsa; p=MIIBIjA&quot;</code><br/><code>example.com.   IN   TXT   &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc@你的域名.com; fo=1; adkim=s; aspf=s&quot;</code></td>
+</tr>
+<tr>
+<td>SOA记录</td>
+<td>起始授权机构记录，存储域名的核心管理信息，比如“主DNS服务器”，“管理员邮箱”，“刷新时间”等</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td>SOA示例见下</td>
+</tr>
+</tbody></table>
+<hr>
+<p><strong>针对PTR记录设计分层结构</strong>：</p>
+<ul>
+<li>IPv4地址，将IPv4地址四段反转，追加<code>.in-addr.arpa</code>，比如<code>192.168.1.100 -&gt; 反转 -&gt; 100.1.168.192 -&gt; 追加 -&gt; 100.1.168.192.in-addr.arpa</code></li>
+<li>IPv6地址，展开IPv6地址为32位十六进制，去掉<code>::</code>补<code>0</code>，每一位单独反转，用<code>.</code>分隔，追加<code>.ip6.arpa</code>，比如<code>2001:db8::1 -&gt; 展开 -&gt; 20010db8000000000000000000000001 -&gt; 反转每一位 -&gt; 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2 -&gt; 追加 -&gt; 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa</code></li>
+</ul>
+<hr>
+<p><strong>SOA示例</strong>：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">; 管理员邮箱admin@example.com须写为admin.example.com</span><br><span class="line"></span><br><span class="line">example.com.  IN  SOA  ns1.example.com.  admin.example.com. (</span><br><span class="line">    2026021201  ; 序列号 (SERIAL)</span><br><span class="line">    7200        ; 刷新时间 (REFRESH, 2小时)</span><br><span class="line">    3600        ; 重试时间 (RETRY, 1小时)</span><br><span class="line">    1209600     ; 过期时间 (EXPIRE, 14天)</span><br><span class="line">    3600        ; 不存在记录负生存时间 (NXDOMAIN TTL, 1小时)</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<h2 id="二、非常见资源记录"><a href="#二、非常见资源记录" class="headerlink" title="二、非常见资源记录"></a><strong>二、非常见资源记录</strong></h2><p>非常见资源记录，主要用于特殊网络场景、协议扩展或域名管理。</p>
+<p>以下是一些非常见资源记录。</p>
+<table>
+<thead>
+<tr>
+<th>资源记录类型</th>
+<th>核心作用</th>
+<th>组织形式是否适配分层结构</th>
+<th>与其他资源记录的关系</th>
+<th>示例（ZONE文件格式）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DNAME记录</td>
+<td>域名别名的“泛解析”，将一个子域名及其所有下级域名映射到另一个域名<br/>区别于CNAME：CNAME仅映射单个域名，DNAME支持“层级化域名批量映射”</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>api.example.com.   IN   DNAME   api.service.com.</code></td>
+</tr>
+<tr>
+<td>HINFO记录</td>
+<td>存储主机的硬件和操作系统信息</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>host1.example.com.   IN   HINFO   &quot;Intel x86_64&quot;   &quot;Linux 6.5.0&quot;</code></td>
+</tr>
+<tr>
+<td>SSHFP记录</td>
+<td>存储SSH服务器的公钥指纹，避免SSH登录时的“主机密钥未知”警告，提升安全性，但需客户端和服务器同时支持，普及率较低</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>server.example.com.   IN   SSHFP   1 2 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff</code></td>
+</tr>
+<tr>
+<td>IPSECKEY记录</td>
+<td>存储IPsec协议的密钥信息，用于IPsec隧道的密钥分发，需配合VPN设备配置，普通用户无需接触</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>host.example.com.  IN  IPSECKEY  10 0 2 .  AQABAAEAA...</code></td>
+</tr>
+<tr>
+<td>NSEC记录</td>
+<td>权威证明某域名<strong>不存在</strong>对应的资源记录，用于DNSSEC安全扩展</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.   IN   NSEC   www.example.com. A NS SOA MX TXT RRSIG NSEC</code></td>
+</tr>
+<tr>
+<td>NSEC3记录</td>
+<td>NSEC的升级版，通过哈希算法隐藏域名存在性，提升隐私性</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>1234567890ABCDEF.example.com.   IN   NSEC3  1 0 10 414243 9876543210FEDCBA A NS SOA MX TXT RRSIG NSEC3</code></td>
+</tr>
+<tr>
+<td>DNSKEY记录</td>
+<td>存储DNS区域的ZSK&#x2F;KSK公钥，为DNSSEC验签提供公钥基础，支撑双层签名体系</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.  IN  DNSKEY  256 3 8 AwEAA...</code></td>
+</tr>
+<tr>
+<td>DS记录</td>
+<td>存储KSK公钥的哈希摘要（含算法 + 摘要值），提交给上级域名服务器，构建DNSSEC信任链</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.  IN  DS  12345 8 2 4B1F9B5DCED890ABCDEF1234567890FEDCBA987</code></td>
+</tr>
+<tr>
+<td>RRSIG记录</td>
+<td>对DNS记录（如A记录、CNAME记录、DNSKEY记录等）进行数字签名，证明记录未被篡改</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.   IN   RRSIG  A     8  2  3600  20260301 20260215 12345 example.com. ...签名...</code></td>
+</tr>
+<tr>
+<td>ZONEMD记录</td>
+<td>对整个DNS区域的所有记录计算哈希值，验证区域数据的完整性，防止区域传输&#x2F;同步时篡改</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.   IN   ZONEMD   1  1  2026021101  abcdef123456...</code></td>
+</tr>
+<tr>
+<td>SRV记录</td>
+<td>指定特定服务的服务器地址、端口和优先级，用于企业内网服务发现</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>_minecraft._tcp.example.com.   IN   SRV   0 5 25565 mc.example.com.</code></td>
+</tr>
+<tr>
+<td>CAA记录</td>
+<td>指定允许为域名颁发SSL证书的机构，提升域名证书安全性，防止恶意机构颁发证书</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>@   IN   CAA   0   issuewild   &quot;letsencrypt.org&quot;</code></td>
+</tr>
+</tbody></table>
+]]></content>
+      <categories>
+        <category>网络原理</category>
+      </categories>
+  </entry>
+  <entry>
     <title>DNS网络协议</title>
     <url>/blog/2026/03/06/DNS%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE/</url>
     <content><![CDATA[<h2 id="一、DNS协议"><a href="#一、DNS协议" class="headerlink" title="一、DNS协议"></a><strong>一、DNS协议</strong></h2><p>DNS协议是实现域名解析的核心协议，作为应用层协议其使用的传输层协议——主要场景用UDP协议，部分场景用TCP协议。</p>
@@ -2723,196 +2913,6 @@
       </categories>
   </entry>
   <entry>
-    <title>DNS资源记录</title>
-    <url>/blog/2026/03/04/DNS%E8%B5%84%E6%BA%90%E8%AE%B0%E5%BD%95/</url>
-    <content><![CDATA[<p>DNS资源记录（Resource Record，RR）是DNS系统的核心，DNS Zone文件，DNS网络协议和DNS系统架构皆围绕其进行。</p>
-<p>介绍DNS资源记录，核心在于3个点：</p>
-<ul>
-<li>本身核心作用</li>
-<li>组织形式是否适配分层结构</li>
-<li>与其他资源记录的关系</li>
-</ul>
-<p>本文分“常见资源记录”和“非常见资源记录”两部分进行介绍。</p>
-<h2 id="一、常见资源记录"><a href="#一、常见资源记录" class="headerlink" title="一、常见资源记录"></a><strong>一、常见资源记录</strong></h2><table>
-<thead>
-<tr>
-<th>资源记录类型</th>
-<th>核心作用</th>
-<th>组织形式是否适配分层结构</th>
-<th>与其他资源记录的关系</th>
-<th>示例（ZONE文件格式）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>A记录</td>
-<td>将域名映射到IPv4地址</td>
-<td>索引项为域名天然适配</td>
-<td>同一域名不能同时存在A记录和CNAME记录，否则会导致解析冲突</td>
-<td><code>example.com.   IN   A   1.2.3.4</code></td>
-</tr>
-<tr>
-<td>AAAA记录</td>
-<td>将域名映射到IPv6地址</td>
-<td>索引项为域名天然适配</td>
-<td>同一域名不能同时存在AAAA记录和CNAME记录，否则会导致解析冲突</td>
-<td><code>example.com.   IN   AAAA   2001:db8::1</code></td>
-</tr>
-<tr>
-<td>CNAME记录</td>
-<td>为域名设置别名</td>
-<td>索引项为域名天然适配</td>
-<td>同一域名不能同时存在A&#x2F;AAAA记录和CNAME记录，否则会导致解析冲突</td>
-<td><code>www.example.com.   IN   CNAME   example.com.</code></td>
-</tr>
-<tr>
-<td>PTR记录</td>
-<td>将IP地址映射到域名</td>
-<td>索引项为IP不天然适配，须设计分层结构，见下</td>
-<td>&#x2F;</td>
-<td><code>4.3.2.1.in-addr.arpa.   IN   PTR   host.example.com.</code></td>
-</tr>
-<tr>
-<td>NS记录</td>
-<td>指定域名的权威DNS服务器</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.   IN   NS   ns1.example.com.</code></td>
-</tr>
-<tr>
-<td>MX记录</td>
-<td>指定域名的邮件服务器及对应优先级等</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.  IN  MX  10  mail.example.com.</code></td>
-</tr>
-<tr>
-<td>TXT记录</td>
-<td>存储域名相关的任意文本信息，用于“域名验证”，“邮件安全验证（SPF&#x2F;DKIM&#x2F;DMARC）”等</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.  IN   TXT   &quot;v=spf1 ip4:1.2.3.4 include:spf.qq.com include:spf.163.com ~all&quot;</code><br/><code>example.com.   IN   TXT   &quot;v=DKIM1; k=rsa; p=MIIBIjA&quot;</code><br/><code>example.com.   IN   TXT   &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc@你的域名.com; fo=1; adkim=s; aspf=s&quot;</code></td>
-</tr>
-<tr>
-<td>SOA记录</td>
-<td>起始授权机构记录，存储域名的核心管理信息，比如“主DNS服务器”，“管理员邮箱”，“刷新时间”等</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td>SOA示例见下</td>
-</tr>
-</tbody></table>
-<hr>
-<p><strong>针对PTR记录设计分层结构</strong>：</p>
-<ul>
-<li>IPv4地址，将IPv4地址四段反转，追加<code>.in-addr.arpa</code>，比如<code>192.168.1.100 -&gt; 反转 -&gt; 100.1.168.192 -&gt; 追加 -&gt; 100.1.168.192.in-addr.arpa</code></li>
-<li>IPv6地址，展开IPv6地址为32位十六进制，去掉<code>::</code>补<code>0</code>，每一位单独反转，用<code>.</code>分隔，追加<code>.ip6.arpa</code>，比如<code>2001:db8::1 -&gt; 展开 -&gt; 20010db8000000000000000000000001 -&gt; 反转每一位 -&gt; 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2 -&gt; 追加 -&gt; 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa</code></li>
-</ul>
-<hr>
-<p><strong>SOA示例</strong>：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">; 管理员邮箱admin@example.com须写为admin.example.com</span><br><span class="line"></span><br><span class="line">example.com.  IN  SOA  ns1.example.com.  admin.example.com. (</span><br><span class="line">    2026021201  ; 序列号 (SERIAL)</span><br><span class="line">    7200        ; 刷新时间 (REFRESH, 2小时)</span><br><span class="line">    3600        ; 重试时间 (RETRY, 1小时)</span><br><span class="line">    1209600     ; 过期时间 (EXPIRE, 14天)</span><br><span class="line">    3600        ; 不存在记录负生存时间 (NXDOMAIN TTL, 1小时)</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
-
-<h2 id="二、非常见资源记录"><a href="#二、非常见资源记录" class="headerlink" title="二、非常见资源记录"></a><strong>二、非常见资源记录</strong></h2><p>非常见资源记录，主要用于特殊网络场景、协议扩展或域名管理。</p>
-<p>以下是一些非常见资源记录。</p>
-<table>
-<thead>
-<tr>
-<th>资源记录类型</th>
-<th>核心作用</th>
-<th>组织形式是否适配分层结构</th>
-<th>与其他资源记录的关系</th>
-<th>示例（ZONE文件格式）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>DNAME记录</td>
-<td>域名别名的“泛解析”，将一个子域名及其所有下级域名映射到另一个域名<br/>区别于CNAME：CNAME仅映射单个域名，DNAME支持“层级化域名批量映射”</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>api.example.com.   IN   DNAME   api.service.com.</code></td>
-</tr>
-<tr>
-<td>HINFO记录</td>
-<td>存储主机的硬件和操作系统信息</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>host1.example.com.   IN   HINFO   &quot;Intel x86_64&quot;   &quot;Linux 6.5.0&quot;</code></td>
-</tr>
-<tr>
-<td>SSHFP记录</td>
-<td>存储SSH服务器的公钥指纹，避免SSH登录时的“主机密钥未知”警告，提升安全性，但需客户端和服务器同时支持，普及率较低</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>server.example.com.   IN   SSHFP   1 2 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff</code></td>
-</tr>
-<tr>
-<td>IPSECKEY记录</td>
-<td>存储IPsec协议的密钥信息，用于IPsec隧道的密钥分发，需配合VPN设备配置，普通用户无需接触</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>host.example.com.  IN  IPSECKEY  10 0 2 .  AQABAAEAA...</code></td>
-</tr>
-<tr>
-<td>NSEC记录</td>
-<td>权威证明某域名<strong>不存在</strong>对应的资源记录，用于DNSSEC安全扩展</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.   IN   NSEC   www.example.com. A NS SOA MX TXT RRSIG NSEC</code></td>
-</tr>
-<tr>
-<td>NSEC3记录</td>
-<td>NSEC的升级版，通过哈希算法隐藏域名存在性，提升隐私性</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>1234567890ABCDEF.example.com.   IN   NSEC3  1 0 10 414243 9876543210FEDCBA A NS SOA MX TXT RRSIG NSEC3</code></td>
-</tr>
-<tr>
-<td>DNSKEY记录</td>
-<td>存储DNS区域的ZSK&#x2F;KSK公钥，为DNSSEC验签提供公钥基础，支撑双层签名体系</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.  IN  DNSKEY  256 3 8 AwEAA...</code></td>
-</tr>
-<tr>
-<td>DS记录</td>
-<td>存储KSK公钥的哈希摘要（含算法 + 摘要值），提交给上级域名服务器，构建DNSSEC信任链</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.  IN  DS  12345 8 2 4B1F9B5DCED890ABCDEF1234567890FEDCBA987</code></td>
-</tr>
-<tr>
-<td>RRSIG记录</td>
-<td>对DNS记录（如A记录、CNAME记录、DNSKEY记录等）进行数字签名，证明记录未被篡改</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.   IN   RRSIG  A     8  2  3600  20260301 20260215 12345 example.com. ...签名...</code></td>
-</tr>
-<tr>
-<td>ZONEMD记录</td>
-<td>对整个DNS区域的所有记录计算哈希值，验证区域数据的完整性，防止区域传输&#x2F;同步时篡改</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.   IN   ZONEMD   1  1  2026021101  abcdef123456...</code></td>
-</tr>
-<tr>
-<td>SRV记录</td>
-<td>指定特定服务的服务器地址、端口和优先级，用于企业内网服务发现</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>_minecraft._tcp.example.com.   IN   SRV   0 5 25565 mc.example.com.</code></td>
-</tr>
-<tr>
-<td>CAA记录</td>
-<td>指定允许为域名颁发SSL证书的机构，提升域名证书安全性，防止恶意机构颁发证书</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>@   IN   CAA   0   issuewild   &quot;letsencrypt.org&quot;</code></td>
-</tr>
-</tbody></table>
-]]></content>
-      <categories>
-        <category>网络原理</category>
-      </categories>
-  </entry>
-  <entry>
     <title>Debian开启邮件MTA</title>
     <url>/blog/2019/01/17/Debian%E5%BC%80%E5%90%AF%E9%82%AE%E4%BB%B6MTA/</url>
     <content><![CDATA[<p>Debian上默认安装的邮件MTA是“Exim4”，开启“Exim4”的命令如下：</p>
@@ -2966,25 +2966,6 @@
       <categories>
         <category>计算机操作系统</category>
         <category>Linux</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>GFW原理</title>
-    <url>/blog/2024/02/06/GFW%E5%8E%9F%E7%90%86/</url>
-    <content><![CDATA[<h2 id="一、防火墙原理"><a href="#一、防火墙原理" class="headerlink" title="一、防火墙原理"></a><strong>一、防火墙原理</strong></h2><p>防火墙屏蔽主要有以下这3种形式：</p>
-<ol>
-<li>DNS污染，进行域名解析的时候，它返回给你错误的IP</li>
-<li>封杀IP地址</li>
-<li>关键词过滤</li>
-</ol>
-<h2 id="二、穿越防火墙原理"><a href="#二、穿越防火墙原理" class="headerlink" title="二、穿越防火墙原理"></a><strong>二、穿越防火墙原理</strong></h2><p>针对以上屏蔽方式，解决方案分别如下：</p>
-<ol>
-<li>针对1，我们可以通过Hosts文件，在本地进行域名解析</li>
-<li>针对2和3，只能通过加密代理等方式进行，比如使用GoAgent（Google服务器作为代理服务器），VPN，ShadowSocks，Skype等程序和机制</li>
-</ol>
-]]></content>
-      <categories>
-        <category>网络原理</category>
       </categories>
   </entry>
   <entry>
@@ -3193,6 +3174,25 @@
         <category>语言</category>
         <category>Java</category>
         <category>Java并发</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>GFW原理</title>
+    <url>/blog/2024/02/06/GFW%E5%8E%9F%E7%90%86/</url>
+    <content><![CDATA[<h2 id="一、防火墙原理"><a href="#一、防火墙原理" class="headerlink" title="一、防火墙原理"></a><strong>一、防火墙原理</strong></h2><p>防火墙屏蔽主要有以下这3种形式：</p>
+<ol>
+<li>DNS污染，进行域名解析的时候，它返回给你错误的IP</li>
+<li>封杀IP地址</li>
+<li>关键词过滤</li>
+</ol>
+<h2 id="二、穿越防火墙原理"><a href="#二、穿越防火墙原理" class="headerlink" title="二、穿越防火墙原理"></a><strong>二、穿越防火墙原理</strong></h2><p>针对以上屏蔽方式，解决方案分别如下：</p>
+<ol>
+<li>针对1，我们可以通过Hosts文件，在本地进行域名解析</li>
+<li>针对2和3，只能通过加密代理等方式进行，比如使用GoAgent（Google服务器作为代理服务器），VPN，ShadowSocks，Skype等程序和机制</li>
+</ol>
+]]></content>
+      <categories>
+        <category>网络原理</category>
       </categories>
   </entry>
   <entry>
@@ -4119,9 +4119,9 @@
 <p>执行<code>git log --graph --topo-order --decorate --oneline --all</code>命令，查看此时的提交节点拓扑图，结果如下：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">*   5ba2e1a (HEAD, master) Merge branch &#x27;dev&#x27;</span><br><span class="line">|\  </span><br><span class="line">| * 6252efa 4.txt</span><br><span class="line">* | 5c28268 3.txt</span><br><span class="line">|/  </span><br><span class="line">* 7a9965c alter again</span><br><span class="line">* d0c01f4 add again</span><br><span class="line">* 5fb58d0 delete</span><br><span class="line">* ba32a2c rename</span><br><span class="line">* 4c4c21a alter</span><br><span class="line">* 46400e7 add</span><br></pre></td></tr></table></figure>
 <h2 id="六、进阶——远程仓库"><a href="#六、进阶——远程仓库" class="headerlink" title="六、进阶——远程仓库"></a><strong>六、进阶——远程仓库</strong></h2><h3 id="6-1、说明"><a href="#6-1、说明" class="headerlink" title="6.1、说明"></a><strong>6.1、说明</strong></h3><p>远程仓库的作用：既可作为本地仓库的远程备份，又可作为多人协作的中间联络者。接下来以流行的Github上的远程仓库为例进行介绍。</p>
-<h3 id="6-2、实战"><a href="#6-2、实战" class="headerlink" title="6.2、实战"></a><strong>6.2、实战</strong></h3><h4 id="6-2-1、关联本地仓库和远程仓库"><a href="#6-2-1、关联本地仓库和远程仓库" class="headerlink" title="6.2.1、关联本地仓库和远程仓库"></a><strong>6.2.1、关联本地仓库和远程仓库</strong></h4><p><strong>1、命令和说明</strong><br>如果通过执行<code>git clone 远程仓库地址</code>命令方式，克隆远程仓库而创建得到本地仓库，那么该本地仓库已自动与远程仓库建立关联；如果通过在目录下执行<code>git init</code>命令而初始化创建得到本地仓库，那么后续可执行<code>git remote add SHORT_NAME 远程仓库地址（SHORT_NAME表示远程仓库别名，便于后续引用该远程仓库，默认的别名为origin）</code>命令建立该本地仓库与远程仓库的关联。<br><strong>2、实战</strong><br>在Github上新建一个远程仓库（假设远程仓库地址为“<a href="mailto:&#103;&#105;&#x74;&#x40;&#x67;&#x69;&#116;&#104;&#x75;&#98;&#46;&#99;&#x6f;&#x6d;">git@github.com</a>:dslztx&#x2F;learngit.git”），Git本地仓库使用已存在的“dslztx”本地仓库，将两者进行关联的命令为<code>git remote add origin git@github.com:dslztx/learngit.git</code>。</p>
-<h4 id="6-2-2、推送到远程仓库"><a href="#6-2-2、推送到远程仓库" class="headerlink" title="6.2.2、推送到远程仓库"></a><strong>6.2.2、推送到远程仓库</strong></h4><p><strong>1、命令和说明</strong><br><code>git push origin master</code>：将本地仓库的master分支的内容推送到远程仓库的master分支，如果有冲突，先解决冲突，再推送。<br><strong>2、实战</strong><br>在dslztx本地仓库下执行<code>git push origin master</code>命令，可发现“<a href="mailto:&#x67;&#x69;&#x74;&#x40;&#x67;&#105;&#x74;&#x68;&#x75;&#98;&#46;&#x63;&#x6f;&#109;">git@github.com</a>:dslztx&#x2F;learngit.git”指代的远程仓库下有了一个master分支，且该分支的内容与本地仓库的master分支内容一致。</p>
-<h4 id="6-2-3、从远程仓库拉取"><a href="#6-2-3、从远程仓库拉取" class="headerlink" title="6.2.3、从远程仓库拉取"></a><strong>6.2.3、从远程仓库拉取</strong></h4><p><strong>1、命令和说明</strong><br><code>git pull origin master</code>：从远程仓库的master分支拉取内容到本地仓库的master分支。<br><strong>2、实战</strong><br>在dslztx本地仓库下执行<code>git pull origin master</code>命令，可发现本地仓库master分支的内容与“<a href="mailto:&#103;&#x69;&#x74;&#64;&#x67;&#105;&#116;&#x68;&#x75;&#x62;&#46;&#x63;&#111;&#x6d;">git@github.com</a>:dslztx&#x2F;learngit.git”所指代远程仓库下master分支内容一致。</p>
+<h3 id="6-2、实战"><a href="#6-2、实战" class="headerlink" title="6.2、实战"></a><strong>6.2、实战</strong></h3><h4 id="6-2-1、关联本地仓库和远程仓库"><a href="#6-2-1、关联本地仓库和远程仓库" class="headerlink" title="6.2.1、关联本地仓库和远程仓库"></a><strong>6.2.1、关联本地仓库和远程仓库</strong></h4><p><strong>1、命令和说明</strong><br>如果通过执行<code>git clone 远程仓库地址</code>命令方式，克隆远程仓库而创建得到本地仓库，那么该本地仓库已自动与远程仓库建立关联；如果通过在目录下执行<code>git init</code>命令而初始化创建得到本地仓库，那么后续可执行<code>git remote add SHORT_NAME 远程仓库地址（SHORT_NAME表示远程仓库别名，便于后续引用该远程仓库，默认的别名为origin）</code>命令建立该本地仓库与远程仓库的关联。<br><strong>2、实战</strong><br>在Github上新建一个远程仓库（假设远程仓库地址为“<a href="mailto:&#103;&#105;&#116;&#64;&#103;&#105;&#x74;&#104;&#117;&#x62;&#46;&#99;&#x6f;&#109;">git@github.com</a>:dslztx&#x2F;learngit.git”），Git本地仓库使用已存在的“dslztx”本地仓库，将两者进行关联的命令为<code>git remote add origin git@github.com:dslztx/learngit.git</code>。</p>
+<h4 id="6-2-2、推送到远程仓库"><a href="#6-2-2、推送到远程仓库" class="headerlink" title="6.2.2、推送到远程仓库"></a><strong>6.2.2、推送到远程仓库</strong></h4><p><strong>1、命令和说明</strong><br><code>git push origin master</code>：将本地仓库的master分支的内容推送到远程仓库的master分支，如果有冲突，先解决冲突，再推送。<br><strong>2、实战</strong><br>在dslztx本地仓库下执行<code>git push origin master</code>命令，可发现“<a href="mailto:&#103;&#105;&#x74;&#x40;&#x67;&#105;&#116;&#104;&#117;&#x62;&#46;&#x63;&#x6f;&#x6d;">git@github.com</a>:dslztx&#x2F;learngit.git”指代的远程仓库下有了一个master分支，且该分支的内容与本地仓库的master分支内容一致。</p>
+<h4 id="6-2-3、从远程仓库拉取"><a href="#6-2-3、从远程仓库拉取" class="headerlink" title="6.2.3、从远程仓库拉取"></a><strong>6.2.3、从远程仓库拉取</strong></h4><p><strong>1、命令和说明</strong><br><code>git pull origin master</code>：从远程仓库的master分支拉取内容到本地仓库的master分支。<br><strong>2、实战</strong><br>在dslztx本地仓库下执行<code>git pull origin master</code>命令，可发现本地仓库master分支的内容与“<a href="mailto:&#103;&#105;&#x74;&#64;&#x67;&#x69;&#x74;&#104;&#x75;&#x62;&#46;&#x63;&#x6f;&#109;">git@github.com</a>:dslztx&#x2F;learngit.git”所指代远程仓库下master分支内容一致。</p>
 <h2 id="七、进阶——标签管理"><a href="#七、进阶——标签管理" class="headerlink" title="七、进阶——标签管理"></a><strong>七、进阶——标签管理</strong></h2><h3 id="7-1、说明"><a href="#7-1、说明" class="headerlink" title="7.1、说明"></a><strong>7.1、说明</strong></h3><p>标签的作用：作为提交节点的别名，相较于提交节点ID，更加便于记忆和使用。</p>
 <h3 id="7-2、实战"><a href="#7-2、实战" class="headerlink" title="7.2、实战"></a><strong>7.2、实战</strong></h3><h4 id="7-2-1、查看标签"><a href="#7-2-1、查看标签" class="headerlink" title="7.2.1、查看标签"></a><strong>7.2.1、查看标签</strong></h4><p><strong>1、命令和说明</strong><br><code>git tag</code>：查看所有标签，标签默认按照标签名称的字典序进行排序。<br><strong>2、实战</strong><br>参见下面小节。</p>
 <h4 id="7-2-2、查看标签对应版本信息"><a href="#7-2-2、查看标签对应版本信息" class="headerlink" title="7.2.2、查看标签对应版本信息"></a><strong>7.2.2、查看标签对应版本信息</strong></h4><p><strong>1、命令和说明</strong><br><code>git show TAG_NAME</code>：查看指定标签对应的版本的信息。<br><strong>2、实战</strong><br>参见下面小节。</p>
@@ -4567,6 +4567,89 @@
 <h2 id="五、实验"><a href="#五、实验" class="headerlink" title="五、实验"></a><strong>五、实验</strong></h2><p>Web服务使用<a href="https://github.com/dslztx/blog-material/tree/master/http/web.py">这个</a>。</p>
 <h3 id="5-1、GET请求"><a href="#5-1、GET请求" class="headerlink" title="5.1、GET请求"></a><strong>5.1、GET请求</strong></h3><p>见“<a href="https://github.com/dslztx/blog-material/tree/master/http/http%231.0/get">Get实验</a>”。</p>
 <h3 id="5-2、POST请求"><a href="#5-2、POST请求" class="headerlink" title="5.2、POST请求"></a><strong>5.2、POST请求</strong></h3><p>见“<a href="https://github.com/dslztx/blog-material/tree/master/http/http%231.0/post">Post实验</a>”。</p>
+]]></content>
+      <categories>
+        <category>网络原理</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>HTTP#1.1协议</title>
+    <url>/blog/2026/07/08/HTTP-1.1/</url>
+    <content><![CDATA[<p>HTTP&#x2F;1.1于1997年发布（RFC2616），是对HTTP&#x2F;1.0的全方位优化升级，也是<font color='red'>服役时间最长、至今仍大规模使用</font>的经典版本，解决了1.0版本的核心性能痛点。</p>
+<h2 id="一、传输层协议"><a href="#一、传输层协议" class="headerlink" title="一、传输层协议"></a><strong>一、传输层协议</strong></h2><p>选用的传输层协议：TCP协议。</p>
+<h2 id="二、报文格式"><a href="#二、报文格式" class="headerlink" title="二、报文格式"></a><strong>二、报文格式</strong></h2><p>首先介绍“连接”和“报文”二层模型：</p>
+<ol>
+<li>HTTP&#x2F;1.1连接：所有数据都在HTTP&#x2F;1.1连接上传输，HTTP&#x2F;1.1连接底层是TCP连接</li>
+<li>HTTP&#x2F;1.1报文：文本协议格式</li>
+</ol>
+<p>HTTP&#x2F;1.1报文延续HTTP&#x2F;1.0报文格式，“增加新请求头和响应头&#x2F;更新废弃现有请求头和响应头&#x2F;增加请求方法&#x2F;增加响应状态码”以实现更多功能或者优化现有功能。</p>
+<p>比如：</p>
+<ul>
+<li>更丰富的缓存控制：HTTP&#x2F;1.1中新增<code>Cache-Control</code>、<code>If-None-Match</code>、<code>If-Match</code>、<code>Vary</code>、<code>Etag</code>等跟缓存控制有关的请求和响应头</li>
+<li>强制要求传递Host请求头，以优雅（相较于“通过不同端口部署多个域名”）支持单台服务器部署多个域名</li>
+<li>引入断点续传与范围请求支持：增加<code>Range</code>、<code>If-Range</code>、<code>Accept-Ranges</code>和<code>Content-Range</code>请求和响应头以及<code>206 Partial Content</code>和<code>416 Range Not Satisfiable</code>响应状态码，以支持断点续传与范围请求</li>
+<li>引入流式响应支持：增加<code>Transfer-Encoding</code>响应头，当配为<code>chunked</code>时允许服务器在不知道最终内容大小时，动态地、流式地发送响应。在响应时，<code>Transfer-Encoding: chunked</code>和<code>Content-Length</code>两个响应头互斥</li>
+<li>新增5个请求方法，丰富请求能力：<ul>
+<li>PUT：完整替换资源</li>
+<li>OPTIONS：查询服务器支持的方法&#x2F;能力</li>
+<li>DELETE：删除资源</li>
+<li>TRACE：回显请求路径，用于诊断，有安全风险</li>
+<li>CONNECT：建立隧道，用于代理</li>
+</ul>
+</li>
+<li>新增大量响应状态码，提供更好的响应状态：<ul>
+<li>100 Continue</li>
+<li>205 Reset Content</li>
+<li>307 Temporary Redirect</li>
+<li>…</li>
+</ul>
+</li>
+</ul>
+<h2 id="三、HTTP事务"><a href="#三、HTTP事务" class="headerlink" title="三、HTTP事务"></a><strong>三、HTTP事务</strong></h2><p>在HTTP&#x2F;1.1，只有一个HTTP事务——“业务事务”。</p>
+<p>接下来介绍业务事务：</p>
+<ol>
+<li>内容：客户端发起请求（由请求报文构成）、服务器进行响应（由响应报文构成）</li>
+<li>生命周期：交谈级</li>
+<li>传输载体：<code>传输载体生命周期要求大于等于业务事务 + 内部请求响应关联通过“有序发送接收”实现 + 为简单健壮设计故 -&gt; 最终要求传输载体生命周期须跟业务事务一致都为交谈级</code>，最后选用HTTP&#x2F;1.1连接时间片方案，即：HTTP&#x2F;1.1连接时间片上载且只承载一个业务事务，伴随该事务结束该连接时间片关闭</li>
+<li>请求响应关联<ul>
+<li>内部：有序发送接收</li>
+<li><code>业务事务</code>之间：不同的HTTP&#x2F;1.1连接时间片</li>
+</ul>
+</li>
+</ol>
+<p>性能：</p>
+<ol>
+<li>客户端服务器会话有N个业务事务，一条HTTP&#x2F;1.1连接包含有N个时间片，因此只需要一条HTTP&#x2F;1.1连接，但以上复用HTTP&#x2F;1.1连接方式为排队式复用，会产生额外的排队时延（常被称为“<font color='red'>HTTP队头阻塞时延</font>”），会避免该排队时延，实际中的HTTP&#x2F;1.1连接数量须大于<code>QPS * 一次请求响应的RT</code>，最终：会话最多HTTP&#x2F;1.1连接数量 &gt; <code>QPS * 一次请求响应的RT</code></li>
+<li>单次业务事务RT &#x3D; 单次业务事务本身RT + 0（所用HTTP&#x2F;1.1连接是已有复用）&#x2F;HTTP&#x2F;1.1连接建立RT（所用HTTP&#x2F;1.1连接是新建立，属于少数情形）</li>
+</ol>
+<h2 id="四、通信时序"><a href="#四、通信时序" class="headerlink" title="四、通信时序"></a><strong>四、通信时序</strong></h2><p>通信时序：</p>
+<ol>
+<li>HTTP&#x2F;1.1连接建立时机：跟客户端具体实现有关，一般是——提前建立一定数量HTTP&#x2F;1.1连接置入连接池供后续获取，使用发现资源不足即时创建新HTTP&#x2F;1.1连接补充入池</li>
+<li>HTTP&#x2F;1.1连接池中HTTP&#x2F;1.1连接关闭条件：<ul>
+<li>正常关闭：<ul>
+<li>客户端发送<code>Connection: close</code>请求报文</li>
+<li>服务器发送<code>Connection: close</code>响应报文</li>
+<li>服务器设置一个空闲超时时间，连接该时间内没有新的请求</li>
+</ul>
+</li>
+<li>异常关闭<ul>
+<li>HTTP&#x2F;1.1会话出现严重故障，比如“协议解析失败（例如请求体&#x2F;响应体长度与<code>Content-Length</code>头不匹配）”，“服务器拒绝响应”</li>
+<li>TCP连接因网络故障等原因直接关闭</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>时序图见下图1、下图2、下图3</li>
+</ol>
+<p>图1（建立HTTP&#x2F;1.1连接置入HTTP&#x2F;1.1连接池）</p>
+<p><img src="https://blog.dslztx.top/imgs/20260708-1-1.svg"></p>
+<p>图2 主时序</p>
+<p><img src="https://blog.dslztx.top/imgs/20260708-1-2.svg"></p>
+<p>图3 HTTP&#x2F;1.1连接池HTTP&#x2F;1.1连接关闭</p>
+<p><img src="https://blog.dslztx.top/imgs/20260708-1-3.svg"></p>
+<h2 id="五、实验"><a href="#五、实验" class="headerlink" title="五、实验"></a><strong>五、实验</strong></h2><p>Web服务使用<a href="https://github.com/dslztx/blog-material/tree/master/http/web.py">这个</a>。</p>
+<h3 id="5-1、GET请求"><a href="#5-1、GET请求" class="headerlink" title="5.1、GET请求"></a><strong>5.1、GET请求</strong></h3><p>见“<a href="https://github.com/dslztx/blog-material/tree/master/http/http%231.1/get">Get实验</a>”。</p>
+<h3 id="5-2、POST请求"><a href="#5-2、POST请求" class="headerlink" title="5.2、POST请求"></a><strong>5.2、POST请求</strong></h3><p>见“<a href="https://github.com/dslztx/blog-material/tree/master/http/http%231.1/post">Post实验</a>”。</p>
 ]]></content>
       <categories>
         <category>网络原理</category>
@@ -8648,6 +8731,31 @@ text-align: center
       </tags>
   </entry>
   <entry>
+    <title>Java打印日志最佳实践</title>
+    <url>/blog/2016/08/13/Java%E6%89%93%E5%8D%B0%E6%97%A5%E5%BF%97%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/</url>
+    <content><![CDATA[<h2 id="一、只记录DEBUG，INFO和ERROR级别日志"><a href="#一、只记录DEBUG，INFO和ERROR级别日志" class="headerlink" title="一、只记录DEBUG，INFO和ERROR级别日志"></a><strong>一、只记录DEBUG，INFO和ERROR级别日志</strong></h2><p>只记录DEBUG，INFO和ERROR级别的日志信息，DEBUG级别日志记录“调试信息”，INFO级别日志记录“一般信息”，ERROR级别日志记录“异常信息”，这3个级别的日志记录已经能够充分包含关键有价值的信息；如果再记录其他级别的日志信息，一方面，这些日志信息的价值度不是很高（DEBUG，INFO和ERROR这3个级别的日志信息已经能够充分包含关键有价值的信息），另外一方面，过多的日志信息会降低可读性。<br>需要特别强调的是，DEBUG级别的日志记录非常重要，它与INFO级别的日志记录和ERROR级别的日志记录一起，能够充分包含关键有价值的信息，三者缺一不可。<br>举例子说明DEBUG级别日志记录的重要性，我们常常使用第三方库（比如Spring，Mybatis等），在使用这些第三方库的过程中，如果遇到问题，我们往往可以通过设置“将DEBUG级别的日志记录显式打印出来”，从而获得排查问题的线索。因此，如果某些第三方库没有记录DEBUG级别的日志信息，那么它们的易用性就会受到很大的损害。</p>
+<h2 id="二、只在调试模式下显式打印DEBUG级别日志信息"><a href="#二、只在调试模式下显式打印DEBUG级别日志信息" class="headerlink" title="二、只在调试模式下显式打印DEBUG级别日志信息"></a><strong>二、只在调试模式下显式打印DEBUG级别日志信息</strong></h2><p>“一、只记录DEBUG，INFO和ERROR级别日志”中介绍到需要记录DEBUG，INFO和ERROR级别的日志信息，但是，需要注意的是，在一般模式下，只显式打印INFO和ERROR级别的日志信息，而不显式打印DEBUG级别的日志信息。这是因为在一般模式下，DEBUG级别的日志信息并没有很大价值，如果显式打印会降低可读性，只有在调试模式时，才需要将DEBUG，INFO和ERROR这3个级别的日志信息一起同时显式打印。</p>
+<h2 id="三、日志记录内容：日志级别，时间，地点，人物，事件"><a href="#三、日志记录内容：日志级别，时间，地点，人物，事件" class="headerlink" title="三、日志记录内容：日志级别，时间，地点，人物，事件"></a><strong>三、日志记录内容：日志级别，时间，地点，人物，事件</strong></h2><h3 id="3-1、概念"><a href="#3-1、概念" class="headerlink" title="3.1、概念"></a><strong>3.1、概念</strong></h3><p>日志级别：根据“一、只记录DEBUG，INFO和ERROR级别日志”，日志级别可取值有“DEBUG，INFO和ERROR”<br>时间：日志记录行为发生时间<br>地点：日志记录行为发生时所处类，根据具体情况可取“全限定类类名”或者“简单类类名”<br>人物：进行日志记录行为的当前线程的线程名称<br>事件：使用日志进行记录的事件内容</p>
+<h3 id="3-2、举例说明"><a href="#3-2、举例说明" class="headerlink" title="3.2、举例说明"></a><strong>3.2、举例说明</strong></h3><p>选择使用Log4J日志框架，使用的Log4J日志框架配置文件内容如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">log4j.rootLogger=INFO, file</span><br><span class="line"></span><br><span class="line">log4j.appender.file=org.apache.log4j.RollingFileAppender</span><br><span class="line">log4j.appender.file.File=logging.log</span><br><span class="line">log4j.appender.file.layout=org.apache.log4j.PatternLayout</span><br><span class="line">log4j.appender.file.layout.ConversionPattern=%p %d&#123;yyyy-MM-dd HH:mm:ss&#125; %c %t - %m%n</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<p>现有如下类：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">package com.dslztx;</span><br><span class="line"></span><br><span class="line">import org.apache.log4j.Logger;</span><br><span class="line"></span><br><span class="line">public class Main &#123;</span><br><span class="line">    private static final Logger LOG = Logger.getLogger(Main.class);</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) &#123;</span><br><span class="line">        new Thread(new Runnable() &#123;</span><br><span class="line">            public void run() &#123;</span><br><span class="line">                LOG.info(&quot;Run Thread&quot;);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;, &quot;ThreadName&quot;).start();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>运行以上类main方法之后，日志文件内容如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">INFO 2016-08-13 19:18:24 com.dslztx.Main ThreadName - Run Thread</span><br></pre></td></tr></table></figure>
+<h2 id="四、日志对人必须具有可读性"><a href="#四、日志对人必须具有可读性" class="headerlink" title="四、日志对人必须具有可读性"></a><strong>四、日志对人必须具有可读性</strong></h2><p>日志对人必须具有可读性，这个“人”一般是指具有使用Linux下基本的文本处理命令（比如grep，sed，cut，tail等命令）能力的人。</p>
+<br/>
+参考文献：
+[1]https://blog.log4d.com/2015/10/how-to-log/
+[2]http://dev.splunk.com/view/logging-best-practices/SP-CAAADP6
+]]></content>
+      <categories>
+        <category>语言</category>
+      </categories>
+      <tags>
+        <tag>日志</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>Java并发编程基础</title>
     <url>/blog/2020/07/31/Java%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/</url>
     <content><![CDATA[<h2 id="一、线程基本含义"><a href="#一、线程基本含义" class="headerlink" title="一、线程基本含义"></a><strong>一、线程基本含义</strong></h2><h3 id="1-1、Java线程与操作系统线程"><a href="#1-1、Java线程与操作系统线程" class="headerlink" title="1.1、Java线程与操作系统线程"></a><strong>1.1、Java线程与操作系统线程</strong></h3><p>Java线程由Java语言模型提供并确保在不同操作系统环境上的语义一致性，JDK负责具体实现和屏蔽操作系统环境差异，比如在现代Linux操作系统中，Java线程会被映射到Linux原生线程。</p>
@@ -9126,31 +9234,6 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>Java打印日志最佳实践</title>
-    <url>/blog/2016/08/13/Java%E6%89%93%E5%8D%B0%E6%97%A5%E5%BF%97%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/</url>
-    <content><![CDATA[<h2 id="一、只记录DEBUG，INFO和ERROR级别日志"><a href="#一、只记录DEBUG，INFO和ERROR级别日志" class="headerlink" title="一、只记录DEBUG，INFO和ERROR级别日志"></a><strong>一、只记录DEBUG，INFO和ERROR级别日志</strong></h2><p>只记录DEBUG，INFO和ERROR级别的日志信息，DEBUG级别日志记录“调试信息”，INFO级别日志记录“一般信息”，ERROR级别日志记录“异常信息”，这3个级别的日志记录已经能够充分包含关键有价值的信息；如果再记录其他级别的日志信息，一方面，这些日志信息的价值度不是很高（DEBUG，INFO和ERROR这3个级别的日志信息已经能够充分包含关键有价值的信息），另外一方面，过多的日志信息会降低可读性。<br>需要特别强调的是，DEBUG级别的日志记录非常重要，它与INFO级别的日志记录和ERROR级别的日志记录一起，能够充分包含关键有价值的信息，三者缺一不可。<br>举例子说明DEBUG级别日志记录的重要性，我们常常使用第三方库（比如Spring，Mybatis等），在使用这些第三方库的过程中，如果遇到问题，我们往往可以通过设置“将DEBUG级别的日志记录显式打印出来”，从而获得排查问题的线索。因此，如果某些第三方库没有记录DEBUG级别的日志信息，那么它们的易用性就会受到很大的损害。</p>
-<h2 id="二、只在调试模式下显式打印DEBUG级别日志信息"><a href="#二、只在调试模式下显式打印DEBUG级别日志信息" class="headerlink" title="二、只在调试模式下显式打印DEBUG级别日志信息"></a><strong>二、只在调试模式下显式打印DEBUG级别日志信息</strong></h2><p>“一、只记录DEBUG，INFO和ERROR级别日志”中介绍到需要记录DEBUG，INFO和ERROR级别的日志信息，但是，需要注意的是，在一般模式下，只显式打印INFO和ERROR级别的日志信息，而不显式打印DEBUG级别的日志信息。这是因为在一般模式下，DEBUG级别的日志信息并没有很大价值，如果显式打印会降低可读性，只有在调试模式时，才需要将DEBUG，INFO和ERROR这3个级别的日志信息一起同时显式打印。</p>
-<h2 id="三、日志记录内容：日志级别，时间，地点，人物，事件"><a href="#三、日志记录内容：日志级别，时间，地点，人物，事件" class="headerlink" title="三、日志记录内容：日志级别，时间，地点，人物，事件"></a><strong>三、日志记录内容：日志级别，时间，地点，人物，事件</strong></h2><h3 id="3-1、概念"><a href="#3-1、概念" class="headerlink" title="3.1、概念"></a><strong>3.1、概念</strong></h3><p>日志级别：根据“一、只记录DEBUG，INFO和ERROR级别日志”，日志级别可取值有“DEBUG，INFO和ERROR”<br>时间：日志记录行为发生时间<br>地点：日志记录行为发生时所处类，根据具体情况可取“全限定类类名”或者“简单类类名”<br>人物：进行日志记录行为的当前线程的线程名称<br>事件：使用日志进行记录的事件内容</p>
-<h3 id="3-2、举例说明"><a href="#3-2、举例说明" class="headerlink" title="3.2、举例说明"></a><strong>3.2、举例说明</strong></h3><p>选择使用Log4J日志框架，使用的Log4J日志框架配置文件内容如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">log4j.rootLogger=INFO, file</span><br><span class="line"></span><br><span class="line">log4j.appender.file=org.apache.log4j.RollingFileAppender</span><br><span class="line">log4j.appender.file.File=logging.log</span><br><span class="line">log4j.appender.file.layout=org.apache.log4j.PatternLayout</span><br><span class="line">log4j.appender.file.layout.ConversionPattern=%p %d&#123;yyyy-MM-dd HH:mm:ss&#125; %c %t - %m%n</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<p>现有如下类：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">package com.dslztx;</span><br><span class="line"></span><br><span class="line">import org.apache.log4j.Logger;</span><br><span class="line"></span><br><span class="line">public class Main &#123;</span><br><span class="line">    private static final Logger LOG = Logger.getLogger(Main.class);</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) &#123;</span><br><span class="line">        new Thread(new Runnable() &#123;</span><br><span class="line">            public void run() &#123;</span><br><span class="line">                LOG.info(&quot;Run Thread&quot;);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;, &quot;ThreadName&quot;).start();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>运行以上类main方法之后，日志文件内容如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">INFO 2016-08-13 19:18:24 com.dslztx.Main ThreadName - Run Thread</span><br></pre></td></tr></table></figure>
-<h2 id="四、日志对人必须具有可读性"><a href="#四、日志对人必须具有可读性" class="headerlink" title="四、日志对人必须具有可读性"></a><strong>四、日志对人必须具有可读性</strong></h2><p>日志对人必须具有可读性，这个“人”一般是指具有使用Linux下基本的文本处理命令（比如grep，sed，cut，tail等命令）能力的人。</p>
-<br/>
-参考文献：
-[1]https://blog.log4d.com/2015/10/how-to-log/
-[2]http://dev.splunk.com/view/logging-best-practices/SP-CAAADP6
-]]></content>
-      <categories>
-        <category>语言</category>
-      </categories>
-      <tags>
-        <tag>日志</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Java技术栈中的伪流行</title>
     <url>/blog/2018/04/14/Java%E6%8A%80%E6%9C%AF%E6%A0%88%E4%B8%AD%E7%9A%84%E4%BC%AA%E6%B5%81%E8%A1%8C/</url>
     <content><![CDATA[<p>很多“流行”都是“伪流行”，不结合具体应用强行使用只会带来负面效果。</p>
@@ -9624,18 +9707,6 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>Java编程思想第4版</title>
-    <url>/blog/2018/07/29/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3%E7%AC%AC4%E7%89%88/</url>
-    <content><![CDATA[<h2 id="一、-对象导论"><a href="#一、-对象导论" class="headerlink" title="一、 对象导论"></a><strong>一、 对象导论</strong></h2><h2 id="二、一切都是对象"><a href="#二、一切都是对象" class="headerlink" title="二、一切都是对象"></a><strong>二、一切都是对象</strong></h2><h2 id="三、操作符"><a href="#三、操作符" class="headerlink" title="三、操作符"></a><strong>三、操作符</strong></h2><h2 id="四、控制执行流程"><a href="#四、控制执行流程" class="headerlink" title="四、控制执行流程"></a><strong>四、控制执行流程</strong></h2><h2 id="五、初始化与清理"><a href="#五、初始化与清理" class="headerlink" title="五、初始化与清理"></a><strong>五、初始化与清理</strong></h2><h2 id="六、访问权限控制"><a href="#六、访问权限控制" class="headerlink" title="六、访问权限控制"></a><strong>六、访问权限控制</strong></h2><h2 id="七、复用类"><a href="#七、复用类" class="headerlink" title="七、复用类"></a><strong>七、复用类</strong></h2><h2 id="八、多态"><a href="#八、多态" class="headerlink" title="八、多态"></a><strong>八、多态</strong></h2><h2 id="九、接口"><a href="#九、接口" class="headerlink" title="九、接口"></a><strong>九、接口</strong></h2><h2 id="十、内部类"><a href="#十、内部类" class="headerlink" title="十、内部类"></a><strong>十、内部类</strong></h2><h2 id="十一、持有对象"><a href="#十一、持有对象" class="headerlink" title="十一、持有对象"></a><strong>十一、持有对象</strong></h2><h2 id="十二、通过异常处理错误"><a href="#十二、通过异常处理错误" class="headerlink" title="十二、通过异常处理错误"></a><strong>十二、通过异常处理错误</strong></h2><h2 id="十三、字符串"><a href="#十三、字符串" class="headerlink" title="十三、字符串"></a><strong>十三、字符串</strong></h2><h2 id="十四、类型信息"><a href="#十四、类型信息" class="headerlink" title="十四、类型信息"></a><strong>十四、类型信息</strong></h2><h2 id="十五、泛型"><a href="#十五、泛型" class="headerlink" title="十五、泛型"></a><strong>十五、泛型</strong></h2><h2 id="十六、数组"><a href="#十六、数组" class="headerlink" title="十六、数组"></a><strong>十六、数组</strong></h2><h2 id="十七、容器深入研究"><a href="#十七、容器深入研究" class="headerlink" title="十七、容器深入研究"></a><strong>十七、容器深入研究</strong></h2><h2 id="十八、Java-I-O系统"><a href="#十八、Java-I-O系统" class="headerlink" title="十八、Java I&#x2F;O系统"></a><strong>十八、Java I&#x2F;O系统</strong></h2><h2 id="十九、枚举类型"><a href="#十九、枚举类型" class="headerlink" title="十九、枚举类型"></a><strong>十九、枚举类型</strong></h2><h2 id="二十、注解"><a href="#二十、注解" class="headerlink" title="二十、注解"></a><strong>二十、注解</strong></h2><h2 id="二十一、并发"><a href="#二十一、并发" class="headerlink" title="二十一、并发"></a><strong>二十一、并发</strong></h2><p>关联内容博文：<br>0. <a href="/blog/2020/07/31/Java%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/" title="Java并发编程基础">Java并发编程基础</a></p>
-<h2 id="二十二、图形化用户界面"><a href="#二十二、图形化用户界面" class="headerlink" title="二十二、图形化用户界面"></a><strong>二十二、图形化用户界面</strong></h2><br/>
-附录A 补充材料
-附录B 资源
-]]></content>
-      <categories>
-        <category>书籍文档</category>
-      </categories>
-  </entry>
-  <entry>
     <title>Java编程思想#访问权限控制</title>
     <url>/blog/2017/12/04/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6/</url>
     <content><![CDATA[<h2 id="一、Java的包机制"><a href="#一、Java的包机制" class="headerlink" title="一、Java的包机制"></a><strong>一、Java的包机制</strong></h2><h3 id="1-1、包机制的基本概念"><a href="#1-1、包机制的基本概念" class="headerlink" title="1.1、包机制的基本概念"></a><strong>1.1、包机制的基本概念</strong></h3><p>包机制是一个代码组织方案，用来解决名称冲突问题。为使得包的命名是独一无二的，常用的一个命名方案是使用反顺序的域名作为顶级包名。包的命名层次与目录层次结构一一对应。</p>
@@ -9733,6 +9804,18 @@ text-align: center
       <categories>
         <category>语言</category>
         <category>Java</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Java编程思想第4版</title>
+    <url>/blog/2018/07/29/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3%E7%AC%AC4%E7%89%88/</url>
+    <content><![CDATA[<h2 id="一、-对象导论"><a href="#一、-对象导论" class="headerlink" title="一、 对象导论"></a><strong>一、 对象导论</strong></h2><h2 id="二、一切都是对象"><a href="#二、一切都是对象" class="headerlink" title="二、一切都是对象"></a><strong>二、一切都是对象</strong></h2><h2 id="三、操作符"><a href="#三、操作符" class="headerlink" title="三、操作符"></a><strong>三、操作符</strong></h2><h2 id="四、控制执行流程"><a href="#四、控制执行流程" class="headerlink" title="四、控制执行流程"></a><strong>四、控制执行流程</strong></h2><h2 id="五、初始化与清理"><a href="#五、初始化与清理" class="headerlink" title="五、初始化与清理"></a><strong>五、初始化与清理</strong></h2><h2 id="六、访问权限控制"><a href="#六、访问权限控制" class="headerlink" title="六、访问权限控制"></a><strong>六、访问权限控制</strong></h2><h2 id="七、复用类"><a href="#七、复用类" class="headerlink" title="七、复用类"></a><strong>七、复用类</strong></h2><h2 id="八、多态"><a href="#八、多态" class="headerlink" title="八、多态"></a><strong>八、多态</strong></h2><h2 id="九、接口"><a href="#九、接口" class="headerlink" title="九、接口"></a><strong>九、接口</strong></h2><h2 id="十、内部类"><a href="#十、内部类" class="headerlink" title="十、内部类"></a><strong>十、内部类</strong></h2><h2 id="十一、持有对象"><a href="#十一、持有对象" class="headerlink" title="十一、持有对象"></a><strong>十一、持有对象</strong></h2><h2 id="十二、通过异常处理错误"><a href="#十二、通过异常处理错误" class="headerlink" title="十二、通过异常处理错误"></a><strong>十二、通过异常处理错误</strong></h2><h2 id="十三、字符串"><a href="#十三、字符串" class="headerlink" title="十三、字符串"></a><strong>十三、字符串</strong></h2><h2 id="十四、类型信息"><a href="#十四、类型信息" class="headerlink" title="十四、类型信息"></a><strong>十四、类型信息</strong></h2><h2 id="十五、泛型"><a href="#十五、泛型" class="headerlink" title="十五、泛型"></a><strong>十五、泛型</strong></h2><h2 id="十六、数组"><a href="#十六、数组" class="headerlink" title="十六、数组"></a><strong>十六、数组</strong></h2><h2 id="十七、容器深入研究"><a href="#十七、容器深入研究" class="headerlink" title="十七、容器深入研究"></a><strong>十七、容器深入研究</strong></h2><h2 id="十八、Java-I-O系统"><a href="#十八、Java-I-O系统" class="headerlink" title="十八、Java I&#x2F;O系统"></a><strong>十八、Java I&#x2F;O系统</strong></h2><h2 id="十九、枚举类型"><a href="#十九、枚举类型" class="headerlink" title="十九、枚举类型"></a><strong>十九、枚举类型</strong></h2><h2 id="二十、注解"><a href="#二十、注解" class="headerlink" title="二十、注解"></a><strong>二十、注解</strong></h2><h2 id="二十一、并发"><a href="#二十一、并发" class="headerlink" title="二十一、并发"></a><strong>二十一、并发</strong></h2><p>关联内容博文：<br>0. <a href="/blog/2020/07/31/Java%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/" title="Java并发编程基础">Java并发编程基础</a></p>
+<h2 id="二十二、图形化用户界面"><a href="#二十二、图形化用户界面" class="headerlink" title="二十二、图形化用户界面"></a><strong>二十二、图形化用户界面</strong></h2><br/>
+附录A 补充材料
+附录B 资源
+]]></content>
+      <categories>
+        <category>书籍文档</category>
       </categories>
   </entry>
   <entry>
@@ -10106,6 +10189,39 @@ text-align: center
 <br/>
 参考文献：
 [1]http://superuser.com/questions/993833/why-is-a-created-own-bookmarks-file-deleted-by-chrome/993845?noredirect=1#comment1372457_993845
+]]></content>
+      <categories>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Linux文件系统之3种区块与4类文件</title>
+    <url>/blog/2016/12/21/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B9%8B3%E7%A7%8D%E5%8C%BA%E5%9D%97%E4%B8%8E4%E7%B1%BB%E6%96%87%E4%BB%B6/</url>
+    <content><![CDATA[<h2 id="一、3种区块"><a href="#一、3种区块" class="headerlink" title="一、3种区块"></a><strong>一、3种区块</strong></h2><p>Linux的文件系统中有3种区块：superblock，inode，block。<br><strong>superblock</strong><br>记录文件系统的整体信息，包括inode和block的总量，使用量，剩余量，文件系统的格式与相关信息等。<br><strong>inode</strong><br>记录文件的属性信息，包括权限，拥有者，所属组，修改时间等，并且保存真正存放数据的block序号。<br><strong>block</strong><br>存放具体数据，目录文件的block存放的是下面文件的&lt;文件名，inode序号&gt;。</p>
+<h2 id="二、4类文件"><a href="#二、4类文件" class="headerlink" title="二、4类文件"></a><strong>二、4类文件</strong></h2><p>Linux的文件可分为4类：一般文件，目录文件，软符号链接文件与硬符号链接文件。</p>
+<h2 id="三、3种区块与4类文件的联系"><a href="#三、3种区块与4类文件的联系" class="headerlink" title="三、3种区块与4类文件的联系"></a><strong>三、3种区块与4类文件的联系</strong></h2><p>接下来将以上3种区块与对这4类文件的操作联系起来。</p>
+<h3 id="3-1、增加"><a href="#3-1、增加" class="headerlink" title="3.1、增加"></a><strong>3.1、增加</strong></h3><h4 id="3-1-1、对一般文件"><a href="#3-1-1、对一般文件" class="headerlink" title="3.1.1、对一般文件"></a><strong>3.1.1、对一般文件</strong></h4><p>分配一个inode区块，根据文件大小分配一定数量的block区块，inode区块保存这些block区块的序号。<br>在所在目录中对应的block区块中增加一行记录，有该文件的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-1-2、对目录文件"><a href="#3-1-2、对目录文件" class="headerlink" title="3.1.2、对目录文件"></a><strong>3.1.2、对目录文件</strong></h4><p>分配一个inode区块，一般分配一个block区块[如果目录下面文件过多，可以分配多个block区块]，inode区块保存这个block区块的序号。<br>在所在目录中对应的block区块中增加一行记录，有该目录文件的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-1-3、对软符号链接文件"><a href="#3-1-3、对软符号链接文件" class="headerlink" title="3.1.3、对软符号链接文件"></a><strong>3.1.3、对软符号链接文件</strong></h4><p>分配一个inode区块，没有block区块，inode区块有个软符号链接文件的特殊标识，并且保存有“链接到文件”的路径，这个路径必须得是绝对路径，否则可能出错，相当于Windows操作系统下的快捷方式。<br>在所在目录中对应的block区块中增加一行记录，有该文件的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-1-4、对硬符号链接文件"><a href="#3-1-4、对硬符号链接文件" class="headerlink" title="3.1.4、对硬符号链接文件"></a><strong>3.1.4、对硬符号链接文件</strong></h4><p>不分配inode区块，也不分配block区块，直接在所在目录中对应的block区块中增加一行记录，有“链接到文件”的&lt;文件名，inode序号&gt;。</p>
+<h3 id="3-2、删除"><a href="#3-2、删除" class="headerlink" title="3.2、删除"></a><strong>3.2、删除</strong></h3><h4 id="3-2-1、对一般文件"><a href="#3-2-1、对一般文件" class="headerlink" title="3.2.1、对一般文件"></a><strong>3.2.1、对一般文件</strong></h4><p>回收inode和所有的block区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-2-2、对目录文件"><a href="#3-2-2、对目录文件" class="headerlink" title="3.2.2、对目录文件"></a><strong>3.2.2、对目录文件</strong></h4><p>回收inode和所有的block区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-2-3、对软符号链接文件"><a href="#3-2-3、对软符号链接文件" class="headerlink" title="3.2.3、对软符号链接文件"></a><strong>3.2.3、对软符号链接文件</strong></h4><p>回收inode区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-2-4、对硬符号链接文件"><a href="#3-2-4、对硬符号链接文件" class="headerlink" title="3.2.4、对硬符号链接文件"></a><strong>3.2.4、对硬符号链接文件</strong></h4><p>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
+<h3 id="3-3、修改"><a href="#3-3、修改" class="headerlink" title="3.3、修改"></a><strong>3.3、修改</strong></h3><h4 id="3-3-1、对一般文件"><a href="#3-3-1、对一般文件" class="headerlink" title="3.3.1、对一般文件"></a><strong>3.3.1、对一般文件</strong></h4><p>修改的是block里面的内容。</p>
+<h4 id="3-3-2、对目录文件"><a href="#3-3-2、对目录文件" class="headerlink" title="3.3.2、对目录文件"></a><strong>3.3.2、对目录文件</strong></h4><p>修改的是block里面的内容。</p>
+<h4 id="3-3-3、对软符号链接文件"><a href="#3-3-3、对软符号链接文件" class="headerlink" title="3.3.3、对软符号链接文件"></a><strong>3.3.3、对软符号链接文件</strong></h4><p>修改的是“链接到文件”的block里面的内容。</p>
+<h4 id="3-3-4、对硬符号链接文件"><a href="#3-3-4、对硬符号链接文件" class="headerlink" title="3.3.4、对硬符号链接文件"></a><strong>3.3.4、对硬符号链接文件</strong></h4><p>修改的是“链接到文件”的block里面的内容。</p>
+<h3 id="3-4、查看"><a href="#3-4、查看" class="headerlink" title="3.4、查看"></a><strong>3.4、查看</strong></h3><h4 id="3-4-1、对一般文件"><a href="#3-4-1、对一般文件" class="headerlink" title="3.4.1、对一般文件"></a><strong>3.4.1、对一般文件</strong></h4><p>查看的是block里面的内容。</p>
+<h4 id="3-4-2、对目录文件"><a href="#3-4-2、对目录文件" class="headerlink" title="3.4.2、对目录文件"></a><strong>3.4.2、对目录文件</strong></h4><p>查看的是block里面的内容。</p>
+<h4 id="3-4-3、对软符号链接文件"><a href="#3-4-3、对软符号链接文件" class="headerlink" title="3.4.3、对软符号链接文件"></a><strong>3.4.3、对软符号链接文件</strong></h4><p>查看的是“链接到文件”的block里面的内容。</p>
+<h4 id="3-4-4、对硬符号链接文件"><a href="#3-4-4、对硬符号链接文件" class="headerlink" title="3.4.4、对硬符号链接文件"></a><strong>3.4.4、对硬符号链接文件</strong></h4><p>查看的是“链接到文件”的block里面的内容。</p>
+<br/>
+参考文献：
+[1]《鸟哥的Linux私房菜：基础学习篇》
+[2]http://roclinux.cn/?p=754
+[3]https://www.nixtutor.com/freebsd/understanding-symbolic-links/
 ]]></content>
       <categories>
         <category>计算机操作系统</category>
@@ -10493,39 +10609,6 @@ text-align: center
 [7]http://en.wikipedia.org/wiki/Setuid#setuid_and_setgid_on_directories
 [8]http://en.wikipedia.org/wiki/Sticky_bit
 [9]http://www.linuxquestions.org/questions/linux-software-2/rename-and-ctime-913753
-]]></content>
-      <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>Linux文件系统之3种区块与4类文件</title>
-    <url>/blog/2016/12/21/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B9%8B3%E7%A7%8D%E5%8C%BA%E5%9D%97%E4%B8%8E4%E7%B1%BB%E6%96%87%E4%BB%B6/</url>
-    <content><![CDATA[<h2 id="一、3种区块"><a href="#一、3种区块" class="headerlink" title="一、3种区块"></a><strong>一、3种区块</strong></h2><p>Linux的文件系统中有3种区块：superblock，inode，block。<br><strong>superblock</strong><br>记录文件系统的整体信息，包括inode和block的总量，使用量，剩余量，文件系统的格式与相关信息等。<br><strong>inode</strong><br>记录文件的属性信息，包括权限，拥有者，所属组，修改时间等，并且保存真正存放数据的block序号。<br><strong>block</strong><br>存放具体数据，目录文件的block存放的是下面文件的&lt;文件名，inode序号&gt;。</p>
-<h2 id="二、4类文件"><a href="#二、4类文件" class="headerlink" title="二、4类文件"></a><strong>二、4类文件</strong></h2><p>Linux的文件可分为4类：一般文件，目录文件，软符号链接文件与硬符号链接文件。</p>
-<h2 id="三、3种区块与4类文件的联系"><a href="#三、3种区块与4类文件的联系" class="headerlink" title="三、3种区块与4类文件的联系"></a><strong>三、3种区块与4类文件的联系</strong></h2><p>接下来将以上3种区块与对这4类文件的操作联系起来。</p>
-<h3 id="3-1、增加"><a href="#3-1、增加" class="headerlink" title="3.1、增加"></a><strong>3.1、增加</strong></h3><h4 id="3-1-1、对一般文件"><a href="#3-1-1、对一般文件" class="headerlink" title="3.1.1、对一般文件"></a><strong>3.1.1、对一般文件</strong></h4><p>分配一个inode区块，根据文件大小分配一定数量的block区块，inode区块保存这些block区块的序号。<br>在所在目录中对应的block区块中增加一行记录，有该文件的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-1-2、对目录文件"><a href="#3-1-2、对目录文件" class="headerlink" title="3.1.2、对目录文件"></a><strong>3.1.2、对目录文件</strong></h4><p>分配一个inode区块，一般分配一个block区块[如果目录下面文件过多，可以分配多个block区块]，inode区块保存这个block区块的序号。<br>在所在目录中对应的block区块中增加一行记录，有该目录文件的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-1-3、对软符号链接文件"><a href="#3-1-3、对软符号链接文件" class="headerlink" title="3.1.3、对软符号链接文件"></a><strong>3.1.3、对软符号链接文件</strong></h4><p>分配一个inode区块，没有block区块，inode区块有个软符号链接文件的特殊标识，并且保存有“链接到文件”的路径，这个路径必须得是绝对路径，否则可能出错，相当于Windows操作系统下的快捷方式。<br>在所在目录中对应的block区块中增加一行记录，有该文件的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-1-4、对硬符号链接文件"><a href="#3-1-4、对硬符号链接文件" class="headerlink" title="3.1.4、对硬符号链接文件"></a><strong>3.1.4、对硬符号链接文件</strong></h4><p>不分配inode区块，也不分配block区块，直接在所在目录中对应的block区块中增加一行记录，有“链接到文件”的&lt;文件名，inode序号&gt;。</p>
-<h3 id="3-2、删除"><a href="#3-2、删除" class="headerlink" title="3.2、删除"></a><strong>3.2、删除</strong></h3><h4 id="3-2-1、对一般文件"><a href="#3-2-1、对一般文件" class="headerlink" title="3.2.1、对一般文件"></a><strong>3.2.1、对一般文件</strong></h4><p>回收inode和所有的block区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-2-2、对目录文件"><a href="#3-2-2、对目录文件" class="headerlink" title="3.2.2、对目录文件"></a><strong>3.2.2、对目录文件</strong></h4><p>回收inode和所有的block区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-2-3、对软符号链接文件"><a href="#3-2-3、对软符号链接文件" class="headerlink" title="3.2.3、对软符号链接文件"></a><strong>3.2.3、对软符号链接文件</strong></h4><p>回收inode区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-2-4、对硬符号链接文件"><a href="#3-2-4、对硬符号链接文件" class="headerlink" title="3.2.4、对硬符号链接文件"></a><strong>3.2.4、对硬符号链接文件</strong></h4><p>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
-<h3 id="3-3、修改"><a href="#3-3、修改" class="headerlink" title="3.3、修改"></a><strong>3.3、修改</strong></h3><h4 id="3-3-1、对一般文件"><a href="#3-3-1、对一般文件" class="headerlink" title="3.3.1、对一般文件"></a><strong>3.3.1、对一般文件</strong></h4><p>修改的是block里面的内容。</p>
-<h4 id="3-3-2、对目录文件"><a href="#3-3-2、对目录文件" class="headerlink" title="3.3.2、对目录文件"></a><strong>3.3.2、对目录文件</strong></h4><p>修改的是block里面的内容。</p>
-<h4 id="3-3-3、对软符号链接文件"><a href="#3-3-3、对软符号链接文件" class="headerlink" title="3.3.3、对软符号链接文件"></a><strong>3.3.3、对软符号链接文件</strong></h4><p>修改的是“链接到文件”的block里面的内容。</p>
-<h4 id="3-3-4、对硬符号链接文件"><a href="#3-3-4、对硬符号链接文件" class="headerlink" title="3.3.4、对硬符号链接文件"></a><strong>3.3.4、对硬符号链接文件</strong></h4><p>修改的是“链接到文件”的block里面的内容。</p>
-<h3 id="3-4、查看"><a href="#3-4、查看" class="headerlink" title="3.4、查看"></a><strong>3.4、查看</strong></h3><h4 id="3-4-1、对一般文件"><a href="#3-4-1、对一般文件" class="headerlink" title="3.4.1、对一般文件"></a><strong>3.4.1、对一般文件</strong></h4><p>查看的是block里面的内容。</p>
-<h4 id="3-4-2、对目录文件"><a href="#3-4-2、对目录文件" class="headerlink" title="3.4.2、对目录文件"></a><strong>3.4.2、对目录文件</strong></h4><p>查看的是block里面的内容。</p>
-<h4 id="3-4-3、对软符号链接文件"><a href="#3-4-3、对软符号链接文件" class="headerlink" title="3.4.3、对软符号链接文件"></a><strong>3.4.3、对软符号链接文件</strong></h4><p>查看的是“链接到文件”的block里面的内容。</p>
-<h4 id="3-4-4、对硬符号链接文件"><a href="#3-4-4、对硬符号链接文件" class="headerlink" title="3.4.4、对硬符号链接文件"></a><strong>3.4.4、对硬符号链接文件</strong></h4><p>查看的是“链接到文件”的block里面的内容。</p>
-<br/>
-参考文献：
-[1]《鸟哥的Linux私房菜：基础学习篇》
-[2]http://roclinux.cn/?p=754
-[3]https://www.nixtutor.com/freebsd/understanding-symbolic-links/
 ]]></content>
       <categories>
         <category>计算机操作系统</category>
@@ -11402,7 +11485,7 @@ text-align: center
 <h5 id="4-1-4-2、user-defined-field"><a href="#4-1-4-2、user-defined-field" class="headerlink" title="4.1.4.2、user-defined-field"></a><strong>4.1.4.2、user-defined-field</strong></h5><p><font color='red'>user-defined-field</font>&#x3D;&lt; 用户自定义完全私有的消息头字段（Header-Field），为了避免冲突，消息头字段名称（Field-Name）一般以“X-&#x2F;x-”字符串作为前缀 &gt;</p>
 <h3 id="4-2、转发"><a href="#4-2、转发" class="headerlink" title="4.2、转发"></a><strong>4.2、转发</strong></h3><p>转发消息时会在不改变原有消息头字段（Header-Field）的基础上，增加一些以“Resent-”字符串作为前缀的消息头字段（Header-Field），这些消息头字段（Header-Field）的含义跟去掉“Resent-”字符串前缀对应的消息头字段（Header-Field）一致。</p>
 <h3 id="4-3、再细化"><a href="#4-3、再细化" class="headerlink" title="4.3、再细化"></a><strong>4.3、再细化</strong></h3><h4 id="4-3-1、“Trace”族消息头字段"><a href="#4-3-1、“Trace”族消息头字段" class="headerlink" title="4.3.1、“Trace”族消息头字段"></a><strong>4.3.1、“Trace”族消息头字段</strong></h4><p>“Trace”族消息头字段主要由消息投递环节各个设备（除了发件人设备s）添加，用于记录路由信息。定义如下：<br><font color='red'>source</font>&#x3D;[<font color='red'>trace</font>]<font color='red'>originator</font>[<font color='red'>resent</font>]<br><font color='red'>trace</font>&#x3D;(<font color='red'>return</font>)(1*<font color='red'>received</font>)<br><font color='red'>return</font>&#x3D;”Return-path””:”<font color='red'>route-addr</font>(<font color='red'>CRLF</font>)<br><font color='red'>received</font>&#x3D;”Received””:”[“from”<font color='red'>domain</font>][“by”<font color='red'>domain</font>][“via”<font color='red'>atom</font>]&#40;*(“with”<font color='red'>atom</font>)&#41;[“id”<font color='red'>msg-id</font>][“for”<font color='red'>addr-spec</font>]”;”<font color='red'>date-time</font>(<font color='red'>CRLF</font>)<br><font color='red'>msg-id</font>&#x3D;”&lt;”<font color='red'>addr-spec</font>“&gt;”</p>
-<h5 id="4-3-1-1、“Return-Path”消息头字段"><a href="#4-3-1-1、“Return-Path”消息头字段" class="headerlink" title="4.3.1.1、“Return-Path”消息头字段"></a><strong>4.3.1.1、“Return-Path”消息头字段</strong></h5><p>该消息头字段由消息投递环节最后一个设备（收件人设备e）添加，给出了确切地指向发件人的路由信息。类似的“Reply-To”消息头字段由发件人设备s添加，显式指定回复消息的接收者。<br>比如如下“Return-Path”字段值表示：消息反向依次经历“domain1，domain2，…，domainN”设备，消息发件人为“<a href="mailto:&#x64;&#115;&#x6c;&#x7a;&#x74;&#x78;&#64;&#x64;&#111;&#x6d;&#97;&#105;&#x6e;&#x2e;&#x63;&#x6e;">dslztx@domain.cn</a>”。</p>
+<h5 id="4-3-1-1、“Return-Path”消息头字段"><a href="#4-3-1-1、“Return-Path”消息头字段" class="headerlink" title="4.3.1.1、“Return-Path”消息头字段"></a><strong>4.3.1.1、“Return-Path”消息头字段</strong></h5><p>该消息头字段由消息投递环节最后一个设备（收件人设备e）添加，给出了确切地指向发件人的路由信息。类似的“Reply-To”消息头字段由发件人设备s添加，显式指定回复消息的接收者。<br>比如如下“Return-Path”字段值表示：消息反向依次经历“domain1，domain2，…，domainN”设备，消息发件人为“<a href="mailto:&#x64;&#115;&#x6c;&#x7a;&#116;&#120;&#x40;&#100;&#x6f;&#x6d;&#x61;&#105;&#110;&#x2e;&#x63;&#x6e;">dslztx@domain.cn</a>”。</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">@domain1,@domain2,...,@domainN:dslztx@domain.cn</span><br></pre></td></tr></table></figure>
 <h5 id="4-3-1-2、“Received”消息头字段"><a href="#4-3-1-2、“Received”消息头字段" class="headerlink" title="4.3.1.2、“Received”消息头字段"></a><strong>4.3.1.2、“Received”消息头字段</strong></h5><p>该消息头字段由消息投递环节的各个设备添加（除了发件人设备s），用于记录消息在两个设备间的传递过程。<br>“from”：来源设备的IP地址、域名或主机名。<br>“by”：当前设备的IP地址、域名或主机名。<br>“via”：使用的物理传输路径，比如“Arpanet”、“Phonenet”等，具体值在“Network Information Center”中注册。<br>“with”：使用的传输协议，比如“SMTP”、“ESMTP”、“X.25”等，具体值在“Network Information Center”中注册。<br>“id”：消息在当前设备中的唯一序列号。<br>“for”：消息的收件人地址（“原始形式”，在消息投递环节中，消息的收件人地址有可能被各个设备转变成各种扩展形式，比如“缩写形式”）。<br>紧随其后的时间戳是当前设备接收该消息的时间。</p>
 <h4 id="4-3-2、“Originator”族消息头字段"><a href="#4-3-2、“Originator”族消息头字段" class="headerlink" title="4.3.2、“Originator”族消息头字段"></a><strong>4.3.2、“Originator”族消息头字段</strong></h4><p>“Originator”族消息头字段主要用于记录消息的发件人，也可用于显式指定回复消息的接收者。定义如下：<br><font color='red'>originator</font>&#x3D;<font color='red'>authentic</font>[“Reply-To””:”(1#<font color='red'>address</font>)(<font color='red'>CRLF</font>)]<br><font color='red'>authentic</font>&#x3D;”From””:”<font color='red'>mailbox</font>(<font color='red'>CRLF</font>)&#x2F;(“Sender””:”<font color='red'>mailbox</font>(<font color='red'>CRLF</font>)”From””:”(1#<font color='red'>mailbox</font>)(<font color='red'>CRLF</font>))</p>
@@ -11426,7 +11509,7 @@ text-align: center
 <h2 id="五、日期和时间规范"><a href="#五、日期和时间规范" class="headerlink" title="五、日期和时间规范"></a><strong>五、日期和时间规范</strong></h2><h3 id="5-1、定义"><a href="#5-1、定义" class="headerlink" title="5.1、定义"></a><strong>5.1、定义</strong></h3><p><font color='red'>date-time</font>&#x3D;&#91;<font color='red'>day</font>“,”&#93;(<font color='red'>date</font>)(<font color='red'>time</font>)<br><font color='red'>day</font>&#x3D;”Mon”&#x2F;“Tue”&#x2F;“Wed”&#x2F;“Thu”&#x2F;“Fri”&#x2F;“Sat”&#x2F;“Sun”<br><font color='red'>date</font>&#x3D;(1*2<font color='red'>DIGIT</font>)(<font color='red'>month</font>)(2<font color='red'>DIGIT</font>)<br><font color='red'>month</font>&#x3D;”Jan”&#x2F;“Feb”&#x2F;“Mar”&#x2F;“Apr”&#x2F;“May”&#x2F;“Jun”&#x2F;“Jul”&#x2F;“Aug”&#x2F;“Sep”&#x2F;“Oct”&#x2F;“Nov”&#x2F;“Dec”<br><font color='red'>time</font>&#x3D;(<font color='red'>hour</font>)(<font color='red'>zone</font>)<br><font color='red'>hour</font>&#x3D;2<font color='red'>DIGIT</font>“:”2<font color='red'>DIGIT</font>[“:”2<font color='red'>DIGIT</font>]<br><font color='red'>zone</font>&#x3D;”UT”&#x2F;“GMT”&#x2F;“EST”&#x2F;“EDT”&#x2F;“CST”&#x2F;“CDT”&#x2F;“MST”&#x2F;“MDT”&#x2F;“PST”&#x2F;“PDT”&#x2F;1<font color='red'>ALPHA</font>&#x2F;((“+”&#x2F;“-“)4<font color='red'>DIGIT</font>)</p>
 <h3 id="5-2、“zone”含义"><a href="#5-2、“zone”含义" class="headerlink" title="5.2、“zone”含义"></a><strong>5.2、“<font color='red'>zone</font>”含义</strong></h3><p>“UT”：表示“Universal Time”或者“Greenwich Mean Time”。<br>“GMT”：表示“Greenwich Mean Time”。<br>“EST&#x2F;EDT&#x2F;CST&#x2F;CDT&#x2F;MST&#x2F;MDT&#x2F;PST&#x2F;PDT”：表示北美时区标准。<br>“1<font color='red'>ALPHA</font>”：军事标准，“Z”表示“Universal Time”，“A”表示相对于“Universal Time”早1小时，“M”表示相对于“Universal Time”早12小时，“N”表示相对于“Universal Time”晚1小时，“Y”表示相对于“Universal Time”晚12小时等。<br>‘((“+”&#x2F;“-“)4<font color='red'>DIGIT</font>)’：与“UT”的偏移值。</p>
 <h2 id="六、地址规范"><a href="#六、地址规范" class="headerlink" title="六、地址规范"></a><strong>六、地址规范</strong></h2><h3 id="6-1、定义"><a href="#6-1、定义" class="headerlink" title="6.1、定义"></a><strong>6.1、定义</strong></h3><p><font color='red'>address</font>&#x3D;<font color='red'>mailbox</font>&#x2F;<font color='red'>group</font><br><font color='red'>mailbox</font>&#x3D;<font color='red'>addr-spec</font>&#x2F;(<font color='red'>phrase</font>)(<font color='red'>route-addr</font>)<br><font color='red'>addr-spec</font>&#x3D;<font color='red'>local-part</font>“@”<font color='red'>domain</font><br><font color='red'>local-part</font>&#x3D;<font color='red'>word</font>*(“.”<font color='red'>word</font>)<br><font color='red'>domain</font>&#x3D;<font color='red'>sub-domain</font>*(“.”<font color='red'>sub-domain</font>)<br><font color='red'>sub-domain</font>&#x3D;<font color='red'>domain-ref</font>&#x2F;<font color='red'>domain-literal</font><br><font color='red'>domain-ref</font>&#x3D;<font color='red'>atom</font><br><font color='red'>route-addr</font>&#x3D;”&lt;”[<font color='red'>route</font>]<font color='red'>addr-spec</font>“&gt;”<br><font color='red'>route</font>&#x3D;1#(“@”<font color='red'>domain</font>)”:”<br><font color='red'>group</font>&#x3D;<font color='red'>phrase</font>“:”[#<font color='red'>mailbox</font>]”;”</p>
-<h3 id="6-2、含义"><a href="#6-2、含义" class="headerlink" title="6.2、含义"></a><strong>6.2、含义</strong></h3><p><font color='red'>mailbox</font>举例如：“<a href="mailto:&#71;&#x65;&#x6f;&#114;&#103;&#x65;&#x40;&#103;&#x6d;&#x61;&#105;&#108;&#46;&#x63;&#x6f;&#x6d;">George@gmail.com</a>”，“George Jones&#60;Group@Host&#62;”等。</p>
+<h3 id="6-2、含义"><a href="#6-2、含义" class="headerlink" title="6.2、含义"></a><strong>6.2、含义</strong></h3><p><font color='red'>mailbox</font>举例如：“<a href="mailto:&#x47;&#x65;&#x6f;&#x72;&#x67;&#x65;&#64;&#x67;&#109;&#x61;&#105;&#x6c;&#x2e;&#x63;&#x6f;&#x6d;">George@gmail.com</a>”，“George Jones&#60;Group@Host&#62;”等。</p>
 <h4 id="6-2-1、Domain-Literial"><a href="#6-2-1、Domain-Literial" class="headerlink" title="6.2.1、Domain-Literial"></a><strong>6.2.1、Domain-Literial</strong></h4><p>表示“ARPA Internet”地址，由4部分组成，每一部分都是一个8比特整型数值，形如：[10.0.3.19]。<font color='red'>“Domain-Literial”的使用不再被鼓励。</font></p>
 <h4 id="6-2-2、Postmaster-Domain"><a href="#6-2-2、Postmaster-Domain" class="headerlink" title="6.2.2、Postmaster@Domain"></a><strong>6.2.2、Postmaster@Domain</strong></h4><p>作为特殊保留地址（表示相应域名下管理员的地址），不区分大小写。</p>
 <h2 id="七、字段添加过程"><a href="#七、字段添加过程" class="headerlink" title="七、字段添加过程"></a><strong>七、字段添加过程</strong></h2><p>一封消息从“生成”到“到达”收件人需要经历一系列设备，示意图如图1所示。</p>
@@ -11664,40 +11747,6 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>Socks协议实现</title>
-    <url>/blog/2024/02/06/Socks%E5%8D%8F%E8%AE%AE%E5%AE%9E%E7%8E%B0/</url>
-    <content><![CDATA[<p>如<a href="/blog/2024/02/06/Socks%E5%8D%8F%E8%AE%AE/" title="Socks协议">《Socks协议》</a>所述，实现Socks协议的软件有很多，本文主要介绍OpenSSH和ShadowSocks。</p>
-<h2 id="一、OpenSSH"><a href="#一、OpenSSH" class="headerlink" title="一、OpenSSH"></a><strong>一、OpenSSH</strong></h2><p>OpenSSH中的ssh程序和sshd程序不仅分别实现了ssh协议的SSH Client和SSH Server，还分别实现了Socks协议的Socks Client和Socks Server。<br>当使用ssh程序的动态转发功能时，使用的就是Socks协议，此时ssh程序作为Socks Client，sshd程序作为Socks Server。</p>
-<h2 id="二、ShadowSocks"><a href="#二、ShadowSocks" class="headerlink" title="二、ShadowSocks"></a><strong>二、ShadowSocks</strong></h2><p>ShadowSocks软件特定实现了Socks协议，其中包含ShadowSocks Client和ShadowSocks Server，分别实现了Socks协议的Socks Client和Socks Server。</p>
-<h2 id="三、两种实现的比较"><a href="#三、两种实现的比较" class="headerlink" title="三、两种实现的比较"></a><strong>三、两种实现的比较</strong></h2><table>
-<thead>
-<tr>
-<th>实现方案</th>
-<th>常用的连接建立方式需要的参数</th>
-<th>上网速度</th>
-<th>抗干扰性</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>OpenSSH</td>
-<td>1、Socks Server所在的机器的地址，即sshd程序所在的机器的地址<br/>2、Socks Server监听的端口号，即sshd程序监听的端口号<br/>3、合法帐号<br/>4、合法私钥</td>
-<td>跟ShadowSocks相差无几</td>
-<td>Socks Client和Socks Server之间的连接隧道只创建一次，一旦被创建后，就通过控制信息来维持该隧道，遭到干扰而使得连接隧道被断开后，该连接隧道不会被自动再次创建</td>
-</tr>
-<tr>
-<td>ShadowSocks</td>
-<td>1、Socks Server所在的机器的地址，即ShadowsSocks Server程序所在的机器的地址<br/>2、Socks Server监听的端口号，即ShadowsSocks Server程序监听的端口号<br/>3、合法密码<br/>4、Socks连接加密方式</td>
-<td>跟OpenSSH相差无几</td>
-<td>Socks Client和Socks Server之间的连接隧道允许被多次按需创建，一旦有数据传输需求，就可以创建连接隧道，遭到干扰而使得连接隧道被断开后，该连接隧道可以自动再次被创建</td>
-</tr>
-</tbody></table>
-<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="https://www.yaoblog.info/?p=7411">https://www.yaoblog.info/?p=7411</a><br>[2]<a href="http://ilovetile.com/3423">http://ilovetile.com/3423</a></p>
-]]></content>
-      <categories>
-        <category>网络原理</category>
-      </categories>
-  </entry>
-  <entry>
     <title>ScheduledThreadPoolExecutor</title>
     <url>/blog/2021/05/14/ScheduledThreadPoolExecutor/</url>
     <content><![CDATA[<p>ScheduledThreadPoolExecutor类是ThreadPoolExecutor类的子类，是一个“使用线程池调度执行所提交‘一次性时延’或者‘周期性’任务”的执行器，可简称“STPE”。</p>
@@ -11851,6 +11900,40 @@ text-align: center
         <category>语言</category>
         <category>Java</category>
         <category>Java并发</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Socks协议实现</title>
+    <url>/blog/2024/02/06/Socks%E5%8D%8F%E8%AE%AE%E5%AE%9E%E7%8E%B0/</url>
+    <content><![CDATA[<p>如<a href="/blog/2024/02/06/Socks%E5%8D%8F%E8%AE%AE/" title="Socks协议">《Socks协议》</a>所述，实现Socks协议的软件有很多，本文主要介绍OpenSSH和ShadowSocks。</p>
+<h2 id="一、OpenSSH"><a href="#一、OpenSSH" class="headerlink" title="一、OpenSSH"></a><strong>一、OpenSSH</strong></h2><p>OpenSSH中的ssh程序和sshd程序不仅分别实现了ssh协议的SSH Client和SSH Server，还分别实现了Socks协议的Socks Client和Socks Server。<br>当使用ssh程序的动态转发功能时，使用的就是Socks协议，此时ssh程序作为Socks Client，sshd程序作为Socks Server。</p>
+<h2 id="二、ShadowSocks"><a href="#二、ShadowSocks" class="headerlink" title="二、ShadowSocks"></a><strong>二、ShadowSocks</strong></h2><p>ShadowSocks软件特定实现了Socks协议，其中包含ShadowSocks Client和ShadowSocks Server，分别实现了Socks协议的Socks Client和Socks Server。</p>
+<h2 id="三、两种实现的比较"><a href="#三、两种实现的比较" class="headerlink" title="三、两种实现的比较"></a><strong>三、两种实现的比较</strong></h2><table>
+<thead>
+<tr>
+<th>实现方案</th>
+<th>常用的连接建立方式需要的参数</th>
+<th>上网速度</th>
+<th>抗干扰性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OpenSSH</td>
+<td>1、Socks Server所在的机器的地址，即sshd程序所在的机器的地址<br/>2、Socks Server监听的端口号，即sshd程序监听的端口号<br/>3、合法帐号<br/>4、合法私钥</td>
+<td>跟ShadowSocks相差无几</td>
+<td>Socks Client和Socks Server之间的连接隧道只创建一次，一旦被创建后，就通过控制信息来维持该隧道，遭到干扰而使得连接隧道被断开后，该连接隧道不会被自动再次创建</td>
+</tr>
+<tr>
+<td>ShadowSocks</td>
+<td>1、Socks Server所在的机器的地址，即ShadowsSocks Server程序所在的机器的地址<br/>2、Socks Server监听的端口号，即ShadowsSocks Server程序监听的端口号<br/>3、合法密码<br/>4、Socks连接加密方式</td>
+<td>跟OpenSSH相差无几</td>
+<td>Socks Client和Socks Server之间的连接隧道允许被多次按需创建，一旦有数据传输需求，就可以创建连接隧道，遭到干扰而使得连接隧道被断开后，该连接隧道可以自动再次被创建</td>
+</tr>
+</tbody></table>
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="https://www.yaoblog.info/?p=7411">https://www.yaoblog.info/?p=7411</a><br>[2]<a href="http://ilovetile.com/3423">http://ilovetile.com/3423</a></p>
+]]></content>
+      <categories>
+        <category>网络原理</category>
       </categories>
   </entry>
   <entry>
@@ -12294,178 +12377,6 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>ThreadPoolExecutor</title>
-    <url>/blog/2021/05/13/ThreadPoolExecutor/</url>
-    <content><![CDATA[<p>ThreadPoolExecutor类，是一个“使用线程池调度执行所提交任务”的执行器，可简称“TPE”，它在日常工作中经常被用到，十分重要。</p>
-<p>TPE继承类图如图1。</p>
-<p>图1</p>
-<p><img src="https://blog.dslztx.top/imgs/20210513-0-1.svg"></p>
-<h2 id="一、核心原理"><a href="#一、核心原理" class="headerlink" title="一、核心原理"></a><strong>一、核心原理</strong></h2><p>查看ThreadPoolExecutor类源码，理解其核心原理。带有笔者注释的版本见<a href="https://github.com/dslztx/jdk8_study/blob/master/src/main/java/java/util/concurrent/ThreadPoolExecutor.java">链接</a>。</p>
-<h3 id="1-1、执行器状态和Worker数量上限"><a href="#1-1、执行器状态和Worker数量上限" class="headerlink" title="1.1、执行器状态和Worker数量上限"></a><strong>1.1、执行器状态和Worker数量上限</strong></h3><p>存在成员变量<code>AtomicInteger ctl</code>，其对应的整型值有32位比特，分段表示不同的含义：</p>
-<ul>
-<li>低29位，记录执行器当前Worker数量，因此，Worker数量的上限值为<code>(1&lt;&lt;29)-1</code></li>
-<li>高3位，记录执行器的状态（根据以下状态值，可知有<code>RUNNING&lt;SHUTDOWN&lt;STOP&lt;TIDYING&lt;TERMINATED</code>）<ul>
-<li>RUNNING，值为<code>-1&lt;&lt;29</code>，即<code>111,[29个0]</code>，正常运行态</li>
-<li>SHUTDOWN，值为<code>0&lt;&lt;29</code>，即<code>000,[29个0]</code>，继续执行“Worker中当前正在执行的任务”和“workQueue中的任务”，禁止新提交任务，当所有Worker都退出后，经历<code>TIDYING -&gt; TERMINATED</code></li>
-<li>STOP，值为<code>1&lt;&lt;29</code>，即<code>001,[29个0]</code>，给所有Worker中正在执行的任务发出中断信号（当然，正在执行的任务如何响应该中断信号由其自身决定，可以不响应的[1]），“workQueue中的任务”被立即提取出来返回给调用者（即，这些任务不会再被执行），禁止新提交任务，当所有Worker都退出后，经历<code>TIDYING -&gt; TERMINATED</code></li>
-<li>TIDYING，值为<code>2&lt;&lt;29</code>，即<code>010,[29个0]</code>，一个临时的中间状态</li>
-<li>TERMINATED，值为<code>3&lt;&lt;29</code>，即<code>011,[29个0]</code>，执行器成功关闭，Worker数量为0，workQueue为空</li>
-</ul>
-</li>
-</ul>
-<h3 id="1-2、任务队列"><a href="#1-2、任务队列" class="headerlink" title="1.2、任务队列"></a><strong>1.2、任务队列</strong></h3><p>存在成员变量<code>BlockingQueue&lt;Runnable&gt; workQueue</code>：表示任务队列，当<code>Worker数量=corePoolSize</code>时，新提交的任务被插入到该队列，一般是有界队列，否则当提交任务过多时，会导致内存OOM，而且超大无界队列尾部的任务长时间得不到执行一般也非所欲，宁可及早发现。</p>
-<p>JDK 1.8中<code>BlockingQueue</code>的实现子类详见<a href="/blog/2021/08/11/%E5%B9%B6%E5%8F%91Queue/" title="并发Queue">《并发Queue》</a>中的阻塞队列。</p>
-<h3 id="1-3、拒绝执行策略"><a href="#1-3、拒绝执行策略" class="headerlink" title="1.3、拒绝执行策略"></a><strong>1.3、拒绝执行策略</strong></h3><p>存在成员变量<code>RejectedExecutionHandler handler</code>：表示拒绝执行策略类。</p>
-<p>有4种拒绝执行策略：</p>
-<ul>
-<li>AbortPolicy：抛出<code>RejectedExecutionException</code>异常。<font color='red'>默认策略</font></li>
-<li>DiscardPolicy：直接忽略</li>
-<li>CallerRunsPolicy：当执行器状态为<code>RUNNING</code>时，由提交任务的线程自身去执行；否则，直接忽略</li>
-<li>DiscardOldestPolicy：当执行器状态为<code>RUNNING</code>时，丢弃workQueue队列队首任务，然后再重新提交任务；否则，直接忽略</li>
-</ul>
-<h3 id="1-4、线程工厂方法类"><a href="#1-4、线程工厂方法类" class="headerlink" title="1.4、线程工厂方法类"></a><strong>1.4、线程工厂方法类</strong></h3><p>存在成员变量<code>ThreadFactory threadFactory</code>：新增一个Worker时，会用该工厂方法类创建一个新的绑定到该Worker的Thread实例，具体通过其内的<code>Thread newThread(Runnable r)</code>方法进行创建，推荐提供一个自定义实现的ThreadFactory子类，覆盖实现<code>Thread newThread(Runnable r)</code>方法，使创建得到的Thread实例名字具备强可读性，便于后续排查问题。</p>
-<p>默认的线程工厂方法类是<code>Executors.defaultThreadFactory()</code>，其源代码如下：</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="keyword">class</span> <span class="title class_">DefaultThreadFactory</span> <span class="keyword">implements</span> <span class="title class_">ThreadFactory</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="type">AtomicInteger</span> <span class="variable">poolNumber</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AtomicInteger</span>(<span class="number">1</span>);</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> ThreadGroup group;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> <span class="type">AtomicInteger</span> <span class="variable">threadNumber</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AtomicInteger</span>(<span class="number">1</span>);</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> String namePrefix;</span><br><span class="line"></span><br><span class="line">    DefaultThreadFactory() &#123;</span><br><span class="line">        <span class="type">SecurityManager</span> <span class="variable">s</span> <span class="operator">=</span> System.getSecurityManager();</span><br><span class="line">        group = (s != <span class="literal">null</span>) ? s.getThreadGroup() : Thread.currentThread().getThreadGroup();</span><br><span class="line">        namePrefix = <span class="string">&quot;pool-&quot;</span> + poolNumber.getAndIncrement() + <span class="string">&quot;-thread-&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> Thread <span class="title function_">newThread</span><span class="params">(Runnable r)</span> &#123;</span><br><span class="line">        <span class="type">Thread</span> <span class="variable">t</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Thread</span>(group, r, namePrefix + threadNumber.getAndIncrement(), <span class="number">0</span>);</span><br><span class="line">        <span class="keyword">if</span> (t.isDaemon())</span><br><span class="line">            t.setDaemon(<span class="literal">false</span>);</span><br><span class="line">        <span class="keyword">if</span> (t.getPriority() != Thread.NORM_PRIORITY)</span><br><span class="line">            t.setPriority(Thread.NORM_PRIORITY);</span><br><span class="line">        <span class="keyword">return</span> t;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>有一个比较好的线程工厂方法类是<code>com.alibaba.csp.sentinel.concurrent.NamedThreadFactory</code>，其源代码如下：</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">NamedThreadFactory</span> <span class="keyword">implements</span> <span class="title class_">ThreadFactory</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> ThreadGroup group;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> AtomicInteger threadNumber;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> String namePrefix;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> <span class="type">boolean</span> daemon;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">NamedThreadFactory</span><span class="params">(String namePrefix, <span class="type">boolean</span> daemon)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.threadNumber = <span class="keyword">new</span> <span class="title class_">AtomicInteger</span>(<span class="number">1</span>);</span><br><span class="line">        <span class="built_in">this</span>.daemon = daemon;</span><br><span class="line">        <span class="type">SecurityManager</span> <span class="variable">s</span> <span class="operator">=</span> System.getSecurityManager();</span><br><span class="line">        <span class="built_in">this</span>.group = s != <span class="literal">null</span> ? s.getThreadGroup() : Thread.currentThread().getThreadGroup();</span><br><span class="line">        <span class="built_in">this</span>.namePrefix = namePrefix;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">NamedThreadFactory</span><span class="params">(String namePrefix)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>(namePrefix, <span class="literal">false</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> Thread <span class="title function_">newThread</span><span class="params">(Runnable r)</span> &#123;</span><br><span class="line">        <span class="type">Thread</span> <span class="variable">t</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Thread</span>(<span class="built_in">this</span>.group, r, <span class="built_in">this</span>.namePrefix + <span class="string">&quot;-thread-&quot;</span> + <span class="built_in">this</span>.threadNumber.getAndIncrement(), <span class="number">0L</span>);</span><br><span class="line">        t.setDaemon(<span class="built_in">this</span>.daemon);</span><br><span class="line">        <span class="keyword">return</span> t;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<h3 id="1-5、Worker"><a href="#1-5、Worker" class="headerlink" title="1.5、Worker"></a><strong>1.5、Worker</strong></h3><h4 id="1-5-1、基本"><a href="#1-5-1、基本" class="headerlink" title="1.5.1、基本"></a><strong>1.5.1、基本</strong></h4><p>TPE中的执行实体是Worker，关于该类有以下几点说明：</p>
-<ul>
-<li>继承实现AQS接口，实现了非可重入的排他锁逻辑</li>
-<li>继承自Runnable接口，故是一个执行实体，它的<code>run()</code>方法转发调用外围TPE实例的<code>runWorker(Worker w)</code>方法</li>
-<li>每个Worker对应一个Thread，在该Thread中执行该Worker，Worker内有一个实例成员变量<code>final Thread thread</code>指向该Thread，虽然这个不是必需的，因为在Worker运行过程中可通过<code>Thread.currentThread()</code>语句获取到该Thread</li>
-</ul>
-<p><font color='red'>需要注意的是</font>：我们常说线程数量，而不是Worker数量，这两者本质是等价的。</p>
-<h4 id="1-5-2、运转"><a href="#1-5-2、运转" class="headerlink" title="1.5.2、运转"></a><strong>1.5.2、运转</strong></h4><p><code>runWorker(Worker w)</code>方法的核心逻辑是：不断获取任务调度执行。</p>
-<p>任务来源有两个：</p>
-<ul>
-<li>创建生成Worker实例时传递的初始任务（可以为空），该任务被获取执行最多一次</li>
-<li>调用<code>getTask()</code>方法从workQueue队列获取任务，获取不到任务时挂起</li>
-</ul>
-<h4 id="1-5-3、退出机制"><a href="#1-5-3、退出机制" class="headerlink" title="1.5.3、退出机制"></a><strong>1.5.3、退出机制</strong></h4><p>有3种退出机制：</p>
-<ol>
-<li>退出机制1：任务执行过程中抛出未被内部catch住的异常，导致Worker退出</li>
-<li>退出机制2：一般情况下，调用<code>getTask()</code>方法从workQueue队列获取任务，获取不到时恒挂起。但是当<code>Worker数量&gt;corePoolSize || 成员变量allowCoreThreadTimeOut=true</code>条件判断语句返回结果为<code>true</code>时：<ul>
-<li><code>成员变量keepAliveTime&gt;0</code>，尝试从workQueue队列获取任务，挂起成员变量keepAliveTime指定时间，如果过期仍未获取到任务，则<code>getTask()</code>方法返回<code>NULL</code>，继而导致Worker退出</li>
-<li><code>成员变量keepAliveTime=0</code>，尝试从workQueue队列获取任务，不进行挂起，<code>getTask()</code>方法直接返回<code>NULL</code>，继而导致Worker退出</li>
-</ul>
-</li>
-<li>退出机制3：一般情况下，调用<code>getTask()</code>方法从workQueue队列获取任务，获取不到时恒挂起。但是当<code>执行器的状态&gt;=STOP || (执行器的状态=SHUTDOWN &amp;&amp; workQueue为空)</code>，此时调用<code>getTask()</code>方法会直接返回<code>NULL</code>，继而导致Worker退出</li>
-</ol>
-<p><font color='red'>需要注意的是</font>：每次Worker退出都会去调用<code>tryTerminate()</code>方法，查看执行器是否能够进入<code>TERMINATED</code>状态。</p>
-<h4 id="1-5-4、中断"><a href="#1-5-4、中断" class="headerlink" title="1.5.4、中断"></a><strong>1.5.4、中断</strong></h4><p>根据[1]知道，对于中断信号如何响应处理，由具体程序具体决定，可以不响应处理的。 </p>
-<h5 id="1-5-4-1、Worker运转过程中的中断信号处理点"><a href="#1-5-4-1、Worker运转过程中的中断信号处理点" class="headerlink" title="1.5.4.1、Worker运转过程中的中断信号处理点"></a><strong>1.5.4.1、Worker运转过程中的中断信号处理点</strong></h5><p>Worker运转过程中有3个中断信号处理点（其中一个是“<font color='red'>潜在可能点</font>”）：<br><strong>点1</strong>：<code>getTask()</code>方法中的<code>workQueue.poll</code>或者<code>workQueue.take</code>语句，即中断获取任务的挂起，<code>workQueue.poll</code>或者<code>workQueue.take</code>语句响应中断，抛出<code>InterruptedException</code>异常，复位中断标志位，接着进入下一轮循环：首先判断是否满足直接返回NULL的条件（此时，触发Worker的“退出机制2”或者“退出机制3”），不满足则继续调用<code>workQueue.poll</code>或者<code>workQueue.take</code>语句进行获取任务的挂起<br><strong>点2</strong>：<code>runWorker()</code>方法中的如下源码，它表示的含义是：当执行器的状态&gt;&#x3D;STOP时，如果已有中断信号则传递下去，否则自中断产生一个中断信号；否则，即执行器的状态&#60;STOP时，对已有的中断标志位进行复位<br><strong>点3</strong>：真正的任务执行过程中，即<code>task.run()</code>执行过程中，它是<font color='red'>潜在可能点，即对中断信号是否处理是未定的</font></p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">if</span> ((runStateAtLeast(ctl.get(), STOP) ||</span><br><span class="line">                     (Thread.interrupted() &amp;&amp;</span><br><span class="line">                      runStateAtLeast(ctl.get(), STOP))) &amp;&amp;</span><br><span class="line">                    !wt.isInterrupted())</span><br><span class="line">                    wt.interrupt();</span><br></pre></td></tr></table></figure>
-
-<h5 id="1-5-4-2、中断信号来源"><a href="#1-5-4-2、中断信号来源" class="headerlink" title="1.5.4.2、中断信号来源"></a><strong>1.5.4.2、中断信号来源</strong></h5><p>对于针对Worker运转的中断信号来源，这里介绍的来自于TPE内部逻辑，而不考虑其他的（比如“在<code>task.run()</code>自中断”，“以任意可行的方式获取Worker对应的Thread实例，在其上调用<code>interrupt()</code>方法”等）。</p>
-<p>在继续介绍之前，首先介绍“Idle Worker”的概念：查看源码1中的<code>w.lock()</code>和源码2中的<code>w.tryLock()</code>语句，可知“Idle Worker”就是还未获取到任务的Worker。</p>
-<p>源码1：</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">final</span> <span class="keyword">void</span> <span class="title function_">runWorker</span><span class="params">(Worker w)</span> &#123;</span><br><span class="line">    <span class="type">Thread</span> <span class="variable">wt</span> <span class="operator">=</span> Thread.currentThread();</span><br><span class="line">    <span class="type">Runnable</span> <span class="variable">task</span> <span class="operator">=</span> w.firstTask;</span><br><span class="line">    w.firstTask = <span class="literal">null</span>;</span><br><span class="line"></span><br><span class="line">    w.unlock(); <span class="comment">// allow interrupts</span></span><br><span class="line"></span><br><span class="line">    <span class="type">boolean</span> <span class="variable">completedAbruptly</span> <span class="operator">=</span> <span class="literal">true</span>;</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">while</span> (task != <span class="literal">null</span> || (task = getTask()) != <span class="literal">null</span>) &#123;</span><br><span class="line">            w.lock();</span><br><span class="line">            ...</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>源码2：</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title function_">interruptIdleWorkers</span><span class="params">(<span class="type">boolean</span> onlyOne)</span> &#123;</span><br><span class="line">    <span class="keyword">final</span> <span class="type">ReentrantLock</span> <span class="variable">mainLock</span> <span class="operator">=</span> <span class="built_in">this</span>.mainLock;</span><br><span class="line">    mainLock.lock();</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">for</span> (Worker w : workers) &#123;</span><br><span class="line">            <span class="type">Thread</span> <span class="variable">t</span> <span class="operator">=</span> w.thread;</span><br><span class="line">            <span class="keyword">if</span> (!t.isInterrupted() &amp;&amp; w.tryLock()) &#123;</span><br><span class="line">                <span class="keyword">try</span> &#123;</span><br><span class="line">                    t.interrupt();</span><br><span class="line">                &#125; <span class="keyword">catch</span> (SecurityException ignore) &#123;</span><br><span class="line">                &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">                    w.unlock();</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">if</span> (onlyOne)</span><br><span class="line">                <span class="keyword">break</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">        mainLock.unlock();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>来自于TPE内部逻辑的中断信号：</p>
-<ul>
-<li>调用<code>shutdown()</code>方法，其内部调用<code>interruptIdleWorkers()</code>方法，它会给所有“Idle Worker”发送中断信号（此时执行器状态为<code>SHUTDOWN</code>），该中断信号只能被“点1”或者“点2（存在一种进入‘点2’的并发情形）”响应处理，而不能到达“点3”</li>
-<li>调用<code>shutdownNow()</code>方法，其内部调用<code>interruptWorkers()</code>方法，它会给所有“Worker”发送中断信号（此时执行器状态为<code>STOP</code>），该中断信号可能被“点1”或者“点2”或者“点3”响应处理，或者继续存在</li>
-<li>如果执行器的状态&gt;&#x3D;STOP，且当下没有中断信号，那么在“点2”处自中断，产生一个中断信号，该中断信号可能被“点3”响应处理，或者继续存在</li>
-</ul>
-<h4 id="1-5-5、数量"><a href="#1-5-5、数量" class="headerlink" title="1.5.5、数量"></a><strong>1.5.5、数量</strong></h4><h5 id="1-5-5-1、执行器状态-RUNNING"><a href="#1-5-5-1、执行器状态-RUNNING" class="headerlink" title="1.5.5.1、执行器状态&#x3D;RUNNING"></a><strong>1.5.5.1、执行器状态&#x3D;RUNNING</strong></h5><p><strong>影响Worker数量之提交任务</strong>：</p>
-<ol>
-<li>最开始也即没有提交任何任务时，此时<code>Worker数量=0</code>，随着任务的提交，线性递增Worker数量直到<code>Worker数量=corePoolSize</code>，在本阶段，当有新的提交任务时，直接新增一个Worker，而不管已有Worker是否空闲</li>
-<li>在<code>Worker数量=corePoolSize</code>时，继续提交任务，那么新提交的任务会被插入到workQueue队列，<font color='red'>当workQueue队列是无界队列时，永远不可能进入阶段3和阶段4，但一般workQueue为有界队列</font></li>
-<li>当<code>Worker数量=corePoolSize</code>，workQueue队列为有界队列且队列已满，此时继续提交任务，新增一个Worker，直到<code>Worker数量=maximumPoolSize</code></li>
-<li>当<code>Worker数量=maximumPoolSize</code>，workQueue队列为有界队列且队列已满，此时继续提交任务，触发“拒绝执行策略”</li>
-</ol>
-<p>以上步骤示意图见图2。</p>
-<p>图2</p>
-<p><img src="https://blog.dslztx.top/imgs/20210513-0-2.png"></p>
-<p><strong>影响Worker数量之Worker退出</strong>：</p>
-<ol>
-<li>退出机制1</li>
-<li>退出机制2</li>
-</ol>
-<h5 id="1-5-5-2、执行器状态-SHUTDOWN"><a href="#1-5-5-2、执行器状态-SHUTDOWN" class="headerlink" title="1.5.5.2、执行器状态&gt;&#x3D;SHUTDOWN"></a><strong>1.5.5.2、执行器状态&gt;&#x3D;SHUTDOWN</strong></h5><p><strong>影响Worker数量之提交任务</strong>：禁止提交，触发“拒绝执行策略”。</p>
-<p><strong>影响Worker数量之Worker退出</strong>：</p>
-<ol>
-<li>退出机制1</li>
-<li>退出机制2</li>
-<li>退出机制3</li>
-</ol>
-<h2 id="二、具体动作"><a href="#二、具体动作" class="headerlink" title="二、具体动作"></a><strong>二、具体动作</strong></h2><h3 id="2-1、构造TPE"><a href="#2-1、构造TPE" class="headerlink" title="2.1、构造TPE"></a><strong>2.1、构造TPE</strong></h3><p>构造TPE实例的构造方法涉及到的所有参数如下：</p>
-<ul>
-<li><code>int corePoolSize</code>，对应成员变量<code>int corePoolSize</code></li>
-<li><code>int maximumPoolSize</code>，对应成员变量<code>int maximumPoolSize</code></li>
-<li><code>long keepAliveTime</code>和<code>TimeUnit unit</code>，对应成员变量<code>long keepAliveTime</code></li>
-<li><code>BlockingQueue&lt;Runnable&gt; workQueue</code>，对应成员变量<code>BlockingQueue&lt;Runnable&gt; workQueue</code></li>
-<li><code>ThreadFactory threadFactory</code>，对应成员变量<code>ThreadFactory threadFactory</code></li>
-<li><code>RejectedExecutionHandler handler</code>，对应成员变量<code>RejectedExecutionHandler handler</code></li>
-</ul>
-<p>上述成员变量在TPE实例构造完成后都可被动态修改，除了<code>BlockingQueue&lt;Runnable&gt; workQueue</code>成员变量，<font color='red'>但是不推荐进行动态修改</font>。</p>
-<h3 id="2-2、提交任务"><a href="#2-2、提交任务" class="headerlink" title="2.2、提交任务"></a><strong>2.2、提交任务</strong></h3><p>分为两类：</p>
-<ol>
-<li>只提交任务，不关注执行结果，不能对执行过程进行控制：<ul>
-<li><code>public void execute(Runnable command)</code>，执行<code>command</code>实例对象的<code>run()</code>方法，不关注执行结果，其实也没有执行结果，因为Runnable实例的<code>run()</code>方法并没有执行结果</li>
-</ul>
-</li>
-<li>提交任务后，通过Future可获取执行结果，也可对执行过程进行控制（关于Future，Runnable，Callable的关系可详见<a href="/blog/2021/05/16/FutureTask%E5%92%8CScheduledFutureTask/" title="FutureTask和ScheduledFutureTask">《FutureTask和ScheduledFutureTask》</a>）：<ul>
-<li><code>public &lt;T&gt; Future&lt;T&gt; submit(Callable&lt;T&gt; task)</code>，执行<code>task</code>实例对象的<code>call()</code>方法，获取的执行结果为<code>call()</code>方法的执行结果</li>
-<li><code>public Future&lt;?&gt; submit(Runnable task)</code>，执行<code>task</code>实例对象的<code>run()</code>方法，获取的执行结果为预设的执行结果NULL，因为Runnable实例的<code>run()</code>方法并没有执行结果</li>
-<li><code>public &lt;T&gt; Future&lt;T&gt; submit(Runnable task, T result)</code>，执行<code>task</code>实例对象的<code>run()</code>方法，获取的执行结果为预设的执行结果result，因为Runnable实例的<code>run()</code>方法并没有执行结果</li>
-</ul>
-</li>
-</ol>
-<h3 id="2-3、关闭执行器"><a href="#2-3、关闭执行器" class="headerlink" title="2.3、关闭执行器"></a><strong>2.3、关闭执行器</strong></h3><p>有两个关闭方法：<code>shutdown()</code>和<code>shutdownNow()</code>。<br><strong>1、shutdown()</strong><br>方法体源码如下：</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">shutdown</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="keyword">final</span> <span class="type">ReentrantLock</span> <span class="variable">mainLock</span> <span class="operator">=</span> <span class="built_in">this</span>.mainLock;</span><br><span class="line">    mainLock.lock();</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        checkShutdownAccess();</span><br><span class="line">        advanceRunState(SHUTDOWN);                               <span class="comment">//1</span></span><br><span class="line">        interruptIdleWorkers();                                  <span class="comment">//2</span></span><br><span class="line">        onShutdown(); <span class="comment">// hook for ScheduledThreadPoolExecutor    //3</span></span><br><span class="line">    &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">        mainLock.unlock();</span><br><span class="line">    &#125;</span><br><span class="line">    tryTerminate();                                              <span class="comment">//4</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>分析如下：</p>
-<ul>
-<li>&#x2F;&#x2F;1，将执行器状态变为<code>SHUTDOWN</code></li>
-<li>&#x2F;&#x2F;2，给“Idle Worker”发中断信号，详见“1.5.4.2、中断信号来源”小节</li>
-<li>&#x2F;&#x2F;3，空实现</li>
-<li>&#x2F;&#x2F;4，<code>tryTerminate()</code>，查看执行器是否能够进入<code>TERMINATED</code>状态。Worker退出的时候也会调用该方法</li>
-</ul>
-<p><strong>2、shutdownNow()</strong><br>方法体源码如下：</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> List&lt;Runnable&gt; <span class="title function_">shutdownNow</span><span class="params">()</span> &#123;</span><br><span class="line">    List&lt;Runnable&gt; tasks;</span><br><span class="line">    <span class="keyword">final</span> <span class="type">ReentrantLock</span> <span class="variable">mainLock</span> <span class="operator">=</span> <span class="built_in">this</span>.mainLock;</span><br><span class="line">    mainLock.lock();</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        checkShutdownAccess();</span><br><span class="line">        advanceRunState(STOP);                            <span class="comment">//1</span></span><br><span class="line"></span><br><span class="line">        interruptWorkers();                               <span class="comment">//2</span></span><br><span class="line"></span><br><span class="line">        tasks = drainQueue();                             <span class="comment">//3</span></span><br><span class="line">    &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">        mainLock.unlock();</span><br><span class="line">    &#125;</span><br><span class="line">    tryTerminate();                                       <span class="comment">//4</span></span><br><span class="line">    <span class="keyword">return</span> tasks;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>分析如下：</p>
-<ul>
-<li>&#x2F;&#x2F;1，将执行器状态变为<code>STOP</code></li>
-<li>&#x2F;&#x2F;2，给所有Worker发中断信号，详见“1.5.4.2、中断信号来源”小节</li>
-<li>&#x2F;&#x2F;3，把workQueue中的任务直接返回给调用者，并将其清空</li>
-<li>&#x2F;&#x2F;4，<code>tryTerminate()</code>，查看执行器是否能够进入<code>TERMINATED</code>状态。Worker退出的时候也会调用该方法</li>
-</ul>
-<h2 id="三、监控"><a href="#三、监控" class="headerlink" title="三、监控"></a><strong>三、监控</strong></h2><p>TPE类提供了很多监控API（需要注意的是，在并发语境中，API调用返回的是某个并发瞬时值），如果需要可以实现一个异步监控任务对执行器的状态进行监控：</p>
-<ul>
-<li><code>int getCorePoolSize()</code>：设置的核心Worker数量，即成员变量<code>corePoolSize</code>值</li>
-<li><code>int getMaximumPoolSize()</code>：设置的最大Worker数量，即成员变量<code>maximumPoolSize</code>值</li>
-<li><code>int getLargestPoolSize()</code>：历史峰值Worker数量</li>
-<li><code>int getPoolSize()</code>：当前Worker数量，需要注意的是，当<code>执行器状态&gt;=TIDYING</code>时，返回0</li>
-<li><code>int getActiveCount()</code>：当前活跃Worker（即正在执行任务的Worker）数量</li>
-<li><code>long getCompletedTaskCount()</code>：已经完成的任务总数</li>
-<li><code>long getTaskCount</code>：是“已经完成的任务总数”，“正在执行的任务总数”和“workQueue队列中的任务总数”三部分之和</li>
-</ul>
-<h2 id="四、最佳实践"><a href="#四、最佳实践" class="headerlink" title="四、最佳实践"></a><strong>四、最佳实践</strong></h2><h3 id="4-1、核心Worker数量"><a href="#4-1、核心Worker数量" class="headerlink" title="4.1、核心Worker数量"></a><strong>4.1、核心Worker数量</strong></h3><p>我们知道，“核心Worker数量”与“核心线程数量”等价。</p>
-<p>核心线程数量根据执行的任务是属于“CPU密集型”还是“IO密集型”进行配置：</p>
-<ul>
-<li>CPU密集型。执行CPU密集型任务的线程大部分时间处于<code>RUNNING</code>状态[1]，因此只有在真正的多核CPU上才可能得到加速，在单核CPU上并不能得到很大的加速，一般公式为：<code>核心线程数量=CPU核数+1</code></li>
-<li>IO密集型。执行IO密集型任务的线程大部分时间处于<code>IO_WAIT</code>状态[1]，处于<code>IO_WAIT</code>状态时未占用CPU资源，相应的CPU资源资源可分配给其他线程，因此对于IO密集型任务，可配置远大于CPU核数的线程数，一般公式为：<code>核心线程数量=CPU核数*2</code></li>
-</ul>
-<p><strong>备注</strong>：可通过<code>Runtime.getRuntime().availableProcessors()</code>语句获取CPU核数</p>
-<h3 id="4-2、一般情况下只需关注执行器的RUNNING状态"><a href="#4-2、一般情况下只需关注执行器的RUNNING状态" class="headerlink" title="4.2、一般情况下只需关注执行器的RUNNING状态"></a><strong>4.2、一般情况下只需关注执行器的<code>RUNNING</code>状态</strong></h3><p>一般情况下只需关注执行器的<code>RUNNING</code>状态，无需关注其他状态，理解处于<code>RUNNING</code>状态的执行器内部运转还是较为简单的。</p>
-<br/>
-
-<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="/blog/2020/07/31/Java%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/" title="Java并发编程基础">《Java并发编程基础》</a><br>[2]<a href="https://www.cnblogs.com/andy-songwei/p/10784049.html">https://www.cnblogs.com/andy-songwei/p/10784049.html</a><br>[3]<a href="https://www.hollischuang.com/archives/6338">https://www.hollischuang.com/archives/6338</a><br>[4]<a href="https://www.jianshu.com/p/3001431f1b0a">https://www.jianshu.com/p/3001431f1b0a</a><br>[5]<a href="https://mp.weixin.qq.com/s/axWymUaYaARtvsYqvfyTtw">https://mp.weixin.qq.com/s/axWymUaYaARtvsYqvfyTtw</a><br>[6]<a href="https://www.cnblogs.com/thisiswhy/p/12690630.html">https://www.cnblogs.com/thisiswhy/p/12690630.html</a></p>
-]]></content>
-      <categories>
-        <category>语言</category>
-        <category>Java</category>
-        <category>Java并发</category>
-      </categories>
-  </entry>
-  <entry>
     <title>Thunderbird快捷键</title>
     <url>/blog/2018/05/30/Thunderbird%E5%BF%AB%E6%8D%B7%E9%94%AE/</url>
     <content><![CDATA[<p>安装“Nostalgy”插件，从而获得使用快捷键“快速定位邮箱文件夹，在邮箱文件夹间快速复制和移动消息”的能力。</p>
@@ -12644,6 +12555,178 @@ text-align: center
       <tags>
         <tag>Thunderbird</tag>
       </tags>
+  </entry>
+  <entry>
+    <title>ThreadPoolExecutor</title>
+    <url>/blog/2021/05/13/ThreadPoolExecutor/</url>
+    <content><![CDATA[<p>ThreadPoolExecutor类，是一个“使用线程池调度执行所提交任务”的执行器，可简称“TPE”，它在日常工作中经常被用到，十分重要。</p>
+<p>TPE继承类图如图1。</p>
+<p>图1</p>
+<p><img src="https://blog.dslztx.top/imgs/20210513-0-1.svg"></p>
+<h2 id="一、核心原理"><a href="#一、核心原理" class="headerlink" title="一、核心原理"></a><strong>一、核心原理</strong></h2><p>查看ThreadPoolExecutor类源码，理解其核心原理。带有笔者注释的版本见<a href="https://github.com/dslztx/jdk8_study/blob/master/src/main/java/java/util/concurrent/ThreadPoolExecutor.java">链接</a>。</p>
+<h3 id="1-1、执行器状态和Worker数量上限"><a href="#1-1、执行器状态和Worker数量上限" class="headerlink" title="1.1、执行器状态和Worker数量上限"></a><strong>1.1、执行器状态和Worker数量上限</strong></h3><p>存在成员变量<code>AtomicInteger ctl</code>，其对应的整型值有32位比特，分段表示不同的含义：</p>
+<ul>
+<li>低29位，记录执行器当前Worker数量，因此，Worker数量的上限值为<code>(1&lt;&lt;29)-1</code></li>
+<li>高3位，记录执行器的状态（根据以下状态值，可知有<code>RUNNING&lt;SHUTDOWN&lt;STOP&lt;TIDYING&lt;TERMINATED</code>）<ul>
+<li>RUNNING，值为<code>-1&lt;&lt;29</code>，即<code>111,[29个0]</code>，正常运行态</li>
+<li>SHUTDOWN，值为<code>0&lt;&lt;29</code>，即<code>000,[29个0]</code>，继续执行“Worker中当前正在执行的任务”和“workQueue中的任务”，禁止新提交任务，当所有Worker都退出后，经历<code>TIDYING -&gt; TERMINATED</code></li>
+<li>STOP，值为<code>1&lt;&lt;29</code>，即<code>001,[29个0]</code>，给所有Worker中正在执行的任务发出中断信号（当然，正在执行的任务如何响应该中断信号由其自身决定，可以不响应的[1]），“workQueue中的任务”被立即提取出来返回给调用者（即，这些任务不会再被执行），禁止新提交任务，当所有Worker都退出后，经历<code>TIDYING -&gt; TERMINATED</code></li>
+<li>TIDYING，值为<code>2&lt;&lt;29</code>，即<code>010,[29个0]</code>，一个临时的中间状态</li>
+<li>TERMINATED，值为<code>3&lt;&lt;29</code>，即<code>011,[29个0]</code>，执行器成功关闭，Worker数量为0，workQueue为空</li>
+</ul>
+</li>
+</ul>
+<h3 id="1-2、任务队列"><a href="#1-2、任务队列" class="headerlink" title="1.2、任务队列"></a><strong>1.2、任务队列</strong></h3><p>存在成员变量<code>BlockingQueue&lt;Runnable&gt; workQueue</code>：表示任务队列，当<code>Worker数量=corePoolSize</code>时，新提交的任务被插入到该队列，一般是有界队列，否则当提交任务过多时，会导致内存OOM，而且超大无界队列尾部的任务长时间得不到执行一般也非所欲，宁可及早发现。</p>
+<p>JDK 1.8中<code>BlockingQueue</code>的实现子类详见<a href="/blog/2021/08/11/%E5%B9%B6%E5%8F%91Queue/" title="并发Queue">《并发Queue》</a>中的阻塞队列。</p>
+<h3 id="1-3、拒绝执行策略"><a href="#1-3、拒绝执行策略" class="headerlink" title="1.3、拒绝执行策略"></a><strong>1.3、拒绝执行策略</strong></h3><p>存在成员变量<code>RejectedExecutionHandler handler</code>：表示拒绝执行策略类。</p>
+<p>有4种拒绝执行策略：</p>
+<ul>
+<li>AbortPolicy：抛出<code>RejectedExecutionException</code>异常。<font color='red'>默认策略</font></li>
+<li>DiscardPolicy：直接忽略</li>
+<li>CallerRunsPolicy：当执行器状态为<code>RUNNING</code>时，由提交任务的线程自身去执行；否则，直接忽略</li>
+<li>DiscardOldestPolicy：当执行器状态为<code>RUNNING</code>时，丢弃workQueue队列队首任务，然后再重新提交任务；否则，直接忽略</li>
+</ul>
+<h3 id="1-4、线程工厂方法类"><a href="#1-4、线程工厂方法类" class="headerlink" title="1.4、线程工厂方法类"></a><strong>1.4、线程工厂方法类</strong></h3><p>存在成员变量<code>ThreadFactory threadFactory</code>：新增一个Worker时，会用该工厂方法类创建一个新的绑定到该Worker的Thread实例，具体通过其内的<code>Thread newThread(Runnable r)</code>方法进行创建，推荐提供一个自定义实现的ThreadFactory子类，覆盖实现<code>Thread newThread(Runnable r)</code>方法，使创建得到的Thread实例名字具备强可读性，便于后续排查问题。</p>
+<p>默认的线程工厂方法类是<code>Executors.defaultThreadFactory()</code>，其源代码如下：</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="keyword">class</span> <span class="title class_">DefaultThreadFactory</span> <span class="keyword">implements</span> <span class="title class_">ThreadFactory</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="type">AtomicInteger</span> <span class="variable">poolNumber</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AtomicInteger</span>(<span class="number">1</span>);</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> ThreadGroup group;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> <span class="type">AtomicInteger</span> <span class="variable">threadNumber</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AtomicInteger</span>(<span class="number">1</span>);</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> String namePrefix;</span><br><span class="line"></span><br><span class="line">    DefaultThreadFactory() &#123;</span><br><span class="line">        <span class="type">SecurityManager</span> <span class="variable">s</span> <span class="operator">=</span> System.getSecurityManager();</span><br><span class="line">        group = (s != <span class="literal">null</span>) ? s.getThreadGroup() : Thread.currentThread().getThreadGroup();</span><br><span class="line">        namePrefix = <span class="string">&quot;pool-&quot;</span> + poolNumber.getAndIncrement() + <span class="string">&quot;-thread-&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> Thread <span class="title function_">newThread</span><span class="params">(Runnable r)</span> &#123;</span><br><span class="line">        <span class="type">Thread</span> <span class="variable">t</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Thread</span>(group, r, namePrefix + threadNumber.getAndIncrement(), <span class="number">0</span>);</span><br><span class="line">        <span class="keyword">if</span> (t.isDaemon())</span><br><span class="line">            t.setDaemon(<span class="literal">false</span>);</span><br><span class="line">        <span class="keyword">if</span> (t.getPriority() != Thread.NORM_PRIORITY)</span><br><span class="line">            t.setPriority(Thread.NORM_PRIORITY);</span><br><span class="line">        <span class="keyword">return</span> t;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>有一个比较好的线程工厂方法类是<code>com.alibaba.csp.sentinel.concurrent.NamedThreadFactory</code>，其源代码如下：</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">NamedThreadFactory</span> <span class="keyword">implements</span> <span class="title class_">ThreadFactory</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> ThreadGroup group;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> AtomicInteger threadNumber;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> String namePrefix;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> <span class="type">boolean</span> daemon;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">NamedThreadFactory</span><span class="params">(String namePrefix, <span class="type">boolean</span> daemon)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.threadNumber = <span class="keyword">new</span> <span class="title class_">AtomicInteger</span>(<span class="number">1</span>);</span><br><span class="line">        <span class="built_in">this</span>.daemon = daemon;</span><br><span class="line">        <span class="type">SecurityManager</span> <span class="variable">s</span> <span class="operator">=</span> System.getSecurityManager();</span><br><span class="line">        <span class="built_in">this</span>.group = s != <span class="literal">null</span> ? s.getThreadGroup() : Thread.currentThread().getThreadGroup();</span><br><span class="line">        <span class="built_in">this</span>.namePrefix = namePrefix;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">NamedThreadFactory</span><span class="params">(String namePrefix)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>(namePrefix, <span class="literal">false</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> Thread <span class="title function_">newThread</span><span class="params">(Runnable r)</span> &#123;</span><br><span class="line">        <span class="type">Thread</span> <span class="variable">t</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Thread</span>(<span class="built_in">this</span>.group, r, <span class="built_in">this</span>.namePrefix + <span class="string">&quot;-thread-&quot;</span> + <span class="built_in">this</span>.threadNumber.getAndIncrement(), <span class="number">0L</span>);</span><br><span class="line">        t.setDaemon(<span class="built_in">this</span>.daemon);</span><br><span class="line">        <span class="keyword">return</span> t;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="1-5、Worker"><a href="#1-5、Worker" class="headerlink" title="1.5、Worker"></a><strong>1.5、Worker</strong></h3><h4 id="1-5-1、基本"><a href="#1-5-1、基本" class="headerlink" title="1.5.1、基本"></a><strong>1.5.1、基本</strong></h4><p>TPE中的执行实体是Worker，关于该类有以下几点说明：</p>
+<ul>
+<li>继承实现AQS接口，实现了非可重入的排他锁逻辑</li>
+<li>继承自Runnable接口，故是一个执行实体，它的<code>run()</code>方法转发调用外围TPE实例的<code>runWorker(Worker w)</code>方法</li>
+<li>每个Worker对应一个Thread，在该Thread中执行该Worker，Worker内有一个实例成员变量<code>final Thread thread</code>指向该Thread，虽然这个不是必需的，因为在Worker运行过程中可通过<code>Thread.currentThread()</code>语句获取到该Thread</li>
+</ul>
+<p><font color='red'>需要注意的是</font>：我们常说线程数量，而不是Worker数量，这两者本质是等价的。</p>
+<h4 id="1-5-2、运转"><a href="#1-5-2、运转" class="headerlink" title="1.5.2、运转"></a><strong>1.5.2、运转</strong></h4><p><code>runWorker(Worker w)</code>方法的核心逻辑是：不断获取任务调度执行。</p>
+<p>任务来源有两个：</p>
+<ul>
+<li>创建生成Worker实例时传递的初始任务（可以为空），该任务被获取执行最多一次</li>
+<li>调用<code>getTask()</code>方法从workQueue队列获取任务，获取不到任务时挂起</li>
+</ul>
+<h4 id="1-5-3、退出机制"><a href="#1-5-3、退出机制" class="headerlink" title="1.5.3、退出机制"></a><strong>1.5.3、退出机制</strong></h4><p>有3种退出机制：</p>
+<ol>
+<li>退出机制1：任务执行过程中抛出未被内部catch住的异常，导致Worker退出</li>
+<li>退出机制2：一般情况下，调用<code>getTask()</code>方法从workQueue队列获取任务，获取不到时恒挂起。但是当<code>Worker数量&gt;corePoolSize || 成员变量allowCoreThreadTimeOut=true</code>条件判断语句返回结果为<code>true</code>时：<ul>
+<li><code>成员变量keepAliveTime&gt;0</code>，尝试从workQueue队列获取任务，挂起成员变量keepAliveTime指定时间，如果过期仍未获取到任务，则<code>getTask()</code>方法返回<code>NULL</code>，继而导致Worker退出</li>
+<li><code>成员变量keepAliveTime=0</code>，尝试从workQueue队列获取任务，不进行挂起，<code>getTask()</code>方法直接返回<code>NULL</code>，继而导致Worker退出</li>
+</ul>
+</li>
+<li>退出机制3：一般情况下，调用<code>getTask()</code>方法从workQueue队列获取任务，获取不到时恒挂起。但是当<code>执行器的状态&gt;=STOP || (执行器的状态=SHUTDOWN &amp;&amp; workQueue为空)</code>，此时调用<code>getTask()</code>方法会直接返回<code>NULL</code>，继而导致Worker退出</li>
+</ol>
+<p><font color='red'>需要注意的是</font>：每次Worker退出都会去调用<code>tryTerminate()</code>方法，查看执行器是否能够进入<code>TERMINATED</code>状态。</p>
+<h4 id="1-5-4、中断"><a href="#1-5-4、中断" class="headerlink" title="1.5.4、中断"></a><strong>1.5.4、中断</strong></h4><p>根据[1]知道，对于中断信号如何响应处理，由具体程序具体决定，可以不响应处理的。 </p>
+<h5 id="1-5-4-1、Worker运转过程中的中断信号处理点"><a href="#1-5-4-1、Worker运转过程中的中断信号处理点" class="headerlink" title="1.5.4.1、Worker运转过程中的中断信号处理点"></a><strong>1.5.4.1、Worker运转过程中的中断信号处理点</strong></h5><p>Worker运转过程中有3个中断信号处理点（其中一个是“<font color='red'>潜在可能点</font>”）：<br><strong>点1</strong>：<code>getTask()</code>方法中的<code>workQueue.poll</code>或者<code>workQueue.take</code>语句，即中断获取任务的挂起，<code>workQueue.poll</code>或者<code>workQueue.take</code>语句响应中断，抛出<code>InterruptedException</code>异常，复位中断标志位，接着进入下一轮循环：首先判断是否满足直接返回NULL的条件（此时，触发Worker的“退出机制2”或者“退出机制3”），不满足则继续调用<code>workQueue.poll</code>或者<code>workQueue.take</code>语句进行获取任务的挂起<br><strong>点2</strong>：<code>runWorker()</code>方法中的如下源码，它表示的含义是：当执行器的状态&gt;&#x3D;STOP时，如果已有中断信号则传递下去，否则自中断产生一个中断信号；否则，即执行器的状态&#60;STOP时，对已有的中断标志位进行复位<br><strong>点3</strong>：真正的任务执行过程中，即<code>task.run()</code>执行过程中，它是<font color='red'>潜在可能点，即对中断信号是否处理是未定的</font></p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">if</span> ((runStateAtLeast(ctl.get(), STOP) ||</span><br><span class="line">                     (Thread.interrupted() &amp;&amp;</span><br><span class="line">                      runStateAtLeast(ctl.get(), STOP))) &amp;&amp;</span><br><span class="line">                    !wt.isInterrupted())</span><br><span class="line">                    wt.interrupt();</span><br></pre></td></tr></table></figure>
+
+<h5 id="1-5-4-2、中断信号来源"><a href="#1-5-4-2、中断信号来源" class="headerlink" title="1.5.4.2、中断信号来源"></a><strong>1.5.4.2、中断信号来源</strong></h5><p>对于针对Worker运转的中断信号来源，这里介绍的来自于TPE内部逻辑，而不考虑其他的（比如“在<code>task.run()</code>自中断”，“以任意可行的方式获取Worker对应的Thread实例，在其上调用<code>interrupt()</code>方法”等）。</p>
+<p>在继续介绍之前，首先介绍“Idle Worker”的概念：查看源码1中的<code>w.lock()</code>和源码2中的<code>w.tryLock()</code>语句，可知“Idle Worker”就是还未获取到任务的Worker。</p>
+<p>源码1：</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">final</span> <span class="keyword">void</span> <span class="title function_">runWorker</span><span class="params">(Worker w)</span> &#123;</span><br><span class="line">    <span class="type">Thread</span> <span class="variable">wt</span> <span class="operator">=</span> Thread.currentThread();</span><br><span class="line">    <span class="type">Runnable</span> <span class="variable">task</span> <span class="operator">=</span> w.firstTask;</span><br><span class="line">    w.firstTask = <span class="literal">null</span>;</span><br><span class="line"></span><br><span class="line">    w.unlock(); <span class="comment">// allow interrupts</span></span><br><span class="line"></span><br><span class="line">    <span class="type">boolean</span> <span class="variable">completedAbruptly</span> <span class="operator">=</span> <span class="literal">true</span>;</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">while</span> (task != <span class="literal">null</span> || (task = getTask()) != <span class="literal">null</span>) &#123;</span><br><span class="line">            w.lock();</span><br><span class="line">            ...</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>源码2：</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title function_">interruptIdleWorkers</span><span class="params">(<span class="type">boolean</span> onlyOne)</span> &#123;</span><br><span class="line">    <span class="keyword">final</span> <span class="type">ReentrantLock</span> <span class="variable">mainLock</span> <span class="operator">=</span> <span class="built_in">this</span>.mainLock;</span><br><span class="line">    mainLock.lock();</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">for</span> (Worker w : workers) &#123;</span><br><span class="line">            <span class="type">Thread</span> <span class="variable">t</span> <span class="operator">=</span> w.thread;</span><br><span class="line">            <span class="keyword">if</span> (!t.isInterrupted() &amp;&amp; w.tryLock()) &#123;</span><br><span class="line">                <span class="keyword">try</span> &#123;</span><br><span class="line">                    t.interrupt();</span><br><span class="line">                &#125; <span class="keyword">catch</span> (SecurityException ignore) &#123;</span><br><span class="line">                &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">                    w.unlock();</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">if</span> (onlyOne)</span><br><span class="line">                <span class="keyword">break</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">        mainLock.unlock();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>来自于TPE内部逻辑的中断信号：</p>
+<ul>
+<li>调用<code>shutdown()</code>方法，其内部调用<code>interruptIdleWorkers()</code>方法，它会给所有“Idle Worker”发送中断信号（此时执行器状态为<code>SHUTDOWN</code>），该中断信号只能被“点1”或者“点2（存在一种进入‘点2’的并发情形）”响应处理，而不能到达“点3”</li>
+<li>调用<code>shutdownNow()</code>方法，其内部调用<code>interruptWorkers()</code>方法，它会给所有“Worker”发送中断信号（此时执行器状态为<code>STOP</code>），该中断信号可能被“点1”或者“点2”或者“点3”响应处理，或者继续存在</li>
+<li>如果执行器的状态&gt;&#x3D;STOP，且当下没有中断信号，那么在“点2”处自中断，产生一个中断信号，该中断信号可能被“点3”响应处理，或者继续存在</li>
+</ul>
+<h4 id="1-5-5、数量"><a href="#1-5-5、数量" class="headerlink" title="1.5.5、数量"></a><strong>1.5.5、数量</strong></h4><h5 id="1-5-5-1、执行器状态-RUNNING"><a href="#1-5-5-1、执行器状态-RUNNING" class="headerlink" title="1.5.5.1、执行器状态&#x3D;RUNNING"></a><strong>1.5.5.1、执行器状态&#x3D;RUNNING</strong></h5><p><strong>影响Worker数量之提交任务</strong>：</p>
+<ol>
+<li>最开始也即没有提交任何任务时，此时<code>Worker数量=0</code>，随着任务的提交，线性递增Worker数量直到<code>Worker数量=corePoolSize</code>，在本阶段，当有新的提交任务时，直接新增一个Worker，而不管已有Worker是否空闲</li>
+<li>在<code>Worker数量=corePoolSize</code>时，继续提交任务，那么新提交的任务会被插入到workQueue队列，<font color='red'>当workQueue队列是无界队列时，永远不可能进入阶段3和阶段4，但一般workQueue为有界队列</font></li>
+<li>当<code>Worker数量=corePoolSize</code>，workQueue队列为有界队列且队列已满，此时继续提交任务，新增一个Worker，直到<code>Worker数量=maximumPoolSize</code></li>
+<li>当<code>Worker数量=maximumPoolSize</code>，workQueue队列为有界队列且队列已满，此时继续提交任务，触发“拒绝执行策略”</li>
+</ol>
+<p>以上步骤示意图见图2。</p>
+<p>图2</p>
+<p><img src="https://blog.dslztx.top/imgs/20210513-0-2.png"></p>
+<p><strong>影响Worker数量之Worker退出</strong>：</p>
+<ol>
+<li>退出机制1</li>
+<li>退出机制2</li>
+</ol>
+<h5 id="1-5-5-2、执行器状态-SHUTDOWN"><a href="#1-5-5-2、执行器状态-SHUTDOWN" class="headerlink" title="1.5.5.2、执行器状态&gt;&#x3D;SHUTDOWN"></a><strong>1.5.5.2、执行器状态&gt;&#x3D;SHUTDOWN</strong></h5><p><strong>影响Worker数量之提交任务</strong>：禁止提交，触发“拒绝执行策略”。</p>
+<p><strong>影响Worker数量之Worker退出</strong>：</p>
+<ol>
+<li>退出机制1</li>
+<li>退出机制2</li>
+<li>退出机制3</li>
+</ol>
+<h2 id="二、具体动作"><a href="#二、具体动作" class="headerlink" title="二、具体动作"></a><strong>二、具体动作</strong></h2><h3 id="2-1、构造TPE"><a href="#2-1、构造TPE" class="headerlink" title="2.1、构造TPE"></a><strong>2.1、构造TPE</strong></h3><p>构造TPE实例的构造方法涉及到的所有参数如下：</p>
+<ul>
+<li><code>int corePoolSize</code>，对应成员变量<code>int corePoolSize</code></li>
+<li><code>int maximumPoolSize</code>，对应成员变量<code>int maximumPoolSize</code></li>
+<li><code>long keepAliveTime</code>和<code>TimeUnit unit</code>，对应成员变量<code>long keepAliveTime</code></li>
+<li><code>BlockingQueue&lt;Runnable&gt; workQueue</code>，对应成员变量<code>BlockingQueue&lt;Runnable&gt; workQueue</code></li>
+<li><code>ThreadFactory threadFactory</code>，对应成员变量<code>ThreadFactory threadFactory</code></li>
+<li><code>RejectedExecutionHandler handler</code>，对应成员变量<code>RejectedExecutionHandler handler</code></li>
+</ul>
+<p>上述成员变量在TPE实例构造完成后都可被动态修改，除了<code>BlockingQueue&lt;Runnable&gt; workQueue</code>成员变量，<font color='red'>但是不推荐进行动态修改</font>。</p>
+<h3 id="2-2、提交任务"><a href="#2-2、提交任务" class="headerlink" title="2.2、提交任务"></a><strong>2.2、提交任务</strong></h3><p>分为两类：</p>
+<ol>
+<li>只提交任务，不关注执行结果，不能对执行过程进行控制：<ul>
+<li><code>public void execute(Runnable command)</code>，执行<code>command</code>实例对象的<code>run()</code>方法，不关注执行结果，其实也没有执行结果，因为Runnable实例的<code>run()</code>方法并没有执行结果</li>
+</ul>
+</li>
+<li>提交任务后，通过Future可获取执行结果，也可对执行过程进行控制（关于Future，Runnable，Callable的关系可详见<a href="/blog/2021/05/16/FutureTask%E5%92%8CScheduledFutureTask/" title="FutureTask和ScheduledFutureTask">《FutureTask和ScheduledFutureTask》</a>）：<ul>
+<li><code>public &lt;T&gt; Future&lt;T&gt; submit(Callable&lt;T&gt; task)</code>，执行<code>task</code>实例对象的<code>call()</code>方法，获取的执行结果为<code>call()</code>方法的执行结果</li>
+<li><code>public Future&lt;?&gt; submit(Runnable task)</code>，执行<code>task</code>实例对象的<code>run()</code>方法，获取的执行结果为预设的执行结果NULL，因为Runnable实例的<code>run()</code>方法并没有执行结果</li>
+<li><code>public &lt;T&gt; Future&lt;T&gt; submit(Runnable task, T result)</code>，执行<code>task</code>实例对象的<code>run()</code>方法，获取的执行结果为预设的执行结果result，因为Runnable实例的<code>run()</code>方法并没有执行结果</li>
+</ul>
+</li>
+</ol>
+<h3 id="2-3、关闭执行器"><a href="#2-3、关闭执行器" class="headerlink" title="2.3、关闭执行器"></a><strong>2.3、关闭执行器</strong></h3><p>有两个关闭方法：<code>shutdown()</code>和<code>shutdownNow()</code>。<br><strong>1、shutdown()</strong><br>方法体源码如下：</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">shutdown</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="keyword">final</span> <span class="type">ReentrantLock</span> <span class="variable">mainLock</span> <span class="operator">=</span> <span class="built_in">this</span>.mainLock;</span><br><span class="line">    mainLock.lock();</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        checkShutdownAccess();</span><br><span class="line">        advanceRunState(SHUTDOWN);                               <span class="comment">//1</span></span><br><span class="line">        interruptIdleWorkers();                                  <span class="comment">//2</span></span><br><span class="line">        onShutdown(); <span class="comment">// hook for ScheduledThreadPoolExecutor    //3</span></span><br><span class="line">    &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">        mainLock.unlock();</span><br><span class="line">    &#125;</span><br><span class="line">    tryTerminate();                                              <span class="comment">//4</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>分析如下：</p>
+<ul>
+<li>&#x2F;&#x2F;1，将执行器状态变为<code>SHUTDOWN</code></li>
+<li>&#x2F;&#x2F;2，给“Idle Worker”发中断信号，详见“1.5.4.2、中断信号来源”小节</li>
+<li>&#x2F;&#x2F;3，空实现</li>
+<li>&#x2F;&#x2F;4，<code>tryTerminate()</code>，查看执行器是否能够进入<code>TERMINATED</code>状态。Worker退出的时候也会调用该方法</li>
+</ul>
+<p><strong>2、shutdownNow()</strong><br>方法体源码如下：</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> List&lt;Runnable&gt; <span class="title function_">shutdownNow</span><span class="params">()</span> &#123;</span><br><span class="line">    List&lt;Runnable&gt; tasks;</span><br><span class="line">    <span class="keyword">final</span> <span class="type">ReentrantLock</span> <span class="variable">mainLock</span> <span class="operator">=</span> <span class="built_in">this</span>.mainLock;</span><br><span class="line">    mainLock.lock();</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        checkShutdownAccess();</span><br><span class="line">        advanceRunState(STOP);                            <span class="comment">//1</span></span><br><span class="line"></span><br><span class="line">        interruptWorkers();                               <span class="comment">//2</span></span><br><span class="line"></span><br><span class="line">        tasks = drainQueue();                             <span class="comment">//3</span></span><br><span class="line">    &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">        mainLock.unlock();</span><br><span class="line">    &#125;</span><br><span class="line">    tryTerminate();                                       <span class="comment">//4</span></span><br><span class="line">    <span class="keyword">return</span> tasks;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>分析如下：</p>
+<ul>
+<li>&#x2F;&#x2F;1，将执行器状态变为<code>STOP</code></li>
+<li>&#x2F;&#x2F;2，给所有Worker发中断信号，详见“1.5.4.2、中断信号来源”小节</li>
+<li>&#x2F;&#x2F;3，把workQueue中的任务直接返回给调用者，并将其清空</li>
+<li>&#x2F;&#x2F;4，<code>tryTerminate()</code>，查看执行器是否能够进入<code>TERMINATED</code>状态。Worker退出的时候也会调用该方法</li>
+</ul>
+<h2 id="三、监控"><a href="#三、监控" class="headerlink" title="三、监控"></a><strong>三、监控</strong></h2><p>TPE类提供了很多监控API（需要注意的是，在并发语境中，API调用返回的是某个并发瞬时值），如果需要可以实现一个异步监控任务对执行器的状态进行监控：</p>
+<ul>
+<li><code>int getCorePoolSize()</code>：设置的核心Worker数量，即成员变量<code>corePoolSize</code>值</li>
+<li><code>int getMaximumPoolSize()</code>：设置的最大Worker数量，即成员变量<code>maximumPoolSize</code>值</li>
+<li><code>int getLargestPoolSize()</code>：历史峰值Worker数量</li>
+<li><code>int getPoolSize()</code>：当前Worker数量，需要注意的是，当<code>执行器状态&gt;=TIDYING</code>时，返回0</li>
+<li><code>int getActiveCount()</code>：当前活跃Worker（即正在执行任务的Worker）数量</li>
+<li><code>long getCompletedTaskCount()</code>：已经完成的任务总数</li>
+<li><code>long getTaskCount</code>：是“已经完成的任务总数”，“正在执行的任务总数”和“workQueue队列中的任务总数”三部分之和</li>
+</ul>
+<h2 id="四、最佳实践"><a href="#四、最佳实践" class="headerlink" title="四、最佳实践"></a><strong>四、最佳实践</strong></h2><h3 id="4-1、核心Worker数量"><a href="#4-1、核心Worker数量" class="headerlink" title="4.1、核心Worker数量"></a><strong>4.1、核心Worker数量</strong></h3><p>我们知道，“核心Worker数量”与“核心线程数量”等价。</p>
+<p>核心线程数量根据执行的任务是属于“CPU密集型”还是“IO密集型”进行配置：</p>
+<ul>
+<li>CPU密集型。执行CPU密集型任务的线程大部分时间处于<code>RUNNING</code>状态[1]，因此只有在真正的多核CPU上才可能得到加速，在单核CPU上并不能得到很大的加速，一般公式为：<code>核心线程数量=CPU核数+1</code></li>
+<li>IO密集型。执行IO密集型任务的线程大部分时间处于<code>IO_WAIT</code>状态[1]，处于<code>IO_WAIT</code>状态时未占用CPU资源，相应的CPU资源资源可分配给其他线程，因此对于IO密集型任务，可配置远大于CPU核数的线程数，一般公式为：<code>核心线程数量=CPU核数*2</code></li>
+</ul>
+<p><strong>备注</strong>：可通过<code>Runtime.getRuntime().availableProcessors()</code>语句获取CPU核数</p>
+<h3 id="4-2、一般情况下只需关注执行器的RUNNING状态"><a href="#4-2、一般情况下只需关注执行器的RUNNING状态" class="headerlink" title="4.2、一般情况下只需关注执行器的RUNNING状态"></a><strong>4.2、一般情况下只需关注执行器的<code>RUNNING</code>状态</strong></h3><p>一般情况下只需关注执行器的<code>RUNNING</code>状态，无需关注其他状态，理解处于<code>RUNNING</code>状态的执行器内部运转还是较为简单的。</p>
+<br/>
+
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="/blog/2020/07/31/Java%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/" title="Java并发编程基础">《Java并发编程基础》</a><br>[2]<a href="https://www.cnblogs.com/andy-songwei/p/10784049.html">https://www.cnblogs.com/andy-songwei/p/10784049.html</a><br>[3]<a href="https://www.hollischuang.com/archives/6338">https://www.hollischuang.com/archives/6338</a><br>[4]<a href="https://www.jianshu.com/p/3001431f1b0a">https://www.jianshu.com/p/3001431f1b0a</a><br>[5]<a href="https://mp.weixin.qq.com/s/axWymUaYaARtvsYqvfyTtw">https://mp.weixin.qq.com/s/axWymUaYaARtvsYqvfyTtw</a><br>[6]<a href="https://www.cnblogs.com/thisiswhy/p/12690630.html">https://www.cnblogs.com/thisiswhy/p/12690630.html</a></p>
+]]></content>
+      <categories>
+        <category>语言</category>
+        <category>Java</category>
+        <category>Java并发</category>
+      </categories>
   </entry>
   <entry>
     <title>Tmux快捷键</title>
@@ -13152,6 +13235,15 @@ text-align: center
       </categories>
   </entry>
   <entry>
+    <title>Version Control With Git</title>
+    <url>/blog/2017/03/10/Version-Control-With-Git/</url>
+    <content><![CDATA[<p>1、<a href="/blog/2017/03/09/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E4%BB%8B%E7%BB%8D/" title="《Version Control With Git》介绍">《Version Control With Git》介绍</a><br/>2、<a href="/blog/2017/03/10/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%AE%89%E8%A3%85Git/" title="《Version Control With Git》安装Git">《Version Control With Git》安装Git</a><br/>3、<a href="/blog/2017/03/20/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%85%A5%E9%97%A8/" title="《Version Control With Git》入门">《Version Control With Git》入门</a><br/>4、<a href="/blog/2017/03/29/%E3%80%8AVersion-Control-With-Git%E3%80%8BGit%E5%BA%93%E7%9A%84%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" title="《Version Control With Git》Git库的基础数据结构">《Version Control With Git》Git库的基础数据结构</a></p>
+]]></content>
+      <categories>
+        <category>书籍文档</category>
+      </categories>
+  </entry>
+  <entry>
     <title>Unsafe类</title>
     <url>/blog/2020/07/29/Unsafe%E7%B1%BB/</url>
     <content><![CDATA[<p>本文介绍<code>sun.misc.Unsafe</code>类，它是实现Java并发包的基石类之一。<br>分4个类别进行介绍：</p>
@@ -13308,12 +13400,26 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>Version Control With Git</title>
-    <url>/blog/2017/03/10/Version-Control-With-Git/</url>
-    <content><![CDATA[<p>1、<a href="/blog/2017/03/09/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E4%BB%8B%E7%BB%8D/" title="《Version Control With Git》介绍">《Version Control With Git》介绍</a><br/>2、<a href="/blog/2017/03/10/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%AE%89%E8%A3%85Git/" title="《Version Control With Git》安装Git">《Version Control With Git》安装Git</a><br/>3、<a href="/blog/2017/03/20/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%85%A5%E9%97%A8/" title="《Version Control With Git》入门">《Version Control With Git》入门</a><br/>4、<a href="/blog/2017/03/29/%E3%80%8AVersion-Control-With-Git%E3%80%8BGit%E5%BA%93%E7%9A%84%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" title="《Version Control With Git》Git库的基础数据结构">《Version Control With Git》Git库的基础数据结构</a></p>
+    <title>YGC次数多时间长</title>
+    <url>/blog/2018/11/07/YGC%E6%AC%A1%E6%95%B0%E5%A4%9A%E6%97%B6%E9%97%B4%E9%95%BF/</url>
+    <content><![CDATA[<h2 id="一、现象"><a href="#一、现象" class="headerlink" title="一、现象"></a><strong>一、现象</strong></h2><p>以完全相同的启动脚本（除了堆内存JVM参数之外，其他JVM参数未指定）运行完全相同的应用程序分别在A和B服务器上，A上JDK环境是OpenJDK 1.7，B上JDK环境是Oracle JDK 1.6，两应用程序的请求量也几乎相同，系统资源也可确保不是瓶颈所在。<br>通过JVM进程监控系统发现：A上的应用程序YGC次数多时间长。</p>
+<h2 id="二、诊断与解决"><a href="#二、诊断与解决" class="headerlink" title="二、诊断与解决"></a><strong>二、诊断与解决</strong></h2><p>YGC跟年轻代相关，通过<code>jstat -gccapacity JVM进程ID</code>命令分别查看A和B上应用程序的相关容量值。<br>结果如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">A上应用程序：</span><br><span class="line"></span><br><span class="line">NGCMN    NGCMX     NGC     S0C   S1C       EC      OGCMN      OGCMX       OGC         OC      PGCMN    PGCMX     PGC       PC     YGC    FGC</span><br><span class="line">1107520.0 1107520.0 1107520.0 110720.0 110720.0 886080.0  7281088.0  7281088.0  7281088.0  7281088.0  21248.0 169984.0  21248.0  21248.0   3805     0</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">B上应用程序：</span><br><span class="line"></span><br><span class="line">NGCMN    NGCMX     NGC     S0C   S1C       EC      OGCMN      OGCMX       OGC         OC      PGCMN    PGCMX     PGC       PC     YGC    FGC</span><br><span class="line">1398080.0 2796160.0 1398080.0 67008.0 65152.0 1265920.0  2796224.0  5592448.0  2796224.0  2796224.0  21248.0  86016.0  21248.0  21248.0    516     0</span><br></pre></td></tr></table></figure>
+
+<p>可发现：A上年轻代容量（<code>1107520</code>）小于B上年轻代容量（<code>1398080</code>），最主要的是A上“Eden&#x2F;Survivor”比值（<code>886080/110720</code>约等于8）大大小于B上该比值（<code>1265920/65152</code>约等于19）。<br>A上“Eden&#x2F;Survivor”比值接近于“SurvivorRatio”这个JVM参数的默认值，应该是由该JVM参数控制；B上“Eden&#x2F;Survivor”比值应该不是由该JVM参数控制，而应该是经过动态调整得到的，故而可以定位到“UseAdaptiveSizePolicy”JVM参数。</p>
+<p>通过<code>jinfo -flag UseAdaptiveSizePolicy JVM进程ID</code>命令，可发现A上如预期果然未开启“UseAdaptiveSizePolicy”JVM参数，B上如预期默认开启了“UseAdaptiveSizePolicy”JVM参数，<font color='red'>这个差异很明显是不同JDK环境造成的</font>。</p>
+<p>因此，具体解决方案有两个：</p>
+<ul>
+<li>统一JDK环境，将A上的OpenJDK 1.7改为Oracle JDK 1.6</li>
+<li>A上应用程序手动开启“UseAdaptiveSizePolicy”JVM参数</li>
+</ul>
 ]]></content>
       <categories>
-        <category>书籍文档</category>
+        <category>语言</category>
+        <category>Java</category>
+        <category>JVM</category>
       </categories>
   </entry>
   <entry>
@@ -14156,29 +14262,6 @@ text-align: center
       </tags>
   </entry>
   <entry>
-    <title>YGC次数多时间长</title>
-    <url>/blog/2018/11/07/YGC%E6%AC%A1%E6%95%B0%E5%A4%9A%E6%97%B6%E9%97%B4%E9%95%BF/</url>
-    <content><![CDATA[<h2 id="一、现象"><a href="#一、现象" class="headerlink" title="一、现象"></a><strong>一、现象</strong></h2><p>以完全相同的启动脚本（除了堆内存JVM参数之外，其他JVM参数未指定）运行完全相同的应用程序分别在A和B服务器上，A上JDK环境是OpenJDK 1.7，B上JDK环境是Oracle JDK 1.6，两应用程序的请求量也几乎相同，系统资源也可确保不是瓶颈所在。<br>通过JVM进程监控系统发现：A上的应用程序YGC次数多时间长。</p>
-<h2 id="二、诊断与解决"><a href="#二、诊断与解决" class="headerlink" title="二、诊断与解决"></a><strong>二、诊断与解决</strong></h2><p>YGC跟年轻代相关，通过<code>jstat -gccapacity JVM进程ID</code>命令分别查看A和B上应用程序的相关容量值。<br>结果如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">A上应用程序：</span><br><span class="line"></span><br><span class="line">NGCMN    NGCMX     NGC     S0C   S1C       EC      OGCMN      OGCMX       OGC         OC      PGCMN    PGCMX     PGC       PC     YGC    FGC</span><br><span class="line">1107520.0 1107520.0 1107520.0 110720.0 110720.0 886080.0  7281088.0  7281088.0  7281088.0  7281088.0  21248.0 169984.0  21248.0  21248.0   3805     0</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">B上应用程序：</span><br><span class="line"></span><br><span class="line">NGCMN    NGCMX     NGC     S0C   S1C       EC      OGCMN      OGCMX       OGC         OC      PGCMN    PGCMX     PGC       PC     YGC    FGC</span><br><span class="line">1398080.0 2796160.0 1398080.0 67008.0 65152.0 1265920.0  2796224.0  5592448.0  2796224.0  2796224.0  21248.0  86016.0  21248.0  21248.0    516     0</span><br></pre></td></tr></table></figure>
-
-<p>可发现：A上年轻代容量（<code>1107520</code>）小于B上年轻代容量（<code>1398080</code>），最主要的是A上“Eden&#x2F;Survivor”比值（<code>886080/110720</code>约等于8）大大小于B上该比值（<code>1265920/65152</code>约等于19）。<br>A上“Eden&#x2F;Survivor”比值接近于“SurvivorRatio”这个JVM参数的默认值，应该是由该JVM参数控制；B上“Eden&#x2F;Survivor”比值应该不是由该JVM参数控制，而应该是经过动态调整得到的，故而可以定位到“UseAdaptiveSizePolicy”JVM参数。</p>
-<p>通过<code>jinfo -flag UseAdaptiveSizePolicy JVM进程ID</code>命令，可发现A上如预期果然未开启“UseAdaptiveSizePolicy”JVM参数，B上如预期默认开启了“UseAdaptiveSizePolicy”JVM参数，<font color='red'>这个差异很明显是不同JDK环境造成的</font>。</p>
-<p>因此，具体解决方案有两个：</p>
-<ul>
-<li>统一JDK环境，将A上的OpenJDK 1.7改为Oracle JDK 1.6</li>
-<li>A上应用程序手动开启“UseAdaptiveSizePolicy”JVM参数</li>
-</ul>
-]]></content>
-      <categories>
-        <category>语言</category>
-        <category>Java</category>
-        <category>JVM</category>
-      </categories>
-  </entry>
-  <entry>
     <title>ZooKeeper官方文档</title>
     <url>/blog/2017/08/30/ZooKeeper%E5%AE%98%E6%96%B9%E6%96%87%E6%A1%A3/</url>
     <content><![CDATA[<h2 id="一、ZooKeeper-Overview"><a href="#一、ZooKeeper-Overview" class="headerlink" title="一、ZooKeeper Overview"></a><strong>一、ZooKeeper Overview</strong></h2><ol start="0">
@@ -14781,6 +14864,27 @@ text-align: center
       </tags>
   </entry>
   <entry>
+    <title>grep命令</title>
+    <url>/blog/2017/06/06/grep%E5%91%BD%E4%BB%A4/</url>
+    <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">grep [-v] -E &#x27;PATTERN&#x27; FILE...</span><br></pre></td></tr></table></figure>
+<h2 id="二、含义与选项"><a href="#二、含义与选项" class="headerlink" title="二、含义与选项"></a><strong>二、含义与选项</strong></h2><h3 id="2-1、含义"><a href="#2-1、含义" class="headerlink" title="2.1、含义"></a><strong>2.1、含义</strong></h3><p>从一个或者多个文件中打印包含“匹配<code>PATTERN</code>的内容”的行，<font color='red'>以行为单位</font>。</p>
+<h3 id="2-2、选项"><a href="#2-2、选项" class="headerlink" title="2.2、选项"></a><strong>2.2、选项</strong></h3><h4 id="2-2-1、“-v”选项"><a href="#2-2-1、“-v”选项" class="headerlink" title="2.2.1、“-v”选项"></a><strong>2.2.1、“-v”选项</strong></h4><p>与正常情况相反，现在要求打印不包含“匹配<code>PATTERN</code>的内容”的行。</p>
+<h4 id="2-2-2、“-E-‘PATTERN’”选项"><a href="#2-2-2、“-E-‘PATTERN’”选项" class="headerlink" title="2.2.2、“-E ‘PATTERN’”选项"></a><strong>2.2.2、“-E ‘PATTERN’”选项</strong></h4><p>表示使用GNU ERE正则表达式，默认使用GNU BRE正则表达式。</p>
+<h4 id="2-2-3、“FILE…”"><a href="#2-2-3、“FILE…”" class="headerlink" title="2.2.3、“FILE…”"></a><strong>2.2.3、“FILE…”</strong></h4><p>grep命令的目标文件，需要是文本文件，如果是二进制文件，最后得到的结果会比较奇怪。</p>
+<h2 id="三、其他"><a href="#三、其他" class="headerlink" title="三、其他"></a><strong>三、其他</strong></h2><p>可以通过“-r”，“–exclude”，“–exclude-from”，“–exclude-dir”和“–include”等选项的组合形式来筛选目标文件，但是显得职责混淆，这个任务由“find命令”来完成更加名正言顺。<br>假如筛选关键词为“hello world”，目标文件为当前目录下所有以“.txt”为结尾的文件（递归），则两种形式分别为：<br>1、<code>grep -r --include=&#39;*.txt&#39; -E &#39;hello world&#39; .</code><br>2、<code>find . -name &#39;*.txt&#39; | xargs grep -E &#39;hello world&#39;</code></p>
+<br/>
+参考文献：
+[1]man grep
+]]></content>
+      <categories>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
+      </categories>
+      <tags>
+        <tag>Linux命令</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>find命令</title>
     <url>/blog/2018/04/07/find%E5%91%BD%E4%BB%A4/</url>
     <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">find path [-maxdepth N] test</span><br></pre></td></tr></table></figure>
@@ -14917,27 +15021,6 @@ text-align: center
       </categories>
       <tags>
         <tag>Linux</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>grep命令</title>
-    <url>/blog/2017/06/06/grep%E5%91%BD%E4%BB%A4/</url>
-    <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">grep [-v] -E &#x27;PATTERN&#x27; FILE...</span><br></pre></td></tr></table></figure>
-<h2 id="二、含义与选项"><a href="#二、含义与选项" class="headerlink" title="二、含义与选项"></a><strong>二、含义与选项</strong></h2><h3 id="2-1、含义"><a href="#2-1、含义" class="headerlink" title="2.1、含义"></a><strong>2.1、含义</strong></h3><p>从一个或者多个文件中打印包含“匹配<code>PATTERN</code>的内容”的行，<font color='red'>以行为单位</font>。</p>
-<h3 id="2-2、选项"><a href="#2-2、选项" class="headerlink" title="2.2、选项"></a><strong>2.2、选项</strong></h3><h4 id="2-2-1、“-v”选项"><a href="#2-2-1、“-v”选项" class="headerlink" title="2.2.1、“-v”选项"></a><strong>2.2.1、“-v”选项</strong></h4><p>与正常情况相反，现在要求打印不包含“匹配<code>PATTERN</code>的内容”的行。</p>
-<h4 id="2-2-2、“-E-‘PATTERN’”选项"><a href="#2-2-2、“-E-‘PATTERN’”选项" class="headerlink" title="2.2.2、“-E ‘PATTERN’”选项"></a><strong>2.2.2、“-E ‘PATTERN’”选项</strong></h4><p>表示使用GNU ERE正则表达式，默认使用GNU BRE正则表达式。</p>
-<h4 id="2-2-3、“FILE…”"><a href="#2-2-3、“FILE…”" class="headerlink" title="2.2.3、“FILE…”"></a><strong>2.2.3、“FILE…”</strong></h4><p>grep命令的目标文件，需要是文本文件，如果是二进制文件，最后得到的结果会比较奇怪。</p>
-<h2 id="三、其他"><a href="#三、其他" class="headerlink" title="三、其他"></a><strong>三、其他</strong></h2><p>可以通过“-r”，“–exclude”，“–exclude-from”，“–exclude-dir”和“–include”等选项的组合形式来筛选目标文件，但是显得职责混淆，这个任务由“find命令”来完成更加名正言顺。<br>假如筛选关键词为“hello world”，目标文件为当前目录下所有以“.txt”为结尾的文件（递归），则两种形式分别为：<br>1、<code>grep -r --include=&#39;*.txt&#39; -E &#39;hello world&#39; .</code><br>2、<code>find . -name &#39;*.txt&#39; | xargs grep -E &#39;hello world&#39;</code></p>
-<br/>
-参考文献：
-[1]man grep
-]]></content>
-      <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
-      </categories>
-      <tags>
-        <tag>Linux命令</tag>
       </tags>
   </entry>
   <entry>
@@ -18644,6 +18727,22 @@ text-align: center
       </categories>
   </entry>
   <entry>
+    <title>《Version Control With Git》安装Git</title>
+    <url>/blog/2017/03/10/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%AE%89%E8%A3%85Git/</url>
+    <content><![CDATA[<p>Ubuntu下安装Git的命令如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install git</span><br></pre></td></tr></table></figure>
+<p>以上命令用于安装Git核心工具包，除此之外还有“git-doc”，“git-svn”，“git-email”等Git附加工具包。<br>可通过如下命令获取完整的Git工具包列表：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install git[TAB按键]</span><br></pre></td></tr></table></figure>
+<p>完整的Git工具包如图1所示。</p>
+<p>图1</p>
+<p><img src="https://blog.dslztx.top/imgs/20170309-0-1.png"></p>
+]]></content>
+      <categories>
+        <category>生产力工具</category>
+        <category>Git</category>
+      </categories>
+  </entry>
+  <entry>
     <title>《Version Control With Git》入门</title>
     <url>/blog/2017/03/20/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%85%A5%E9%97%A8/</url>
     <content><![CDATA[<h2 id="一、基本概念–Git目录"><a href="#一、基本概念–Git目录" class="headerlink" title="一、基本概念–Git目录"></a><strong>一、基本概念–Git目录</strong></h2><p>每个Git目录下都有一个“.git”目录，该目录存储相应的“Git库”的所有数据信息，配置信息和索引信息等信息。<br>Git目录逻辑上包含“Git库”和“本地工作目录”，核心是“Git库”。</p>
@@ -18661,19 +18760,19 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>《Version Control With Git》安装Git</title>
-    <url>/blog/2017/03/10/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%AE%89%E8%A3%85Git/</url>
-    <content><![CDATA[<p>Ubuntu下安装Git的命令如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install git</span><br></pre></td></tr></table></figure>
-<p>以上命令用于安装Git核心工具包，除此之外还有“git-doc”，“git-svn”，“git-email”等Git附加工具包。<br>可通过如下命令获取完整的Git工具包列表：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install git[TAB按键]</span><br></pre></td></tr></table></figure>
-<p>完整的Git工具包如图1所示。</p>
-<p>图1</p>
-<p><img src="https://blog.dslztx.top/imgs/20170309-0-1.png"></p>
+    <title>一个JVM进程卡住问题</title>
+    <url>/blog/2018/12/29/%E4%B8%80%E4%B8%AAJVM%E8%BF%9B%E7%A8%8B%E5%8D%A1%E4%BD%8F%E9%97%AE%E9%A2%98/</url>
+    <content><![CDATA[<h2 id="一、现象描述"><a href="#一、现象描述" class="headerlink" title="一、现象描述"></a><strong>一、现象描述</strong></h2><p>一个JVM进程运行一段时间后，应用线程卡住不能继续正常运行。</p>
+<h2 id="二、排查复盘"><a href="#二、排查复盘" class="headerlink" title="二、排查复盘"></a><strong>二、排查复盘</strong></h2><p>排查过程复盘：<br>0. 执行<code>jstat</code>命令，发现进程持续进行“Full GC”，导致应用线程卡住<br>0. 分别执行<code>jmap</code>和<code>jstack</code>命令，dump堆内存快照和线程快照<br>0. 使用Memory Analyzer解析堆内存快照，发现所有应用线程几乎耗尽所有堆内存，结合线程快照，发现这些应用线程都处于正常工作路径，且都处于“RUNNABLE”的线程状态<br>0. 根据上一点发现可知，该进程正常运行的确需要更多堆内存（不存在“内存泄漏”，“垃圾回收策略可改进”等可能），加大堆内存，进程正常运行，问题不再重现</p>
+<br/>
+图1 Memory Analyzer解析堆内存快照结果（由于截图所限，只是部分应用线程）
+
+<p><img src="https://blog.dslztx.top/imgs/20181229-0-1.png"></p>
+<p>图2 线程快照内相应线程信息（以“pool-1-thread-1”应用线程为例）</p>
+<p><img src="https://blog.dslztx.top/imgs/20181229-0-2.png"></p>
 ]]></content>
       <categories>
-        <category>生产力工具</category>
-        <category>Git</category>
+        <category>性能调优</category>
       </categories>
   </entry>
   <entry>
@@ -18828,22 +18927,6 @@ text-align: center
 ]]></content>
       <categories>
         <category>TODEL</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>一个JVM进程卡住问题</title>
-    <url>/blog/2018/12/29/%E4%B8%80%E4%B8%AAJVM%E8%BF%9B%E7%A8%8B%E5%8D%A1%E4%BD%8F%E9%97%AE%E9%A2%98/</url>
-    <content><![CDATA[<h2 id="一、现象描述"><a href="#一、现象描述" class="headerlink" title="一、现象描述"></a><strong>一、现象描述</strong></h2><p>一个JVM进程运行一段时间后，应用线程卡住不能继续正常运行。</p>
-<h2 id="二、排查复盘"><a href="#二、排查复盘" class="headerlink" title="二、排查复盘"></a><strong>二、排查复盘</strong></h2><p>排查过程复盘：<br>0. 执行<code>jstat</code>命令，发现进程持续进行“Full GC”，导致应用线程卡住<br>0. 分别执行<code>jmap</code>和<code>jstack</code>命令，dump堆内存快照和线程快照<br>0. 使用Memory Analyzer解析堆内存快照，发现所有应用线程几乎耗尽所有堆内存，结合线程快照，发现这些应用线程都处于正常工作路径，且都处于“RUNNABLE”的线程状态<br>0. 根据上一点发现可知，该进程正常运行的确需要更多堆内存（不存在“内存泄漏”，“垃圾回收策略可改进”等可能），加大堆内存，进程正常运行，问题不再重现</p>
-<br/>
-图1 Memory Analyzer解析堆内存快照结果（由于截图所限，只是部分应用线程）
-
-<p><img src="https://blog.dslztx.top/imgs/20181229-0-1.png"></p>
-<p>图2 线程快照内相应线程信息（以“pool-1-thread-1”应用线程为例）</p>
-<p><img src="https://blog.dslztx.top/imgs/20181229-0-2.png"></p>
-]]></content>
-      <categories>
-        <category>性能调优</category>
       </categories>
   </entry>
   <entry>
@@ -19074,21 +19157,6 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>个人数据存储方案</title>
-    <url>/blog/2017/08/24/%E4%B8%AA%E4%BA%BA%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8%E6%96%B9%E6%A1%88/</url>
-    <content><![CDATA[<p>为保障数据安全，特制订如下个人数据存储方案：</p>
-<ol>
-<li>一份数据至少有一个备份，即同一份数据至少有两处存储</li>
-<li>数据按照年份存储，分为“历史年份”和“今年年份”</li>
-<li>“历史年份”数据一份存储在百度云，另外一份存储在移动硬盘</li>
-<li>“今年年份”数据分为“小容量数据”和“大容量数据”。“小容量数据”一份存储在Git远程仓库，另外一份存储在本地；“大容量数据”一份存储在百度云，另外一份存储在本地</li>
-</ol>
-]]></content>
-      <categories>
-        <category>杂七杂八</category>
-      </categories>
-  </entry>
-  <entry>
     <title>人工智能和实现方案</title>
     <url>/blog/2026/05/07/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%92%8C%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%A1%88/</url>
     <content><![CDATA[<p>人工智能（Artificial Intelligence，AI）：是一组技术，使计算机能够执行各种高级任务，而这些任务以前需要人类智能才能完成，比如“感知”、“思考”、“学习”、“判断和决策”等。</p>
@@ -19125,6 +19193,21 @@ text-align: center
 ]]></content>
       <categories>
         <category>AI</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>个人数据存储方案</title>
+    <url>/blog/2017/08/24/%E4%B8%AA%E4%BA%BA%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8%E6%96%B9%E6%A1%88/</url>
+    <content><![CDATA[<p>为保障数据安全，特制订如下个人数据存储方案：</p>
+<ol>
+<li>一份数据至少有一个备份，即同一份数据至少有两处存储</li>
+<li>数据按照年份存储，分为“历史年份”和“今年年份”</li>
+<li>“历史年份”数据一份存储在百度云，另外一份存储在移动硬盘</li>
+<li>“今年年份”数据分为“小容量数据”和“大容量数据”。“小容量数据”一份存储在Git远程仓库，另外一份存储在本地；“大容量数据”一份存储在百度云，另外一份存储在本地</li>
+</ol>
+]]></content>
+      <categories>
+        <category>杂七杂八</category>
       </categories>
   </entry>
   <entry>
@@ -19228,6 +19311,77 @@ text-align: center
         <category>Java</category>
         <category>Java并发</category>
       </categories>
+  </entry>
+  <entry>
+    <title>使用Github Pages搭建个人博客</title>
+    <url>/blog/2016/06/25/%E4%BD%BF%E7%94%A8Github-Pages%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2/</url>
+    <content><![CDATA[<h2 id="一、原理分析"><a href="#一、原理分析" class="headerlink" title="一、原理分析"></a><strong>一、原理分析</strong></h2><p>Github Pages是Github提供的一项可用来托管个人静态站点的服务，详细介绍见[1]。通过Github Pages，可以省去自行购买VPS等服务搭建托管环境的麻烦。<br>Jekyll是一个静态站点生成器，它能够提取使用Markdown语言或者Textile语言编写的文章内容文件，并与配置使用的CSS文件，JS文件等素材文件一起作为转换引擎的输入，经过转换引擎转换，获取最终的HTML文件，这些HTML文件构成个人静态站点的主要部分。<br>Hexo跟Jekyll一样都是静态站点生成器，只不过Hexo只支持识别使用Markdown语言编写的文章内容文件。另外Hexo和Jekyll实现采用的技术方案不一致。<br>另外类似的静态站点生成器还有：Octopress，FarBox等。<br><font color='red'>由于Hexo的易用和高效，作者选择使用Hexo。</font></p>
+<h2 id="二、具体步骤"><a href="#二、具体步骤" class="headerlink" title="二、具体步骤"></a><strong>二、具体步骤</strong></h2><p>首先声明，作者的系统环境是“Ubuntu 14.04”。</p>
+<h3 id="2-1、开启Github-Pages服务"><a href="#2-1、开启Github-Pages服务" class="headerlink" title="2.1、开启Github Pages服务"></a><strong>2.1、开启Github Pages服务</strong></h3><ol>
+<li>在Github上新建一个“repository”，作者取名为“blogtest”</li>
+<li>在“blogtest repository”的“Settings”页面点击“Launch automatic page generator”按钮，开启Github Pages服务，会提示访问网址为<code>https://dslztx.github.io/blogtest/</code></li>
+<li>完成以上步骤后，在“blogtest repository”下会新建一个“gh-pages branch”，需要把静态站点的内容发布到这里</li>
+</ol>
+<h3 id="2-2、本地搭建Hexo环境"><a href="#2-2、本地搭建Hexo环境" class="headerlink" title="2.2、本地搭建Hexo环境"></a><strong>2.2、本地搭建Hexo环境</strong></h3><h4 id="2-2-1、安装Git"><a href="#2-2-1、安装Git" class="headerlink" title="2.2.1、安装Git"></a><strong>2.2.1、安装Git</strong></h4><p>执行如下命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install git</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-2-2、安装Node-js"><a href="#2-2-2、安装Node-js" class="headerlink" title="2.2.2、安装Node.js"></a><strong>2.2.2、安装Node.js</strong></h4><p>执行如下命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install node.js</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-2-3、安装npm"><a href="#2-2-3、安装npm" class="headerlink" title="2.2.3、安装npm"></a><strong>2.2.3、安装npm</strong></h4><p>执行如下命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install npm</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-2-4、安装Hexo"><a href="#2-2-4、安装Hexo" class="headerlink" title="2.2.4、安装Hexo"></a><strong>2.2.4、安装Hexo</strong></h4><p>执行如下命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo npm install -g hexo-cli</span><br></pre></td></tr></table></figure>
+
+<p>上述命令执行过程中，出现错误信息如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sh: 1: node: not found</span><br><span class="line">npm ERR! weird error 127</span><br><span class="line">npm WARN This failure might be due to the use of legacy binary &quot;node&quot;</span><br><span class="line">npm WARN For further explanations, please read /usr/share/doc/nodejs/README.Debian</span><br></pre></td></tr></table></figure>
+
+<p>相应的解决方案是安装“nodejs-legacy”依赖[4]，具体执行命令为：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install nodejs-legacy</span><br></pre></td></tr></table></figure>
+
+<p>然后再重复执行：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo npm install -g hexo-cli</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-2-5、使用Hexo初始化本地环境根目录"><a href="#2-2-5、使用Hexo初始化本地环境根目录" class="headerlink" title="2.2.5、使用Hexo初始化本地环境根目录"></a><strong>2.2.5、使用Hexo初始化本地环境根目录</strong></h4><p>具体是执行如下系列命令[5]：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo init &lt;RootFolder&gt;</span><br><span class="line">cd &lt;RootFolder&gt;</span><br><span class="line">npm install</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-3、写文章，本地预览"><a href="#2-3、写文章，本地预览" class="headerlink" title="2.3、写文章，本地预览"></a><strong>2.3、写文章，本地预览</strong></h3><p>进入“RootFolder”目录，使用<code>hexo new &lt;title&gt;</code>[6]命令，新建一个空白的文章内容文件，该文件置于“_post”子目录下，在该文件中使用Markdown语言完成编辑内容。<br>接着执行下列系列命令就可以在本地进行预览：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">#　生成最终的HTML文件</span><br><span class="line">hexo generate</span><br><span class="line">#　开启本地Web服务，可以访问生成的静态站点内容</span><br><span class="line">hexo server</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-4、发布静态站点的内容到Github-Pages"><a href="#2-4、发布静态站点的内容到Github-Pages" class="headerlink" title="2.4、发布静态站点的内容到Github Pages"></a><strong>2.4、发布静态站点的内容到Github Pages</strong></h3><p>要想发布静态站点内容到Github Pages，首先得对“RootFolder”下的“_config.yml”配置文件进行修改：</p>
+<ol>
+<li>由于静态站点的在线访问网址为<code>https://dslztx.github.io/blogtest/</code>，因此需要配置“_config.yml”配置文件“URL”小节下的“root”属性值为“&#x2F;blogtest&#x2F;”</li>
+<li>需要配置发布目的地参数，具体是替换原有“deploy”小节的内容，改成如下形式内容：</li>
+</ol>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">deploy:</span><br><span class="line">  type: github</span><br><span class="line">  repo: git@github.com:dslztx/blogtest.git</span><br><span class="line">  branch: gh-pages</span><br></pre></td></tr></table></figure>
+
+<p>其中“repo”值是“blogtest repository”的允许以SSH形式访问的地址，“branch”表示发布到相应“repository”的“gh-pages”这个分支。<br>接着执行<code>hexo deploy</code>命令，进行发布。出现如下所示错误信息：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ERROR Deployer not found: github</span><br></pre></td></tr></table></figure>
+
+<p>相应的解决方案[7]是将上述“_config.yml”配置文件“deploy”小节的“type”属性值改为“git”。另外安装“hexo-deployer-git”这个模块依赖。具体是在“RootFolder”下执行<code>npm install hexo-deployer-git --save</code>命令，安装的模块被置于“node_modules”子目录下。<br>此时再执行<code>hexo deploy</code>命令，发现出现如下所示错误信息：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">*** Please tell me who you are.</span><br><span class="line"></span><br><span class="line">Run</span><br><span class="line"></span><br><span class="line">  git config --global user.email &quot;you@example.com&quot;</span><br><span class="line">  git config --global user.name &quot;Your Name&quot;</span><br></pre></td></tr></table></figure>
+
+<p>以上错误信息跟Hexo无关，跟Git相关，按照提示信息进行配置即可。<br>再次执行<code>hexo deploy</code>命令，发布成功。此时可通过<code>https://dslztx.github.io/blogtest/</code>网址进行在线访问。</p>
+<br/>
+参考文献:
+[1]https://help.github.com/articles/what-is-github-pages/
+[2]http://jekyllcn.com/docs/posts/
+[3]https://hexo.io/zh-cn/
+[4]http://nfeng.cc/2016/03/08/npm-legacy-binary-node/
+[5]https://hexo.io/zh-cn/docs/setup.html
+[6]https://hexo.io/zh-cn/docs/writing.html
+[7]https://github.com/hexojs/hexo/issues/1040
+[8]https://hexo.io/zh-cn/docs/index.html
+]]></content>
+      <categories>
+        <category>杂七杂八</category>
+        <category>搭建个人博客</category>
+      </categories>
+      <tags>
+        <tag>Hexo</tag>
+        <tag>Github Pages</tag>
+      </tags>
   </entry>
   <entry>
     <title>使用/proc/cpuinfo文件查看CPU信息</title>
@@ -19423,77 +19577,6 @@ text-align: center
         <category>操作系统</category>
         <category>Linux</category>
       </categories>
-  </entry>
-  <entry>
-    <title>使用Github Pages搭建个人博客</title>
-    <url>/blog/2016/06/25/%E4%BD%BF%E7%94%A8Github-Pages%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2/</url>
-    <content><![CDATA[<h2 id="一、原理分析"><a href="#一、原理分析" class="headerlink" title="一、原理分析"></a><strong>一、原理分析</strong></h2><p>Github Pages是Github提供的一项可用来托管个人静态站点的服务，详细介绍见[1]。通过Github Pages，可以省去自行购买VPS等服务搭建托管环境的麻烦。<br>Jekyll是一个静态站点生成器，它能够提取使用Markdown语言或者Textile语言编写的文章内容文件，并与配置使用的CSS文件，JS文件等素材文件一起作为转换引擎的输入，经过转换引擎转换，获取最终的HTML文件，这些HTML文件构成个人静态站点的主要部分。<br>Hexo跟Jekyll一样都是静态站点生成器，只不过Hexo只支持识别使用Markdown语言编写的文章内容文件。另外Hexo和Jekyll实现采用的技术方案不一致。<br>另外类似的静态站点生成器还有：Octopress，FarBox等。<br><font color='red'>由于Hexo的易用和高效，作者选择使用Hexo。</font></p>
-<h2 id="二、具体步骤"><a href="#二、具体步骤" class="headerlink" title="二、具体步骤"></a><strong>二、具体步骤</strong></h2><p>首先声明，作者的系统环境是“Ubuntu 14.04”。</p>
-<h3 id="2-1、开启Github-Pages服务"><a href="#2-1、开启Github-Pages服务" class="headerlink" title="2.1、开启Github Pages服务"></a><strong>2.1、开启Github Pages服务</strong></h3><ol>
-<li>在Github上新建一个“repository”，作者取名为“blogtest”</li>
-<li>在“blogtest repository”的“Settings”页面点击“Launch automatic page generator”按钮，开启Github Pages服务，会提示访问网址为<code>https://dslztx.github.io/blogtest/</code></li>
-<li>完成以上步骤后，在“blogtest repository”下会新建一个“gh-pages branch”，需要把静态站点的内容发布到这里</li>
-</ol>
-<h3 id="2-2、本地搭建Hexo环境"><a href="#2-2、本地搭建Hexo环境" class="headerlink" title="2.2、本地搭建Hexo环境"></a><strong>2.2、本地搭建Hexo环境</strong></h3><h4 id="2-2-1、安装Git"><a href="#2-2-1、安装Git" class="headerlink" title="2.2.1、安装Git"></a><strong>2.2.1、安装Git</strong></h4><p>执行如下命令：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install git</span><br></pre></td></tr></table></figure>
-
-<h4 id="2-2-2、安装Node-js"><a href="#2-2-2、安装Node-js" class="headerlink" title="2.2.2、安装Node.js"></a><strong>2.2.2、安装Node.js</strong></h4><p>执行如下命令：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install node.js</span><br></pre></td></tr></table></figure>
-
-<h4 id="2-2-3、安装npm"><a href="#2-2-3、安装npm" class="headerlink" title="2.2.3、安装npm"></a><strong>2.2.3、安装npm</strong></h4><p>执行如下命令：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install npm</span><br></pre></td></tr></table></figure>
-
-<h4 id="2-2-4、安装Hexo"><a href="#2-2-4、安装Hexo" class="headerlink" title="2.2.4、安装Hexo"></a><strong>2.2.4、安装Hexo</strong></h4><p>执行如下命令：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo npm install -g hexo-cli</span><br></pre></td></tr></table></figure>
-
-<p>上述命令执行过程中，出现错误信息如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sh: 1: node: not found</span><br><span class="line">npm ERR! weird error 127</span><br><span class="line">npm WARN This failure might be due to the use of legacy binary &quot;node&quot;</span><br><span class="line">npm WARN For further explanations, please read /usr/share/doc/nodejs/README.Debian</span><br></pre></td></tr></table></figure>
-
-<p>相应的解决方案是安装“nodejs-legacy”依赖[4]，具体执行命令为：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install nodejs-legacy</span><br></pre></td></tr></table></figure>
-
-<p>然后再重复执行：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo npm install -g hexo-cli</span><br></pre></td></tr></table></figure>
-
-<h4 id="2-2-5、使用Hexo初始化本地环境根目录"><a href="#2-2-5、使用Hexo初始化本地环境根目录" class="headerlink" title="2.2.5、使用Hexo初始化本地环境根目录"></a><strong>2.2.5、使用Hexo初始化本地环境根目录</strong></h4><p>具体是执行如下系列命令[5]：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo init &lt;RootFolder&gt;</span><br><span class="line">cd &lt;RootFolder&gt;</span><br><span class="line">npm install</span><br></pre></td></tr></table></figure>
-
-<h3 id="2-3、写文章，本地预览"><a href="#2-3、写文章，本地预览" class="headerlink" title="2.3、写文章，本地预览"></a><strong>2.3、写文章，本地预览</strong></h3><p>进入“RootFolder”目录，使用<code>hexo new &lt;title&gt;</code>[6]命令，新建一个空白的文章内容文件，该文件置于“_post”子目录下，在该文件中使用Markdown语言完成编辑内容。<br>接着执行下列系列命令就可以在本地进行预览：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">#　生成最终的HTML文件</span><br><span class="line">hexo generate</span><br><span class="line">#　开启本地Web服务，可以访问生成的静态站点内容</span><br><span class="line">hexo server</span><br></pre></td></tr></table></figure>
-
-<h3 id="2-4、发布静态站点的内容到Github-Pages"><a href="#2-4、发布静态站点的内容到Github-Pages" class="headerlink" title="2.4、发布静态站点的内容到Github Pages"></a><strong>2.4、发布静态站点的内容到Github Pages</strong></h3><p>要想发布静态站点内容到Github Pages，首先得对“RootFolder”下的“_config.yml”配置文件进行修改：</p>
-<ol>
-<li>由于静态站点的在线访问网址为<code>https://dslztx.github.io/blogtest/</code>，因此需要配置“_config.yml”配置文件“URL”小节下的“root”属性值为“&#x2F;blogtest&#x2F;”</li>
-<li>需要配置发布目的地参数，具体是替换原有“deploy”小节的内容，改成如下形式内容：</li>
-</ol>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">deploy:</span><br><span class="line">  type: github</span><br><span class="line">  repo: git@github.com:dslztx/blogtest.git</span><br><span class="line">  branch: gh-pages</span><br></pre></td></tr></table></figure>
-
-<p>其中“repo”值是“blogtest repository”的允许以SSH形式访问的地址，“branch”表示发布到相应“repository”的“gh-pages”这个分支。<br>接着执行<code>hexo deploy</code>命令，进行发布。出现如下所示错误信息：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ERROR Deployer not found: github</span><br></pre></td></tr></table></figure>
-
-<p>相应的解决方案[7]是将上述“_config.yml”配置文件“deploy”小节的“type”属性值改为“git”。另外安装“hexo-deployer-git”这个模块依赖。具体是在“RootFolder”下执行<code>npm install hexo-deployer-git --save</code>命令，安装的模块被置于“node_modules”子目录下。<br>此时再执行<code>hexo deploy</code>命令，发现出现如下所示错误信息：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">*** Please tell me who you are.</span><br><span class="line"></span><br><span class="line">Run</span><br><span class="line"></span><br><span class="line">  git config --global user.email &quot;you@example.com&quot;</span><br><span class="line">  git config --global user.name &quot;Your Name&quot;</span><br></pre></td></tr></table></figure>
-
-<p>以上错误信息跟Hexo无关，跟Git相关，按照提示信息进行配置即可。<br>再次执行<code>hexo deploy</code>命令，发布成功。此时可通过<code>https://dslztx.github.io/blogtest/</code>网址进行在线访问。</p>
-<br/>
-参考文献:
-[1]https://help.github.com/articles/what-is-github-pages/
-[2]http://jekyllcn.com/docs/posts/
-[3]https://hexo.io/zh-cn/
-[4]http://nfeng.cc/2016/03/08/npm-legacy-binary-node/
-[5]https://hexo.io/zh-cn/docs/setup.html
-[6]https://hexo.io/zh-cn/docs/writing.html
-[7]https://github.com/hexojs/hexo/issues/1040
-[8]https://hexo.io/zh-cn/docs/index.html
-]]></content>
-      <categories>
-        <category>杂七杂八</category>
-        <category>搭建个人博客</category>
-      </categories>
-      <tags>
-        <tag>Hexo</tag>
-        <tag>Github Pages</tag>
-      </tags>
   </entry>
   <entry>
     <title>使用Github Pages搭建个人博客之图床</title>
@@ -23310,6 +23393,45 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
       </categories>
   </entry>
   <entry>
+    <title>开车</title>
+    <url>/blog/2016/04/09/%E5%BC%80%E8%BD%A6/</url>
+    <content><![CDATA[<p>开车主要有4个环节：启动，行驶，停入停车位和停止。</p>
+<h2 id="一、启动"><a href="#一、启动" class="headerlink" title="一、启动"></a><strong>一、启动</strong></h2><ol>
+<li>踩住刹车</li>
+<li>插入钥匙，点火</li>
+<li>挂好档位（从停车档到行驶档）</li>
+<li>松掉刹车</li>
+</ol>
+<h2 id="二、行驶"><a href="#二、行驶" class="headerlink" title="二、行驶"></a><strong>二、行驶</strong></h2><p>主要有以下几方面内容：控制方向盘，估算车身与分道线的距离，估算与前车的距离，判断是否能够变道而不与后来车相撞等。</p>
+<h3 id="2-1、控制方向盘"><a href="#2-1、控制方向盘" class="headerlink" title="2.1、控制方向盘"></a><strong>2.1、控制方向盘</strong></h3><p>为了便于说明，首先对方向盘不同位置进行标记，如图1所示。</p>
+<p>图1</p>
+<p><img src="https://blog.dslztx.top/imgs/20160409-0-1.jpg"></p>
+<p>很明显，方向盘控制模型可以简化为360度内方向盘控制模型，接下来是方向盘控制的几条原则：</p>
+<ul>
+<li>3点和9点是两个主着力点，这两个位置非常关键。左手要么不放，要么放在9点这个位置；同理，右手要么不放，要么就放在3点这个位置。千万注意，这里的3点，6点，9点，12点指代的是方向盘上处于初始状态下的绝对位置，不会随着方向盘的转动而变化。</li>
+<li>方向盘控制的360度范围内，由于生理限制，不可能由双手控制转过180度角度，因而设定“一只手控制180度角度的转动，另外一只手控制另外180度角度的转动”，处于控制状态的手称为“控制手”，处于非控制状态的手称为“辅助手”，由“控制手”发力，“辅助手”只是用来作为安全保障。</li>
+</ul>
+<p>下面是一套确定“控制手”（确定了“控制手”自然就确定了“辅助手”）的逻辑规则：</p>
+<ol>
+<li>在方向盘处于0度，180度，负180度，360度，-360度状态时，确定“控制手”</li>
+<li>当欲从左向右转时，左侧主着力点绑定的手成为“控制手”；当欲从右向左转时，右侧主着力点绑定的手成为“控制手”。比如方向盘处于0度状态时，欲从左向右转，此时9点是主着力点，9点绑定的手是左手，因而左手是“控制手”；当方向盘处于0度状态时，欲从右向左转，此时3点是主着力点，3点绑定的手是右手，因而右手是“控制手”。（当然也可以是另外一套相反的确定“控制手”的逻辑规则：当欲从左向右转时，右侧主着力点绑定的手成为“控制手”；当欲从右向左转时，左侧主着力点绑定的手成为“控制手”）<font color='red'>在实际中，只需要刚开始确定“控制手”，接下来“控制手”的确定会由于生理限制的存在而发生得很自然。</font></li>
+</ol>
+<h3 id="2-2、估算车身与分道线的距离"><a href="#2-2、估算车身与分道线的距离" class="headerlink" title="2.2、估算车身与分道线的距离"></a><strong>2.2、估算车身与分道线的距离</strong></h3><h3 id="2-3、估算与前车的距离"><a href="#2-3、估算与前车的距离" class="headerlink" title="2.3、估算与前车的距离"></a><strong>2.3、估算与前车的距离</strong></h3><h3 id="2-4、判断是否能够变道而不与后来车相撞"><a href="#2-4、判断是否能够变道而不与后来车相撞" class="headerlink" title="2.4、判断是否能够变道而不与后来车相撞"></a><strong>2.4、判断是否能够变道而不与后来车相撞</strong></h3><h2 id="三、停入停车位"><a href="#三、停入停车位" class="headerlink" title="三、停入停车位"></a><strong>三、停入停车位</strong></h2><h2 id="四、停止"><a href="#四、停止" class="headerlink" title="四、停止"></a><strong>四、停止</strong></h2><p>完全是“启动”环节的逆向操作。（注意跟“一、启动”的比照）：</p>
+<ol>
+<li>不要“松掉刹车”，就是“踩住刹车”</li>
+<li>不要“挂好档位（从停车档到行驶档）”，就是“挂好档位（从行驶档到停车档）”</li>
+<li>不要“插入钥匙，点火”，就是“拔出钥匙，熄火”</li>
+<li>不要“踩住刹车”，就是“松掉刹车”</li>
+</ol>
+<br/>
+
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="http://www.autohome.com.cn/use/201203/306279.html">http://www.autohome.com.cn/use/201203/306279.html</a></p>
+]]></content>
+      <categories>
+        <category>杂七杂八</category>
+      </categories>
+  </entry>
+  <entry>
     <title>并发工具类</title>
     <url>/blog/2021/04/25/%E5%B9%B6%E5%8F%91%E5%B7%A5%E5%85%B7%E7%B1%BB/</url>
     <content><![CDATA[<h2 id="一、CountDownLatch"><a href="#一、CountDownLatch" class="headerlink" title="一、CountDownLatch"></a><strong>一、CountDownLatch</strong></h2><h3 id="1-1、语义和使用示例"><a href="#1-1、语义和使用示例" class="headerlink" title="1.1、语义和使用示例"></a><strong>1.1、语义和使用示例</strong></h3><p>对于CountDownLatch实例对象，构造时传入一个计数值<code>int count</code>：</p>
@@ -23477,45 +23599,6 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
         <category>语言</category>
         <category>Java</category>
         <category>Java并发</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>开车</title>
-    <url>/blog/2016/04/09/%E5%BC%80%E8%BD%A6/</url>
-    <content><![CDATA[<p>开车主要有4个环节：启动，行驶，停入停车位和停止。</p>
-<h2 id="一、启动"><a href="#一、启动" class="headerlink" title="一、启动"></a><strong>一、启动</strong></h2><ol>
-<li>踩住刹车</li>
-<li>插入钥匙，点火</li>
-<li>挂好档位（从停车档到行驶档）</li>
-<li>松掉刹车</li>
-</ol>
-<h2 id="二、行驶"><a href="#二、行驶" class="headerlink" title="二、行驶"></a><strong>二、行驶</strong></h2><p>主要有以下几方面内容：控制方向盘，估算车身与分道线的距离，估算与前车的距离，判断是否能够变道而不与后来车相撞等。</p>
-<h3 id="2-1、控制方向盘"><a href="#2-1、控制方向盘" class="headerlink" title="2.1、控制方向盘"></a><strong>2.1、控制方向盘</strong></h3><p>为了便于说明，首先对方向盘不同位置进行标记，如图1所示。</p>
-<p>图1</p>
-<p><img src="https://blog.dslztx.top/imgs/20160409-0-1.jpg"></p>
-<p>很明显，方向盘控制模型可以简化为360度内方向盘控制模型，接下来是方向盘控制的几条原则：</p>
-<ul>
-<li>3点和9点是两个主着力点，这两个位置非常关键。左手要么不放，要么放在9点这个位置；同理，右手要么不放，要么就放在3点这个位置。千万注意，这里的3点，6点，9点，12点指代的是方向盘上处于初始状态下的绝对位置，不会随着方向盘的转动而变化。</li>
-<li>方向盘控制的360度范围内，由于生理限制，不可能由双手控制转过180度角度，因而设定“一只手控制180度角度的转动，另外一只手控制另外180度角度的转动”，处于控制状态的手称为“控制手”，处于非控制状态的手称为“辅助手”，由“控制手”发力，“辅助手”只是用来作为安全保障。</li>
-</ul>
-<p>下面是一套确定“控制手”（确定了“控制手”自然就确定了“辅助手”）的逻辑规则：</p>
-<ol>
-<li>在方向盘处于0度，180度，负180度，360度，-360度状态时，确定“控制手”</li>
-<li>当欲从左向右转时，左侧主着力点绑定的手成为“控制手”；当欲从右向左转时，右侧主着力点绑定的手成为“控制手”。比如方向盘处于0度状态时，欲从左向右转，此时9点是主着力点，9点绑定的手是左手，因而左手是“控制手”；当方向盘处于0度状态时，欲从右向左转，此时3点是主着力点，3点绑定的手是右手，因而右手是“控制手”。（当然也可以是另外一套相反的确定“控制手”的逻辑规则：当欲从左向右转时，右侧主着力点绑定的手成为“控制手”；当欲从右向左转时，左侧主着力点绑定的手成为“控制手”）<font color='red'>在实际中，只需要刚开始确定“控制手”，接下来“控制手”的确定会由于生理限制的存在而发生得很自然。</font></li>
-</ol>
-<h3 id="2-2、估算车身与分道线的距离"><a href="#2-2、估算车身与分道线的距离" class="headerlink" title="2.2、估算车身与分道线的距离"></a><strong>2.2、估算车身与分道线的距离</strong></h3><h3 id="2-3、估算与前车的距离"><a href="#2-3、估算与前车的距离" class="headerlink" title="2.3、估算与前车的距离"></a><strong>2.3、估算与前车的距离</strong></h3><h3 id="2-4、判断是否能够变道而不与后来车相撞"><a href="#2-4、判断是否能够变道而不与后来车相撞" class="headerlink" title="2.4、判断是否能够变道而不与后来车相撞"></a><strong>2.4、判断是否能够变道而不与后来车相撞</strong></h3><h2 id="三、停入停车位"><a href="#三、停入停车位" class="headerlink" title="三、停入停车位"></a><strong>三、停入停车位</strong></h2><h2 id="四、停止"><a href="#四、停止" class="headerlink" title="四、停止"></a><strong>四、停止</strong></h2><p>完全是“启动”环节的逆向操作。（注意跟“一、启动”的比照）：</p>
-<ol>
-<li>不要“松掉刹车”，就是“踩住刹车”</li>
-<li>不要“挂好档位（从停车档到行驶档）”，就是“挂好档位（从行驶档到停车档）”</li>
-<li>不要“插入钥匙，点火”，就是“拔出钥匙，熄火”</li>
-<li>不要“踩住刹车”，就是“松掉刹车”</li>
-</ol>
-<br/>
-
-<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="http://www.autohome.com.cn/use/201203/306279.html">http://www.autohome.com.cn/use/201203/306279.html</a></p>
-]]></content>
-      <categories>
-        <category>杂七杂八</category>
       </categories>
   </entry>
   <entry>
@@ -24549,6 +24632,35 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
       </categories>
   </entry>
   <entry>
+    <title>杀死美的熟悉</title>
+    <url>/blog/2010/05/15/%E6%9D%80%E6%AD%BB%E7%BE%8E%E7%9A%84%E7%86%9F%E6%82%89/</url>
+    <content><![CDATA[<p>是谁剥夺了我们对美的赞语，让我们面对美丽只能哽塞无语！</p>
+<p>是谁遮掩了我们欣赏美的眼睛，让我们纵使面对美景也只是一个茫然无从的瞎子！</p>
+<p>是谁抢占了我们心灵中那一域给美预留的空间，令我们对美的神经从此迟钝麻木！</p>
+<hr>
+<p>是熟悉！</p>
+<hr>
+<p>他悄无声息地游走在生活每个角落，窥视着他的猎物！</p>
+<p>他不会骤然放箭，而是用一把锋利的匕首慢慢的砍削！</p>
+<p>而受伤的我们却全然不知也不想去在意这微不足道的伤痛！</p>
+<p>他的罪恶就这样慢慢地发酵！</p>
+<p>他躲在黑暗中狰狞地笑着，等待着看我们被他征服后失落窘迫的糗态！</p>
+<p>我们越来越怀疑自己的判断力和品位！因为渐渐发现曾经所倾心的东西不过是如此的平凡无奇！</p>
+<p>却没有留意脚底那些细微的粉末，这是犯罪的证据，显然愚昧的我们是不会纠缠于此的！</p>
+<p>我们开始对曾经的美丽投去鄙夷和不屑的目光！</p>
+<p>被抛弃与忘却注定是他们的宿命！</p>
+<p>而黑暗中却传来阵阵令人颤栗的欢呼！</p>
+<hr>
+<p>不要再幻想敌人的仁慈，让我们自己拿起剑勇敢地向这个十恶不赦的敌人刺去！</p>
+<p>这剑是我们坚定的信念：曾经的魅力，永远不会逝去，逝去的只是我们的耐心，时时提醒自己不应该放弃自己曾经的梦，即使现在我们已拥有了他或即将拥有他，但是我们应该永远把他放在自己最新的位置上，并时时，把他们从自己的心底拿出来，好好审视，也许我们能获得更多！</p>
+<p>我们再也不是熟悉的奴隶！</p>
+]]></content>
+      <categories>
+        <category>杂七杂八</category>
+        <category>诗</category>
+      </categories>
+  </entry>
+  <entry>
     <title>最长递增子序列</title>
     <url>/blog/2019/01/06/%E6%9C%80%E9%95%BF%E9%80%92%E5%A2%9E%E5%AD%90%E5%BA%8F%E5%88%97/</url>
     <content><![CDATA[<h2 id="一、问题描述"><a href="#一、问题描述" class="headerlink" title="一、问题描述"></a><strong>一、问题描述</strong></h2><p>最长递增子序列：英文名为“Longest Increasing Subsequence”，简称“LIS”，就是在序列中找到最长递增子序列，一般常见的有“求解LIS的长度，求解LIS的方案数，打印1个LIS方案”3个细分问题。</p>
@@ -24599,35 +24711,6 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
       <categories>
         <category>数据结构和算法</category>
         <category>DP</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>杀死美的熟悉</title>
-    <url>/blog/2010/05/15/%E6%9D%80%E6%AD%BB%E7%BE%8E%E7%9A%84%E7%86%9F%E6%82%89/</url>
-    <content><![CDATA[<p>是谁剥夺了我们对美的赞语，让我们面对美丽只能哽塞无语！</p>
-<p>是谁遮掩了我们欣赏美的眼睛，让我们纵使面对美景也只是一个茫然无从的瞎子！</p>
-<p>是谁抢占了我们心灵中那一域给美预留的空间，令我们对美的神经从此迟钝麻木！</p>
-<hr>
-<p>是熟悉！</p>
-<hr>
-<p>他悄无声息地游走在生活每个角落，窥视着他的猎物！</p>
-<p>他不会骤然放箭，而是用一把锋利的匕首慢慢的砍削！</p>
-<p>而受伤的我们却全然不知也不想去在意这微不足道的伤痛！</p>
-<p>他的罪恶就这样慢慢地发酵！</p>
-<p>他躲在黑暗中狰狞地笑着，等待着看我们被他征服后失落窘迫的糗态！</p>
-<p>我们越来越怀疑自己的判断力和品位！因为渐渐发现曾经所倾心的东西不过是如此的平凡无奇！</p>
-<p>却没有留意脚底那些细微的粉末，这是犯罪的证据，显然愚昧的我们是不会纠缠于此的！</p>
-<p>我们开始对曾经的美丽投去鄙夷和不屑的目光！</p>
-<p>被抛弃与忘却注定是他们的宿命！</p>
-<p>而黑暗中却传来阵阵令人颤栗的欢呼！</p>
-<hr>
-<p>不要再幻想敌人的仁慈，让我们自己拿起剑勇敢地向这个十恶不赦的敌人刺去！</p>
-<p>这剑是我们坚定的信念：曾经的魅力，永远不会逝去，逝去的只是我们的耐心，时时提醒自己不应该放弃自己曾经的梦，即使现在我们已拥有了他或即将拥有他，但是我们应该永远把他放在自己最新的位置上，并时时，把他们从自己的心底拿出来，好好审视，也许我们能获得更多！</p>
-<p>我们再也不是熟悉的奴隶！</p>
-]]></content>
-      <categories>
-        <category>杂七杂八</category>
-        <category>诗</category>
       </categories>
   </entry>
   <entry>
@@ -25838,72 +25921,6 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
       </categories>
   </entry>
   <entry>
-    <title>编码解码核心论述</title>
-    <url>/blog/2018/09/07/%E7%BC%96%E7%A0%81%E8%A7%A3%E7%A0%81%E6%A0%B8%E5%BF%83%E8%AE%BA%E8%BF%B0/</url>
-    <content><![CDATA[<h2 id="一、核心概念"><a href="#一、核心概念" class="headerlink" title="一、核心概念"></a><strong>一、核心概念</strong></h2><h3 id="1-1、编码"><a href="#1-1、编码" class="headerlink" title="1.1、编码"></a><strong>1.1、编码</strong></h3><p>编码：将信息从一种形式转换成另外一种形式。</p>
-<h3 id="1-2、解码"><a href="#1-2、解码" class="headerlink" title="1.2、解码"></a><strong>1.2、解码</strong></h3><p>解码：编码的逆过程。</p>
-<h2 id="二、常见应用场景"><a href="#二、常见应用场景" class="headerlink" title="二、常见应用场景"></a><strong>二、常见应用场景</strong></h2><p>编码解码在生活中具有广泛的应用，常见的应用场景介绍见表1。</p>
-<p>表1</p>
-<table>
-<thead>
-<tr>
-<th>应用场景</th>
-<th>专有名称</th>
-<th>描述</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>字符&lt;-&gt;字节流</td>
-<td>字符编码</td>
-<td>用于字符的存储，传输，展现。常见的具体字符编码方案有：ASCII，GBK，UTF-8，…</td>
-</tr>
-<tr>
-<td>图像信号&lt;-&gt;字节流</td>
-<td>图像编码</td>
-<td>用于图像信号的存储，传输，展现</td>
-</tr>
-<tr>
-<td>声音信号&lt;-&gt;字节流</td>
-<td>声音编码</td>
-<td>用于声音信号的存储，传输，展现</td>
-</tr>
-<tr>
-<td>其他形式数据&lt;-&gt;JSON数据</td>
-<td>无</td>
-<td>JSON是一种良好的交互数据格式</td>
-</tr>
-<tr>
-<td>其他形式数据&lt;-&gt;XML数据</td>
-<td>无</td>
-<td>XML是一种良好的交互数据格式</td>
-</tr>
-<tr>
-<td>Java字符串字面量原字符串&lt;-&gt;Java字符串字面量转义字符串</td>
-<td>&#x2F;</td>
-<td>&#x2F;</td>
-</tr>
-<tr>
-<td>模拟信号&lt;-&gt;01信号</td>
-<td>&#x2F;</td>
-<td>一个具体编码方案举例：&gt;&#x3D;5伏特输出1；&lt;5伏特输出0</td>
-</tr>
-<tr>
-<td>压缩前数据&lt;-&gt;压缩后数据</td>
-<td>压缩编码</td>
-<td>用于压缩数据，减小数据量，降低空间占用，加快数据传输。常见的具体压缩编码方案有：LZMA编码，RLE编码，Huffman编码，…</td>
-</tr>
-<tr>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-</tr>
-</tbody></table>
-]]></content>
-      <categories>
-        <category>杂七杂八</category>
-      </categories>
-  </entry>
-  <entry>
     <title>网络原理概述</title>
     <url>/blog/2024/02/06/%E7%BD%91%E7%BB%9C%E5%8E%9F%E7%90%86%E6%A6%82%E8%BF%B0/</url>
     <content><![CDATA[<h2 id="一、计算机网络定义"><a href="#一、计算机网络定义" class="headerlink" title="一、计算机网络定义"></a><strong>一、计算机网络定义</strong></h2><p>计算机网络：通过传输媒体和中间各种类型网络设备（包括“网卡”，“路由器”，“交换机”等）连接起来的计算机集合。</p>
@@ -26122,6 +26139,72 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
 ]]></content>
       <categories>
         <category>网络原理</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>编码解码核心论述</title>
+    <url>/blog/2018/09/07/%E7%BC%96%E7%A0%81%E8%A7%A3%E7%A0%81%E6%A0%B8%E5%BF%83%E8%AE%BA%E8%BF%B0/</url>
+    <content><![CDATA[<h2 id="一、核心概念"><a href="#一、核心概念" class="headerlink" title="一、核心概念"></a><strong>一、核心概念</strong></h2><h3 id="1-1、编码"><a href="#1-1、编码" class="headerlink" title="1.1、编码"></a><strong>1.1、编码</strong></h3><p>编码：将信息从一种形式转换成另外一种形式。</p>
+<h3 id="1-2、解码"><a href="#1-2、解码" class="headerlink" title="1.2、解码"></a><strong>1.2、解码</strong></h3><p>解码：编码的逆过程。</p>
+<h2 id="二、常见应用场景"><a href="#二、常见应用场景" class="headerlink" title="二、常见应用场景"></a><strong>二、常见应用场景</strong></h2><p>编码解码在生活中具有广泛的应用，常见的应用场景介绍见表1。</p>
+<p>表1</p>
+<table>
+<thead>
+<tr>
+<th>应用场景</th>
+<th>专有名称</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>字符&lt;-&gt;字节流</td>
+<td>字符编码</td>
+<td>用于字符的存储，传输，展现。常见的具体字符编码方案有：ASCII，GBK，UTF-8，…</td>
+</tr>
+<tr>
+<td>图像信号&lt;-&gt;字节流</td>
+<td>图像编码</td>
+<td>用于图像信号的存储，传输，展现</td>
+</tr>
+<tr>
+<td>声音信号&lt;-&gt;字节流</td>
+<td>声音编码</td>
+<td>用于声音信号的存储，传输，展现</td>
+</tr>
+<tr>
+<td>其他形式数据&lt;-&gt;JSON数据</td>
+<td>无</td>
+<td>JSON是一种良好的交互数据格式</td>
+</tr>
+<tr>
+<td>其他形式数据&lt;-&gt;XML数据</td>
+<td>无</td>
+<td>XML是一种良好的交互数据格式</td>
+</tr>
+<tr>
+<td>Java字符串字面量原字符串&lt;-&gt;Java字符串字面量转义字符串</td>
+<td>&#x2F;</td>
+<td>&#x2F;</td>
+</tr>
+<tr>
+<td>模拟信号&lt;-&gt;01信号</td>
+<td>&#x2F;</td>
+<td>一个具体编码方案举例：&gt;&#x3D;5伏特输出1；&lt;5伏特输出0</td>
+</tr>
+<tr>
+<td>压缩前数据&lt;-&gt;压缩后数据</td>
+<td>压缩编码</td>
+<td>用于压缩数据，减小数据量，降低空间占用，加快数据传输。常见的具体压缩编码方案有：LZMA编码，RLE编码，Huffman编码，…</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody></table>
+]]></content>
+      <categories>
+        <category>杂七杂八</category>
       </categories>
   </entry>
   <entry>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 8.1.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/blog/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/blog/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/blog/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/blog/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/blog/css/main.css">
+
+
+<link rel="stylesheet" href="/blog/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"dslztx.github.io","root":"/blog/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="HTTP&#x2F;1.1于1997年发布（RFC2616），是对HTTP&#x2F;1.0的全方位优化升级，也是服役时间最长、至今仍大规模使用的经典版本，解决了1.0版本的核心性能痛点。 一、传输层协议选用的传输层协议：TCP协议。 二、报文格式首先介绍“连接”和“报文”二层模型：  HTTP&#x2F;1.1连接：所有数据都在HTTP&#x2F;1.1连接上传输，HTTP&#x2F;1.1连接">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HTTP#1.1协议">
+<meta property="og:url" content="https://dslztx.github.io/blog/2026/07/08/HTTP-1.1/index.html">
+<meta property="og:site_name" content="dslztx">
+<meta property="og:description" content="HTTP&#x2F;1.1于1997年发布（RFC2616），是对HTTP&#x2F;1.0的全方位优化升级，也是服役时间最长、至今仍大规模使用的经典版本，解决了1.0版本的核心性能痛点。 一、传输层协议选用的传输层协议：TCP协议。 二、报文格式首先介绍“连接”和“报文”二层模型：  HTTP&#x2F;1.1连接：所有数据都在HTTP&#x2F;1.1连接上传输，HTTP&#x2F;1.1连接">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.dslztx.top/imgs/20260708-1-1.svg">
+<meta property="og:image" content="https://blog.dslztx.top/imgs/20260708-1-2.svg">
+<meta property="og:image" content="https://blog.dslztx.top/imgs/20260708-1-3.svg">
+<meta property="article:published_time" content="2026-07-08T09:12:35.000Z">
+<meta property="article:modified_time" content="2026-12-02T03:21:41.032Z">
+<meta property="article:author" content="dslztx">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.dslztx.top/imgs/20260708-1-1.svg">
+
+<link rel="canonical" href="https://dslztx.github.io/blog/2026/07/08/HTTP-1.1/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>HTTP#1.1协议 | dslztx</title>
+  
+
+
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?49fef4ace861beab604aeacea5240e39";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/blog/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">dslztx</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/blog/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/blog/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/blog/categories/" rel="section"><i class="fa fa-th fa-fw"></i>专题</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://dslztx.github.io/blog/2026/07/08/HTTP-1.1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/blog/images/head.png">
+      <meta itemprop="name" content="dslztx">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="dslztx">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          HTTP#1.1协议
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-07-08 17:12:35" itemprop="dateCreated datePublished" datetime="2026-07-08T17:12:35+08:00">2026-07-08</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-02 11:21:41" itemprop="dateModified" datetime="2026-12-02T11:21:41+08:00">2026-12-02</time>
+              </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">专题于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/blog/categories/%E7%BD%91%E7%BB%9C%E5%8E%9F%E7%90%86/" itemprop="url" rel="index"><span itemprop="name">网络原理</span></a>
+                </span>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus：</span>
+    
+    <a title="disqus" href="/blog/2026/07/08/HTTP-1.1/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2026/07/08/HTTP-1.1/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>HTTP&#x2F;1.1于1997年发布（RFC2616），是对HTTP&#x2F;1.0的全方位优化升级，也是<font color='red'>服役时间最长、至今仍大规模使用</font>的经典版本，解决了1.0版本的核心性能痛点。</p>
+<h2 id="一、传输层协议"><a href="#一、传输层协议" class="headerlink" title="一、传输层协议"></a><strong>一、传输层协议</strong></h2><p>选用的传输层协议：TCP协议。</p>
+<h2 id="二、报文格式"><a href="#二、报文格式" class="headerlink" title="二、报文格式"></a><strong>二、报文格式</strong></h2><p>首先介绍“连接”和“报文”二层模型：</p>
+<ol>
+<li>HTTP&#x2F;1.1连接：所有数据都在HTTP&#x2F;1.1连接上传输，HTTP&#x2F;1.1连接底层是TCP连接</li>
+<li>HTTP&#x2F;1.1报文：文本协议格式</li>
+</ol>
+<p>HTTP&#x2F;1.1报文延续HTTP&#x2F;1.0报文格式，“增加新请求头和响应头&#x2F;更新废弃现有请求头和响应头&#x2F;增加请求方法&#x2F;增加响应状态码”以实现更多功能或者优化现有功能。</p>
+<p>比如：</p>
+<ul>
+<li>更丰富的缓存控制：HTTP&#x2F;1.1中新增<code>Cache-Control</code>、<code>If-None-Match</code>、<code>If-Match</code>、<code>Vary</code>、<code>Etag</code>等跟缓存控制有关的请求和响应头</li>
+<li>强制要求传递Host请求头，以优雅（相较于“通过不同端口部署多个域名”）支持单台服务器部署多个域名</li>
+<li>引入断点续传与范围请求支持：增加<code>Range</code>、<code>If-Range</code>、<code>Accept-Ranges</code>和<code>Content-Range</code>请求和响应头以及<code>206 Partial Content</code>和<code>416 Range Not Satisfiable</code>响应状态码，以支持断点续传与范围请求</li>
+<li>引入流式响应支持：增加<code>Transfer-Encoding</code>响应头，当配为<code>chunked</code>时允许服务器在不知道最终内容大小时，动态地、流式地发送响应。在响应时，<code>Transfer-Encoding: chunked</code>和<code>Content-Length</code>两个响应头互斥</li>
+<li>新增5个请求方法，丰富请求能力：<ul>
+<li>PUT：完整替换资源</li>
+<li>OPTIONS：查询服务器支持的方法&#x2F;能力</li>
+<li>DELETE：删除资源</li>
+<li>TRACE：回显请求路径，用于诊断，有安全风险</li>
+<li>CONNECT：建立隧道，用于代理</li>
+</ul>
+</li>
+<li>新增大量响应状态码，提供更好的响应状态：<ul>
+<li>100 Continue</li>
+<li>205 Reset Content</li>
+<li>307 Temporary Redirect</li>
+<li>…</li>
+</ul>
+</li>
+</ul>
+<h2 id="三、HTTP事务"><a href="#三、HTTP事务" class="headerlink" title="三、HTTP事务"></a><strong>三、HTTP事务</strong></h2><p>在HTTP&#x2F;1.1，只有一个HTTP事务——“业务事务”。</p>
+<p>接下来介绍业务事务：</p>
+<ol>
+<li>内容：客户端发起请求（由请求报文构成）、服务器进行响应（由响应报文构成）</li>
+<li>生命周期：交谈级</li>
+<li>传输载体：<code>传输载体生命周期要求大于等于业务事务 + 内部请求响应关联通过“有序发送接收”实现 + 为简单健壮设计故 -&gt; 最终要求传输载体生命周期须跟业务事务一致都为交谈级</code>，最后选用HTTP&#x2F;1.1连接时间片方案，即：HTTP&#x2F;1.1连接时间片上载且只承载一个业务事务，伴随该事务结束该连接时间片关闭</li>
+<li>请求响应关联<ul>
+<li>内部：有序发送接收</li>
+<li><code>业务事务</code>之间：不同的HTTP&#x2F;1.1连接时间片</li>
+</ul>
+</li>
+</ol>
+<p>性能：</p>
+<ol>
+<li>客户端服务器会话有N个业务事务，一条HTTP&#x2F;1.1连接包含有N个时间片，因此只需要一条HTTP&#x2F;1.1连接，但以上复用HTTP&#x2F;1.1连接方式为排队式复用，会产生额外的排队时延（常被称为“<font color='red'>HTTP队头阻塞时延</font>”），会避免该排队时延，实际中的HTTP&#x2F;1.1连接数量须大于<code>QPS * 一次请求响应的RT</code>，最终：会话最多HTTP&#x2F;1.1连接数量 &gt; <code>QPS * 一次请求响应的RT</code></li>
+<li>单次业务事务RT &#x3D; 单次业务事务本身RT + 0（所用HTTP&#x2F;1.1连接是已有复用）&#x2F;HTTP&#x2F;1.1连接建立RT（所用HTTP&#x2F;1.1连接是新建立，属于少数情形）</li>
+</ol>
+<h2 id="四、通信时序"><a href="#四、通信时序" class="headerlink" title="四、通信时序"></a><strong>四、通信时序</strong></h2><p>通信时序：</p>
+<ol>
+<li>HTTP&#x2F;1.1连接建立时机：跟客户端具体实现有关，一般是——提前建立一定数量HTTP&#x2F;1.1连接置入连接池供后续获取，使用发现资源不足即时创建新HTTP&#x2F;1.1连接补充入池</li>
+<li>HTTP&#x2F;1.1连接池中HTTP&#x2F;1.1连接关闭条件：<ul>
+<li>正常关闭：<ul>
+<li>客户端发送<code>Connection: close</code>请求报文</li>
+<li>服务器发送<code>Connection: close</code>响应报文</li>
+<li>服务器设置一个空闲超时时间，连接该时间内没有新的请求</li>
+</ul>
+</li>
+<li>异常关闭<ul>
+<li>HTTP&#x2F;1.1会话出现严重故障，比如“协议解析失败（例如请求体&#x2F;响应体长度与<code>Content-Length</code>头不匹配）”，“服务器拒绝响应”</li>
+<li>TCP连接因网络故障等原因直接关闭</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>时序图见下图1、下图2、下图3</li>
+</ol>
+<p>图1（建立HTTP&#x2F;1.1连接置入HTTP&#x2F;1.1连接池）</p>
+<p><img src="https://blog.dslztx.top/imgs/20260708-1-1.svg"></p>
+<p>图2 主时序</p>
+<p><img src="https://blog.dslztx.top/imgs/20260708-1-2.svg"></p>
+<p>图3 HTTP&#x2F;1.1连接池HTTP&#x2F;1.1连接关闭</p>
+<p><img src="https://blog.dslztx.top/imgs/20260708-1-3.svg"></p>
+<h2 id="五、实验"><a href="#五、实验" class="headerlink" title="五、实验"></a><strong>五、实验</strong></h2><p>Web服务使用<a target="_blank" rel="noopener" href="https://github.com/dslztx/blog-material/tree/master/http/web.py">这个</a>。</p>
+<h3 id="5-1、GET请求"><a href="#5-1、GET请求" class="headerlink" title="5.1、GET请求"></a><strong>5.1、GET请求</strong></h3><p>见“<a target="_blank" rel="noopener" href="https://github.com/dslztx/blog-material/tree/master/http/http%231.1/get">Get实验</a>”。</p>
+<h3 id="5-2、POST请求"><a href="#5-2、POST请求" class="headerlink" title="5.2、POST请求"></a><strong>5.2、POST请求</strong></h3><p>见“<a target="_blank" rel="noopener" href="https://github.com/dslztx/blog-material/tree/master/http/http%231.1/post">Post实验</a>”。</p>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>您的支持将鼓励我继续分享！</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    打赏
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/blog/images/wechatpay.jpg" alt="dslztx 微信支付">
+        <p>微信支付</p>
+      </div>
+
+  </div>
+</div>
+
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>本文作者： </strong>dslztx
+  </li>
+  <li class="post-copyright-link">
+    <strong>本文链接：</strong>
+    <a href="https://dslztx.github.io/blog/2026/07/08/HTTP-1.1/" title="HTTP#1.1协议">https://dslztx.github.io/blog/2026/07/08/HTTP-1.1/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/blog/2026/07/06/HTTP-1.0/" rel="prev" title="HTTP#1.0协议">
+      <i class="fa fa-chevron-left"></i> HTTP#1.0协议
+    </a></div>
+      <div class="post-nav-item">
+    <a href="/blog/2026/11/26/Go-vs-Java/" rel="next" title="Go vs Java">
+      Go vs Java <i class="fa fa-chevron-right"></i>
+    </a></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+    
+  <div class="comments">
+    <div id="disqus_thread">
+      <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+    </div>
+  </div>
+  
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BC%A0%E8%BE%93%E5%B1%82%E5%8D%8F%E8%AE%AE"><span class="nav-text">一、传输层协议</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%8A%A5%E6%96%87%E6%A0%BC%E5%BC%8F"><span class="nav-text">二、报文格式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81HTTP%E4%BA%8B%E5%8A%A1"><span class="nav-text">三、HTTP事务</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E9%80%9A%E4%BF%A1%E6%97%B6%E5%BA%8F"><span class="nav-text">四、通信时序</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%AE%9E%E9%AA%8C"><span class="nav-text">五、实验</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1%E3%80%81GET%E8%AF%B7%E6%B1%82"><span class="nav-text">5.1、GET请求</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-2%E3%80%81POST%E8%AF%B7%E6%B1%82"><span class="nav-text">5.2、POST请求</span></a></li></ol></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="dslztx"
+      src="/blog/images/head.png">
+  <p class="site-author-name" itemprop="name">dslztx</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/blog/archives">
+          <span class="site-state-item-count">342</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/blog/categories/">
+          
+        <span class="site-state-item-count">53</span>
+        <span class="site-state-item-name">专题</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">38</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/blog/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">dslztx</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/blog/lib/anime.min.js"></script>
+  <script src="/blog/lib/velocity/velocity.min.js"></script>
+  <script src="/blog/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/blog/js/utils.js"></script>
+
+<script src="/blog/js/motion.js"></script>
+
+
+<script src="/blog/js/schemes/pisces.js"></script>
+
+
+<script src="/blog/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/blog/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+<script>
+  function loadCount() {
+    var d = document, s = d.createElement('script');
+    s.src = 'https://httpsdslztxgithubioblog.disqus.com/count.js';
+    s.id = 'dsq-count-scr';
+    (d.head || d.body).appendChild(s);
+  }
+  // defer loading until the whole page loading is completed
+  window.addEventListener('load', loadCount, false);
+</script>
+<script>
+  var disqus_config = function() {
+    this.page.url = "https://dslztx.github.io/blog/2026/07/08/HTTP-1.1/";
+    this.page.identifier = "2026/07/08/HTTP-1.1/";
+    this.page.title = "HTTP#1.1协议";
+    };
+  NexT.utils.loadComments(document.querySelector('#disqus_thread'), () => {
+    if (window.DISQUS) {
+      DISQUS.reset({
+        reload: true,
+        config: disqus_config
+      });
+    } else {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://httpsdslztxgithubioblog.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', '' + +new Date());
+      (d.head || d.body).appendChild(s);
+    }
+  });
+</script>
+
+</body>
+</html>
