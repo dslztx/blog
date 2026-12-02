@@ -534,6 +534,28 @@
       </categories>
   </entry>
   <entry>
+    <title>7zr命令</title>
+    <url>/blog/2017/08/24/7zr%E5%91%BD%E4%BB%A4/</url>
+    <content><![CDATA[<h2 id="一、安装工具"><a href="#一、安装工具" class="headerlink" title="一、安装工具"></a><strong>一、安装工具</strong></h2><p>Ubuntu下使用如下命令安装7zr命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install p7zip</span><br></pre></td></tr></table></figure>
+<h2 id="二、使用工具"><a href="#二、使用工具" class="headerlink" title="二、使用工具"></a><strong>二、使用工具</strong></h2><h3 id="2-1、创建7z压缩包"><a href="#2-1、创建7z压缩包" class="headerlink" title="2.1、创建7z压缩包"></a><strong>2.1、创建7z压缩包</strong></h3><p>命令格式如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">7zr a 压缩包名称.7z 待压缩文件/目录</span><br></pre></td></tr></table></figure>
+<h3 id="2-2、解压7z压缩包"><a href="#2-2、解压7z压缩包" class="headerlink" title="2.2、解压7z压缩包"></a><strong>2.2、解压7z压缩包</strong></h3><p>命令格式如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">7zr x 压缩包名称.7z</span><br></pre></td></tr></table></figure>
+
+<br/>
+参考文献：
+[1]man 7zr
+]]></content>
+      <categories>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
+      </categories>
+      <tags>
+        <tag>Linux命令</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>5种创建型设计模式</title>
     <url>/blog/2024/08/12/5%E7%A7%8D%E5%88%9B%E5%BB%BA%E5%9E%8B%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/</url>
     <content><![CDATA[<p>创建型设计模式：关注对象的实例化过程。</p>
@@ -682,28 +704,6 @@
       </categories>
   </entry>
   <entry>
-    <title>7zr命令</title>
-    <url>/blog/2017/08/24/7zr%E5%91%BD%E4%BB%A4/</url>
-    <content><![CDATA[<h2 id="一、安装工具"><a href="#一、安装工具" class="headerlink" title="一、安装工具"></a><strong>一、安装工具</strong></h2><p>Ubuntu下使用如下命令安装7zr命令：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo apt-get install p7zip</span><br></pre></td></tr></table></figure>
-<h2 id="二、使用工具"><a href="#二、使用工具" class="headerlink" title="二、使用工具"></a><strong>二、使用工具</strong></h2><h3 id="2-1、创建7z压缩包"><a href="#2-1、创建7z压缩包" class="headerlink" title="2.1、创建7z压缩包"></a><strong>2.1、创建7z压缩包</strong></h3><p>命令格式如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">7zr a 压缩包名称.7z 待压缩文件/目录</span><br></pre></td></tr></table></figure>
-<h3 id="2-2、解压7z压缩包"><a href="#2-2、解压7z压缩包" class="headerlink" title="2.2、解压7z压缩包"></a><strong>2.2、解压7z压缩包</strong></h3><p>命令格式如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">7zr x 压缩包名称.7z</span><br></pre></td></tr></table></figure>
-
-<br/>
-参考文献：
-[1]man 7zr
-]]></content>
-      <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
-      </categories>
-      <tags>
-        <tag>Linux命令</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>7种结构型设计模式</title>
     <url>/blog/2024/08/22/7%E7%A7%8D%E7%BB%93%E6%9E%84%E5%9E%8B%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/</url>
     <content><![CDATA[<p>结构型设计模式：关注对象之间的组合方式，以达到构建更大结构的目标，践行“组合优于继承”理念。</p>
@@ -829,6 +829,119 @@
       </categories>
       <tags>
         <tag>编解码</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Bash Shell快捷键</title>
+    <url>/blog/2018/05/31/Bash-Shell%E5%BF%AB%E6%8D%B7%E9%94%AE/</url>
+    <content><![CDATA[<h2 id="一、移动"><a href="#一、移动" class="headerlink" title="一、移动"></a><strong>一、移动</strong></h2><table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ctrl+b</td>
+<td>向后（左）移动一个字符，助记：backward</td>
+</tr>
+<tr>
+<td>Ctrl+f</td>
+<td>向前（右）移动一个字符，助记：forward</td>
+</tr>
+<tr>
+<td>Alt+b</td>
+<td>向后（左）移动一个单词，助记：backward</td>
+</tr>
+<tr>
+<td>Alt+f</td>
+<td>向前（右）移动一个单词，助记：forward</td>
+</tr>
+<tr>
+<td>Ctrl+a</td>
+<td>跳到行首</td>
+</tr>
+<tr>
+<td>Ctrl+e</td>
+<td>跳到行尾</td>
+</tr>
+</tbody></table>
+<h2 id="二、编辑"><a href="#二、编辑" class="headerlink" title="二、编辑"></a><strong>二、编辑</strong></h2><table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ctrl+h</td>
+<td>向左删除一个字符，等价于“Backspace”按键</td>
+</tr>
+<tr>
+<td>Ctrl+d</td>
+<td>向右删除一个字符，等价于“Delete”按键</td>
+</tr>
+<tr>
+<td>Ctrl+u</td>
+<td>向左删除直到行首</td>
+</tr>
+<tr>
+<td>Ctrl+k</td>
+<td>向右删除直到行尾</td>
+</tr>
+<tr>
+<td>Ctrl+w</td>
+<td>向左删除直到单词首</td>
+</tr>
+<tr>
+<td>Alt+d</td>
+<td>向右删除直到单词尾</td>
+</tr>
+<tr>
+<td>Ctrl+l</td>
+<td>清屏</td>
+</tr>
+</tbody></table>
+<p>备注：<br><font color='red'>向左删除，从光标所在位置左边一个字符开始；向右删除，从光标所在位置字符开始</font></p>
+<h2 id="三、其他"><a href="#三、其他" class="headerlink" title="三、其他"></a><strong>三、其他</strong></h2><table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ctrl+n</td>
+<td>历史命令记录中的下一条命令，助记：next</td>
+</tr>
+<tr>
+<td>Ctrl+p</td>
+<td>历史命令记录中的上一条命令，助记：previous</td>
+</tr>
+<tr>
+<td>Shift+PageUp</td>
+<td>向上翻页</td>
+</tr>
+<tr>
+<td>Shift+PageDown</td>
+<td>向下翻页</td>
+</tr>
+<tr>
+<td>Ctrl+r</td>
+<td>进入“历史命令记录查找”模式，输入关键词进行查找。在“历史命令记录查找”模式中：再次按下“Ctrl+r”快捷键，可在匹配项之间切换；按下“Enter”键立即执行所选历史命令；按下“向左方向键&#x2F;向右方向键”可编辑所选历史命令再执行</td>
+</tr>
+</tbody></table>
+<br/>
+参考文献：
+[1]https://github.com/hokein/Wiki/wiki/Bash-Shell%E5%B8%B8%E7%94%A8%E5%BF%AB%E6%8D%B7%E9%94%AE
+[2]https://help.gnome.org/users/gnome-terminal/stable/adv-keyboard-shortcuts.html.en
+]]></content>
+      <categories>
+        <category>生产力工具</category>
+        <category>键盘流</category>
+      </categories>
+      <tags>
+        <tag>Shell</tag>
       </tags>
   </entry>
   <entry>
@@ -1063,156 +1176,6 @@
       </categories>
   </entry>
   <entry>
-    <title>Bash Shell快捷键</title>
-    <url>/blog/2018/05/31/Bash-Shell%E5%BF%AB%E6%8D%B7%E9%94%AE/</url>
-    <content><![CDATA[<h2 id="一、移动"><a href="#一、移动" class="headerlink" title="一、移动"></a><strong>一、移动</strong></h2><table>
-<thead>
-<tr>
-<th>快捷键</th>
-<th>效果</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Ctrl+b</td>
-<td>向后（左）移动一个字符，助记：backward</td>
-</tr>
-<tr>
-<td>Ctrl+f</td>
-<td>向前（右）移动一个字符，助记：forward</td>
-</tr>
-<tr>
-<td>Alt+b</td>
-<td>向后（左）移动一个单词，助记：backward</td>
-</tr>
-<tr>
-<td>Alt+f</td>
-<td>向前（右）移动一个单词，助记：forward</td>
-</tr>
-<tr>
-<td>Ctrl+a</td>
-<td>跳到行首</td>
-</tr>
-<tr>
-<td>Ctrl+e</td>
-<td>跳到行尾</td>
-</tr>
-</tbody></table>
-<h2 id="二、编辑"><a href="#二、编辑" class="headerlink" title="二、编辑"></a><strong>二、编辑</strong></h2><table>
-<thead>
-<tr>
-<th>快捷键</th>
-<th>效果</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Ctrl+h</td>
-<td>向左删除一个字符，等价于“Backspace”按键</td>
-</tr>
-<tr>
-<td>Ctrl+d</td>
-<td>向右删除一个字符，等价于“Delete”按键</td>
-</tr>
-<tr>
-<td>Ctrl+u</td>
-<td>向左删除直到行首</td>
-</tr>
-<tr>
-<td>Ctrl+k</td>
-<td>向右删除直到行尾</td>
-</tr>
-<tr>
-<td>Ctrl+w</td>
-<td>向左删除直到单词首</td>
-</tr>
-<tr>
-<td>Alt+d</td>
-<td>向右删除直到单词尾</td>
-</tr>
-<tr>
-<td>Ctrl+l</td>
-<td>清屏</td>
-</tr>
-</tbody></table>
-<p>备注：<br><font color='red'>向左删除，从光标所在位置左边一个字符开始；向右删除，从光标所在位置字符开始</font></p>
-<h2 id="三、其他"><a href="#三、其他" class="headerlink" title="三、其他"></a><strong>三、其他</strong></h2><table>
-<thead>
-<tr>
-<th>快捷键</th>
-<th>效果</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Ctrl+n</td>
-<td>历史命令记录中的下一条命令，助记：next</td>
-</tr>
-<tr>
-<td>Ctrl+p</td>
-<td>历史命令记录中的上一条命令，助记：previous</td>
-</tr>
-<tr>
-<td>Shift+PageUp</td>
-<td>向上翻页</td>
-</tr>
-<tr>
-<td>Shift+PageDown</td>
-<td>向下翻页</td>
-</tr>
-<tr>
-<td>Ctrl+r</td>
-<td>进入“历史命令记录查找”模式，输入关键词进行查找。在“历史命令记录查找”模式中：再次按下“Ctrl+r”快捷键，可在匹配项之间切换；按下“Enter”键立即执行所选历史命令；按下“向左方向键&#x2F;向右方向键”可编辑所选历史命令再执行</td>
-</tr>
-</tbody></table>
-<br/>
-参考文献：
-[1]https://github.com/hokein/Wiki/wiki/Bash-Shell%E5%B8%B8%E7%94%A8%E5%BF%AB%E6%8D%B7%E9%94%AE
-[2]https://help.gnome.org/users/gnome-terminal/stable/adv-keyboard-shortcuts.html.en
-]]></content>
-      <categories>
-        <category>生产力工具</category>
-        <category>键盘流</category>
-      </categories>
-      <tags>
-        <tag>Shell</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>CAS</title>
-    <url>/blog/2020/01/14/CAS/</url>
-    <content><![CDATA[<h2 id="一、CAS原子操作含义"><a href="#一、CAS原子操作含义" class="headerlink" title="一、CAS原子操作含义"></a><strong>一、CAS原子操作含义</strong></h2><p>CAS原子操作：“CAS”表示“Compare And Swap”，即“比较并替换”，具体是<code>欲更新一个内存区域A值，输入两个参数——“待比较值”和“待更新值”，先将A当前值与“待比较值”比较，如果比较结果相等，则将A值更新为“待更新值”，否则失败返回</code>。</p>
-<h2 id="二、CAS原子操作存在的问题"><a href="#二、CAS原子操作存在的问题" class="headerlink" title="二、CAS原子操作存在的问题"></a><strong>二、CAS原子操作存在的问题</strong></h2><h3 id="2-1、ABA问题"><a href="#2-1、ABA问题" class="headerlink" title="2.1、ABA问题"></a><strong>2.1、ABA问题</strong></h3><p>有一个内存区域A，它的当前值为a，后来经历了“a-b”和“b-a”的值更新过程，此时如果对A执行CAS原子操作，“待比较值”为a，“待更新值”为d，则能够顺利执行，但是与预期并不一致，预期的内存区域A的值的迁移关系应该是<code>a-d</code>，而不是<code>a-b-a-d</code>。<br>解决方案是：另外再加一个版本号，在进行值更新的同时升版本号。</p>
-<p><font color='red'>特别需要注意的是</font>，“ABA问题”的描述只是一个统称，本质上来说，“ABA问题”包括两类：</p>
-<ul>
-<li>偶数ABA问题，比如“A-A”，“A-B-C-A”，“A-B-C-D-E-A”，…</li>
-<li>奇数ABA问题，比如“A-B-A”，“A-B-C-D-A”，“A-B-C-D-E-F-A”，…</li>
-</ul>
-<h3 id="2-2、只能保证替换一个内存区域值的操作的原子性"><a href="#2-2、只能保证替换一个内存区域值的操作的原子性" class="headerlink" title="2.2、只能保证替换一个内存区域值的操作的原子性"></a><strong>2.2、只能保证替换一个内存区域值的操作的原子性</strong></h3><p>只能保证替换一个内存区域值的操作的原子性，而并不能保证替换大于1个内存区域值的操作的原子性。</p>
-<h2 id="三、指令集中的CAS原子操作指令"><a href="#三、指令集中的CAS原子操作指令" class="headerlink" title="三、指令集中的CAS原子操作指令"></a><strong>三、指令集中的CAS原子操作指令</strong></h2><p>不同的指令集具有不同的CAS原子操作指令或者其等价。比如“在X86指令体系中，<code>CMPXCHG</code>就是一个常见的CAS操作指令，需要注意的是，在多CPU或者CPU核环境中，需要给<code>CMPXCHG</code>指令加上<code>LOCK指令前缀</code>才能确保原子性”，“天生原子机器指令CAS”。</p>
-<br/>
-
-<p><strong>备注：</strong></p>
-<ul>
-<li>后续可知，加上<code>LOCK指令前缀</code>，不仅使得“原子化”，也使得“禁止重排序”，“刷新缓存到内存”和“使缓存失效”，这里给<code>CMPXCHG</code>指令加上<code>LOCK指令前缀</code>，只是为了“原子化”，后三者效果只是顺带，另外，CAS原子操作指令并不只有<code>LOCK CMPXCHG</code>这种形式，因此，在通用使用CAS原子操作指令时并不能作具有“禁止重排序”，“刷新缓存到内存”和“使缓存失效”效果的假定</li>
-</ul>
-<h2 id="四、JDK中提供的CAS原子方法"><a href="#四、JDK中提供的CAS原子方法" class="headerlink" title="四、JDK中提供的CAS原子方法"></a><strong>四、JDK中提供的CAS原子方法</strong></h2><p>JDK中提供的CAS原子方法是“sun.misc.Unsafe”类下的<code>compareAndSwapObject()</code>，<code>compareAndSwapInt()</code>和<code>compareAndSwapLong()</code>方法。</p>
-<p>查看这3个方法的本地实现（C&#x2F;C++语言源代码），可知核心就是直接调用<code>LOCK CMPXCHAG</code>指令（在X86指令体系中）。</p>
-<p>以<code>compareAndSwapInt()</code>方法为例，跟踪其本地实现源代码如下：</p>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="type">static</span> JNINativeMethod methods_15[] = &#123;</span><br><span class="line">	<span class="comment">/* 省略一堆代码... */</span></span><br><span class="line">	&#123; CC <span class="string">&quot;compareAndSwapInt&quot;</span>,  CC <span class="string">&quot;(&quot;</span>OBJ <span class="string">&quot;J&quot;</span> <span class="string">&quot;I&quot;</span> <span class="string">&quot;I&quot;</span> <span class="string">&quot;)Z&quot;</span>, <span class="built_in">FN_PTR</span>( Unsafe_CompareAndSwapInt )  &#125;,</span><br><span class="line">	&#123; CC <span class="string">&quot;compareAndSwapLong&quot;</span>, CC <span class="string">&quot;(&quot;</span>OBJ <span class="string">&quot;J&quot;</span> <span class="string">&quot;J&quot;</span> <span class="string">&quot;J&quot;</span> <span class="string">&quot;)Z&quot;</span>, <span class="built_in">FN_PTR</span>( Unsafe_CompareAndSwapLong ) &#125;,</span><br><span class="line">	<span class="comment">/* 省略一堆代码... */</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="built_in">Unsafe_CompareAndSwapInt</span>( JNIEnv * env, jobject unsafe, jobject obj, jlong offset, jint e, jint x ) ) &#123;</span><br><span class="line">	<span class="built_in">UnsafeWrapper</span>( <span class="string">&quot;Unsafe_CompareAndSwapInt&quot;</span> );</span><br><span class="line">	oop	p	= JNIHandles::<span class="built_in">resolve</span>( obj );</span><br><span class="line">	jint	* addr	= (jint *) <span class="built_in">index_oop_from_field_offset_long</span>( p, offset );</span><br><span class="line">	<span class="keyword">return</span>( (jint) (Atomic::<span class="built_in">cmpxchg</span>( x, addr, e ) ) == e);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">inline</span> jint <span class="title">Atomic::cmpxchg</span><span class="params">( jint exchange_value, <span class="keyword">volatile</span> jint*     dest, jint compare_value )</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="type">int</span> mp = os::<span class="built_in">is_MP</span>();</span><br><span class="line">	<span class="function">__asm__ <span class="title">volatile</span> <span class="params">(LOCK_IF_MP( % <span class="number">4</span> ) <span class="string">&quot;cmpxchgl %1,(%3)&quot;</span></span></span></span><br><span class="line"><span class="params"><span class="function">			  : <span class="string">&quot;=a&quot;</span> (exchange_value)</span></span></span><br><span class="line"><span class="params"><span class="function">			  : <span class="string">&quot;r&quot;</span> (exchange_value), <span class="string">&quot;a&quot;</span> (compare_value), <span class="string">&quot;r&quot;</span> (dest), <span class="string">&quot;r&quot;</span> (mp)</span></span></span><br><span class="line"><span class="params"><span class="function">			  : <span class="string">&quot;cc&quot;</span>, <span class="string">&quot;memory&quot;</span>)</span></span>;</span><br><span class="line">	<span class="keyword">return</span>(exchange_value);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>可知在执行<code>compareAndSwapInt()</code>方法时，最后会执行到<code>LOCK_IF_MP( % 4 ) &quot;cmpxchgl %1,(%3)&quot;</code>语句，其中<code>LOCK_IF_MP( % 4 )</code>表示在单CPU且单核的环境中，可以优化不加<code>LOCK指令前缀</code>，否则就需要加<code>LOCK指令前缀</code>以确保<code>cmpxchgl</code>的原子性，而<code>cmpxchgl</code>表示一个属于<code>CMPXCHG</code>家族的CAS操作指令，它的末尾<code>l</code>表示操作数长度为4。</p>
-<br/>
-
-<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="https://juejin.im/post/5a73cbbff265da4e807783f5">https://juejin.im/post/5a73cbbff265da4e807783f5</a><br>[2]<a href="https://stackoverflow.com/questions/27837731/is-x86-cmpxchg-atomic-if-so-why-does-it-need-lock">https://stackoverflow.com/questions/27837731/is-x86-cmpxchg-atomic-if-so-why-does-it-need-lock</a></p>
-]]></content>
-      <categories>
-        <category>语言</category>
-        <category>Java</category>
-        <category>Java并发</category>
-      </categories>
-  </entry>
-  <entry>
     <title>AQS</title>
     <url>/blog/2021/04/02/AQS/</url>
     <content><![CDATA[<h2 id="一、基本含义"><a href="#一、基本含义" class="headerlink" title="一、基本含义"></a><strong>一、基本含义</strong></h2><p>AQS，指代<code>java.util.concurrent.locks.AbstractQueuedSynchronizer</code>类，中文名为“队列同步器”，它是实现J.U.C包中几个高级组件（比如“ReentrantLock”，“ReentrantReadWriteLock”，“CountDownLatch”，“Semaphore”等）的核心辅助类。</p>
@@ -1422,6 +1385,43 @@
 <br/>
 
 <h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="/blog/2020/07/31/Java%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/" title="Java并发编程基础">《Java并发编程基础》</a><br>[2]<a href="http://www.docjar.com/docs/api/java/util/concurrent/locks/AbstractQueuedSynchronizer$Node.html">http://www.docjar.com/docs/api/java/util/concurrent/locks/AbstractQueuedSynchronizer$Node.html</a><br>[3]<a href="https://mp.weixin.qq.com/s/ut4hRJSDOls6UTUdlpu9_g">https://mp.weixin.qq.com/s/ut4hRJSDOls6UTUdlpu9_g</a><br>[4]<a href="https://javadoop.com/post/AbstractQueuedSynchronizer">https://javadoop.com/post/AbstractQueuedSynchronizer</a><br>[5]<a href="https://tech.meituan.com/2019/12/05/aqs-theory-and-apply.html">https://tech.meituan.com/2019/12/05/aqs-theory-and-apply.html</a></p>
+]]></content>
+      <categories>
+        <category>语言</category>
+        <category>Java</category>
+        <category>Java并发</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>CAS</title>
+    <url>/blog/2020/01/14/CAS/</url>
+    <content><![CDATA[<h2 id="一、CAS原子操作含义"><a href="#一、CAS原子操作含义" class="headerlink" title="一、CAS原子操作含义"></a><strong>一、CAS原子操作含义</strong></h2><p>CAS原子操作：“CAS”表示“Compare And Swap”，即“比较并替换”，具体是<code>欲更新一个内存区域A值，输入两个参数——“待比较值”和“待更新值”，先将A当前值与“待比较值”比较，如果比较结果相等，则将A值更新为“待更新值”，否则失败返回</code>。</p>
+<h2 id="二、CAS原子操作存在的问题"><a href="#二、CAS原子操作存在的问题" class="headerlink" title="二、CAS原子操作存在的问题"></a><strong>二、CAS原子操作存在的问题</strong></h2><h3 id="2-1、ABA问题"><a href="#2-1、ABA问题" class="headerlink" title="2.1、ABA问题"></a><strong>2.1、ABA问题</strong></h3><p>有一个内存区域A，它的当前值为a，后来经历了“a-b”和“b-a”的值更新过程，此时如果对A执行CAS原子操作，“待比较值”为a，“待更新值”为d，则能够顺利执行，但是与预期并不一致，预期的内存区域A的值的迁移关系应该是<code>a-d</code>，而不是<code>a-b-a-d</code>。<br>解决方案是：另外再加一个版本号，在进行值更新的同时升版本号。</p>
+<p><font color='red'>特别需要注意的是</font>，“ABA问题”的描述只是一个统称，本质上来说，“ABA问题”包括两类：</p>
+<ul>
+<li>偶数ABA问题，比如“A-A”，“A-B-C-A”，“A-B-C-D-E-A”，…</li>
+<li>奇数ABA问题，比如“A-B-A”，“A-B-C-D-A”，“A-B-C-D-E-F-A”，…</li>
+</ul>
+<h3 id="2-2、只能保证替换一个内存区域值的操作的原子性"><a href="#2-2、只能保证替换一个内存区域值的操作的原子性" class="headerlink" title="2.2、只能保证替换一个内存区域值的操作的原子性"></a><strong>2.2、只能保证替换一个内存区域值的操作的原子性</strong></h3><p>只能保证替换一个内存区域值的操作的原子性，而并不能保证替换大于1个内存区域值的操作的原子性。</p>
+<h2 id="三、指令集中的CAS原子操作指令"><a href="#三、指令集中的CAS原子操作指令" class="headerlink" title="三、指令集中的CAS原子操作指令"></a><strong>三、指令集中的CAS原子操作指令</strong></h2><p>不同的指令集具有不同的CAS原子操作指令或者其等价。比如“在X86指令体系中，<code>CMPXCHG</code>就是一个常见的CAS操作指令，需要注意的是，在多CPU或者CPU核环境中，需要给<code>CMPXCHG</code>指令加上<code>LOCK指令前缀</code>才能确保原子性”，“天生原子机器指令CAS”。</p>
+<br/>
+
+<p><strong>备注：</strong></p>
+<ul>
+<li>后续可知，加上<code>LOCK指令前缀</code>，不仅使得“原子化”，也使得“禁止重排序”，“刷新缓存到内存”和“使缓存失效”，这里给<code>CMPXCHG</code>指令加上<code>LOCK指令前缀</code>，只是为了“原子化”，后三者效果只是顺带，另外，CAS原子操作指令并不只有<code>LOCK CMPXCHG</code>这种形式，因此，在通用使用CAS原子操作指令时并不能作具有“禁止重排序”，“刷新缓存到内存”和“使缓存失效”效果的假定</li>
+</ul>
+<h2 id="四、JDK中提供的CAS原子方法"><a href="#四、JDK中提供的CAS原子方法" class="headerlink" title="四、JDK中提供的CAS原子方法"></a><strong>四、JDK中提供的CAS原子方法</strong></h2><p>JDK中提供的CAS原子方法是“sun.misc.Unsafe”类下的<code>compareAndSwapObject()</code>，<code>compareAndSwapInt()</code>和<code>compareAndSwapLong()</code>方法。</p>
+<p>查看这3个方法的本地实现（C&#x2F;C++语言源代码），可知核心就是直接调用<code>LOCK CMPXCHAG</code>指令（在X86指令体系中）。</p>
+<p>以<code>compareAndSwapInt()</code>方法为例，跟踪其本地实现源代码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="type">static</span> JNINativeMethod methods_15[] = &#123;</span><br><span class="line">	<span class="comment">/* 省略一堆代码... */</span></span><br><span class="line">	&#123; CC <span class="string">&quot;compareAndSwapInt&quot;</span>,  CC <span class="string">&quot;(&quot;</span>OBJ <span class="string">&quot;J&quot;</span> <span class="string">&quot;I&quot;</span> <span class="string">&quot;I&quot;</span> <span class="string">&quot;)Z&quot;</span>, <span class="built_in">FN_PTR</span>( Unsafe_CompareAndSwapInt )  &#125;,</span><br><span class="line">	&#123; CC <span class="string">&quot;compareAndSwapLong&quot;</span>, CC <span class="string">&quot;(&quot;</span>OBJ <span class="string">&quot;J&quot;</span> <span class="string">&quot;J&quot;</span> <span class="string">&quot;J&quot;</span> <span class="string">&quot;)Z&quot;</span>, <span class="built_in">FN_PTR</span>( Unsafe_CompareAndSwapLong ) &#125;,</span><br><span class="line">	<span class="comment">/* 省略一堆代码... */</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="built_in">Unsafe_CompareAndSwapInt</span>( JNIEnv * env, jobject unsafe, jobject obj, jlong offset, jint e, jint x ) ) &#123;</span><br><span class="line">	<span class="built_in">UnsafeWrapper</span>( <span class="string">&quot;Unsafe_CompareAndSwapInt&quot;</span> );</span><br><span class="line">	oop	p	= JNIHandles::<span class="built_in">resolve</span>( obj );</span><br><span class="line">	jint	* addr	= (jint *) <span class="built_in">index_oop_from_field_offset_long</span>( p, offset );</span><br><span class="line">	<span class="keyword">return</span>( (jint) (Atomic::<span class="built_in">cmpxchg</span>( x, addr, e ) ) == e);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">inline</span> jint <span class="title">Atomic::cmpxchg</span><span class="params">( jint exchange_value, <span class="keyword">volatile</span> jint*     dest, jint compare_value )</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="type">int</span> mp = os::<span class="built_in">is_MP</span>();</span><br><span class="line">	<span class="function">__asm__ <span class="title">volatile</span> <span class="params">(LOCK_IF_MP( % <span class="number">4</span> ) <span class="string">&quot;cmpxchgl %1,(%3)&quot;</span></span></span></span><br><span class="line"><span class="params"><span class="function">			  : <span class="string">&quot;=a&quot;</span> (exchange_value)</span></span></span><br><span class="line"><span class="params"><span class="function">			  : <span class="string">&quot;r&quot;</span> (exchange_value), <span class="string">&quot;a&quot;</span> (compare_value), <span class="string">&quot;r&quot;</span> (dest), <span class="string">&quot;r&quot;</span> (mp)</span></span></span><br><span class="line"><span class="params"><span class="function">			  : <span class="string">&quot;cc&quot;</span>, <span class="string">&quot;memory&quot;</span>)</span></span>;</span><br><span class="line">	<span class="keyword">return</span>(exchange_value);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>可知在执行<code>compareAndSwapInt()</code>方法时，最后会执行到<code>LOCK_IF_MP( % 4 ) &quot;cmpxchgl %1,(%3)&quot;</code>语句，其中<code>LOCK_IF_MP( % 4 )</code>表示在单CPU且单核的环境中，可以优化不加<code>LOCK指令前缀</code>，否则就需要加<code>LOCK指令前缀</code>以确保<code>cmpxchgl</code>的原子性，而<code>cmpxchgl</code>表示一个属于<code>CMPXCHG</code>家族的CAS操作指令，它的末尾<code>l</code>表示操作数长度为4。</p>
+<br/>
+
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="https://juejin.im/post/5a73cbbff265da4e807783f5">https://juejin.im/post/5a73cbbff265da4e807783f5</a><br>[2]<a href="https://stackoverflow.com/questions/27837731/is-x86-cmpxchg-atomic-if-so-why-does-it-need-lock">https://stackoverflow.com/questions/27837731/is-x86-cmpxchg-atomic-if-so-why-does-it-need-lock</a></p>
 ]]></content>
       <categories>
         <category>语言</category>
@@ -1833,7 +1833,7 @@
 <h3 id="2-1、DNS-Zone当前基准域名"><a href="#2-1、DNS-Zone当前基准域名" class="headerlink" title="2.1、DNS Zone当前基准域名"></a><strong>2.1、DNS Zone当前基准域名</strong></h3><p>DNS Zone当前基准域名：使用当前基准域名可简化Zone文件的配置（具体简化规则见下），其默认为DNS Zone区域域名，可通过<code>$ORIGIN</code>指令重设，重设的当前基准域名须为区域域名本身或其子域名，否则解析错误，支持通过多次<code>$ORIGIN</code>指令进行多次重设。</p>
 <p>具体简化规则：</p>
 <ol>
-<li>在Zone文件中，<code>@</code>会被解析成<code>当前基准域名</code>（相应的，普通语义的<code>@</code>须写成<code>.</code>避免非预期解析，比如“<a href="mailto:&#x61;&#x64;&#x6d;&#105;&#110;&#64;&#x65;&#x78;&#97;&#109;&#112;&#x6c;&#x65;&#46;&#x63;&#x6f;&#109;">admin@example.com</a> -&gt; admin.example.com”）</li>
+<li>在Zone文件中，<code>@</code>会被解析成<code>当前基准域名</code>（相应的，普通语义的<code>@</code>须写成<code>.</code>避免非预期解析，比如“<a href="mailto:&#97;&#x64;&#x6d;&#105;&#110;&#64;&#101;&#x78;&#97;&#109;&#x70;&#x6c;&#101;&#46;&#99;&#111;&#109;">admin@example.com</a> -&gt; admin.example.com”）</li>
 <li>在Zone文件中，域名A末尾不附加<code>.</code>表示相对域名，会被解析成<code>A.当前基准域名</code>；域名A末尾附加<code>.</code>表示绝对域名，会被解析成<code>A本身</code>。比如“假定当前基准域名为<code>example.com</code>，那么<code>ns1.com</code>会被解析成<code>ns1.com.example.com</code>，<code>ns1.com.</code>会被解析成<code>ns1.com</code>”</li>
 </ol>
 <h3 id="2-2、注释"><a href="#2-2、注释" class="headerlink" title="2.2、注释"></a><strong>2.2、注释</strong></h3><p>以<code>;</code>开头，注释范围从<code>;</code>到该行末尾。</p>
@@ -2311,16 +2311,193 @@
       </categories>
   </entry>
   <entry>
-    <title>Debian开启邮件MTA</title>
-    <url>/blog/2019/01/17/Debian%E5%BC%80%E5%90%AF%E9%82%AE%E4%BB%B6MTA/</url>
-    <content><![CDATA[<p>Debian上默认安装的邮件MTA是“Exim4”，开启“Exim4”的命令如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo /etc/init.d/exim4 start</span><br></pre></td></tr></table></figure>
+    <title>DNS资源记录</title>
+    <url>/blog/2026/03/04/DNS%E8%B5%84%E6%BA%90%E8%AE%B0%E5%BD%95/</url>
+    <content><![CDATA[<p>DNS资源记录（Resource Record，RR）是DNS系统的核心，DNS Zone文件，DNS网络协议和DNS系统架构皆围绕其进行。</p>
+<p>介绍DNS资源记录，核心在于3个点：</p>
+<ul>
+<li>本身核心作用</li>
+<li>组织形式是否适配分层结构</li>
+<li>与其他资源记录的关系</li>
+</ul>
+<p>本文分“常见资源记录”和“非常见资源记录”两部分进行介绍。</p>
+<h2 id="一、常见资源记录"><a href="#一、常见资源记录" class="headerlink" title="一、常见资源记录"></a><strong>一、常见资源记录</strong></h2><table>
+<thead>
+<tr>
+<th>资源记录类型</th>
+<th>核心作用</th>
+<th>组织形式是否适配分层结构</th>
+<th>与其他资源记录的关系</th>
+<th>示例（ZONE文件格式）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A记录</td>
+<td>将域名映射到IPv4地址</td>
+<td>索引项为域名天然适配</td>
+<td>同一域名不能同时存在A记录和CNAME记录，否则会导致解析冲突</td>
+<td><code>example.com.   IN   A   1.2.3.4</code></td>
+</tr>
+<tr>
+<td>AAAA记录</td>
+<td>将域名映射到IPv6地址</td>
+<td>索引项为域名天然适配</td>
+<td>同一域名不能同时存在AAAA记录和CNAME记录，否则会导致解析冲突</td>
+<td><code>example.com.   IN   AAAA   2001:db8::1</code></td>
+</tr>
+<tr>
+<td>CNAME记录</td>
+<td>为域名设置别名</td>
+<td>索引项为域名天然适配</td>
+<td>同一域名不能同时存在A&#x2F;AAAA记录和CNAME记录，否则会导致解析冲突</td>
+<td><code>www.example.com.   IN   CNAME   example.com.</code></td>
+</tr>
+<tr>
+<td>PTR记录</td>
+<td>将IP地址映射到域名</td>
+<td>索引项为IP不天然适配，须设计分层结构，见下</td>
+<td>&#x2F;</td>
+<td><code>4.3.2.1.in-addr.arpa.   IN   PTR   host.example.com.</code></td>
+</tr>
+<tr>
+<td>NS记录</td>
+<td>指定域名的权威DNS服务器</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.   IN   NS   ns1.example.com.</code></td>
+</tr>
+<tr>
+<td>MX记录</td>
+<td>指定域名的邮件服务器及对应优先级等</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.  IN  MX  10  mail.example.com.</code></td>
+</tr>
+<tr>
+<td>TXT记录</td>
+<td>存储域名相关的任意文本信息，用于“域名验证”，“邮件安全验证（SPF&#x2F;DKIM&#x2F;DMARC）”等</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.  IN   TXT   &quot;v=spf1 ip4:1.2.3.4 include:spf.qq.com include:spf.163.com ~all&quot;</code><br/><code>example.com.   IN   TXT   &quot;v=DKIM1; k=rsa; p=MIIBIjA&quot;</code><br/><code>example.com.   IN   TXT   &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc@你的域名.com; fo=1; adkim=s; aspf=s&quot;</code></td>
+</tr>
+<tr>
+<td>SOA记录</td>
+<td>起始授权机构记录，存储域名的核心管理信息，比如“主DNS服务器”，“管理员邮箱”，“刷新时间”等</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td>SOA示例见下</td>
+</tr>
+</tbody></table>
+<hr>
+<p><strong>针对PTR记录设计分层结构</strong>：</p>
+<ul>
+<li>IPv4地址，将IPv4地址四段反转，追加<code>.in-addr.arpa</code>，比如<code>192.168.1.100 -&gt; 反转 -&gt; 100.1.168.192 -&gt; 追加 -&gt; 100.1.168.192.in-addr.arpa</code></li>
+<li>IPv6地址，展开IPv6地址为32位十六进制，去掉<code>::</code>补<code>0</code>，每一位单独反转，用<code>.</code>分隔，追加<code>.ip6.arpa</code>，比如<code>2001:db8::1 -&gt; 展开 -&gt; 20010db8000000000000000000000001 -&gt; 反转每一位 -&gt; 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2 -&gt; 追加 -&gt; 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa</code></li>
+</ul>
+<hr>
+<p><strong>SOA示例</strong>：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">; 管理员邮箱admin@example.com须写为admin.example.com</span><br><span class="line"></span><br><span class="line">example.com.  IN  SOA  ns1.example.com.  admin.example.com. (</span><br><span class="line">    2026021201  ; 序列号 (SERIAL)</span><br><span class="line">    7200        ; 刷新时间 (REFRESH, 2小时)</span><br><span class="line">    3600        ; 重试时间 (RETRY, 1小时)</span><br><span class="line">    1209600     ; 过期时间 (EXPIRE, 14天)</span><br><span class="line">    3600        ; 不存在记录负生存时间 (NXDOMAIN TTL, 1小时)</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
 
-<p>备注：<br>“Exim4”这个邮件MTA可作为SMTP Server</p>
+<h2 id="二、非常见资源记录"><a href="#二、非常见资源记录" class="headerlink" title="二、非常见资源记录"></a><strong>二、非常见资源记录</strong></h2><p>非常见资源记录，主要用于特殊网络场景、协议扩展或域名管理。</p>
+<p>以下是一些非常见资源记录。</p>
+<table>
+<thead>
+<tr>
+<th>资源记录类型</th>
+<th>核心作用</th>
+<th>组织形式是否适配分层结构</th>
+<th>与其他资源记录的关系</th>
+<th>示例（ZONE文件格式）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DNAME记录</td>
+<td>域名别名的“泛解析”，将一个子域名及其所有下级域名映射到另一个域名<br/>区别于CNAME：CNAME仅映射单个域名，DNAME支持“层级化域名批量映射”</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>api.example.com.   IN   DNAME   api.service.com.</code></td>
+</tr>
+<tr>
+<td>HINFO记录</td>
+<td>存储主机的硬件和操作系统信息</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>host1.example.com.   IN   HINFO   &quot;Intel x86_64&quot;   &quot;Linux 6.5.0&quot;</code></td>
+</tr>
+<tr>
+<td>SSHFP记录</td>
+<td>存储SSH服务器的公钥指纹，避免SSH登录时的“主机密钥未知”警告，提升安全性，但需客户端和服务器同时支持，普及率较低</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>server.example.com.   IN   SSHFP   1 2 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff</code></td>
+</tr>
+<tr>
+<td>IPSECKEY记录</td>
+<td>存储IPsec协议的密钥信息，用于IPsec隧道的密钥分发，需配合VPN设备配置，普通用户无需接触</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>host.example.com.  IN  IPSECKEY  10 0 2 .  AQABAAEAA...</code></td>
+</tr>
+<tr>
+<td>NSEC记录</td>
+<td>权威证明某域名<strong>不存在</strong>对应的资源记录，用于DNSSEC安全扩展</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.   IN   NSEC   www.example.com. A NS SOA MX TXT RRSIG NSEC</code></td>
+</tr>
+<tr>
+<td>NSEC3记录</td>
+<td>NSEC的升级版，通过哈希算法隐藏域名存在性，提升隐私性</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>1234567890ABCDEF.example.com.   IN   NSEC3  1 0 10 414243 9876543210FEDCBA A NS SOA MX TXT RRSIG NSEC3</code></td>
+</tr>
+<tr>
+<td>DNSKEY记录</td>
+<td>存储DNS区域的ZSK&#x2F;KSK公钥，为DNSSEC验签提供公钥基础，支撑双层签名体系</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.  IN  DNSKEY  256 3 8 AwEAA...</code></td>
+</tr>
+<tr>
+<td>DS记录</td>
+<td>存储KSK公钥的哈希摘要（含算法 + 摘要值），提交给上级域名服务器，构建DNSSEC信任链</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.  IN  DS  12345 8 2 4B1F9B5DCED890ABCDEF1234567890FEDCBA987</code></td>
+</tr>
+<tr>
+<td>RRSIG记录</td>
+<td>对DNS记录（如A记录、CNAME记录、DNSKEY记录等）进行数字签名，证明记录未被篡改</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.   IN   RRSIG  A     8  2  3600  20260301 20260215 12345 example.com. ...签名...</code></td>
+</tr>
+<tr>
+<td>ZONEMD记录</td>
+<td>对整个DNS区域的所有记录计算哈希值，验证区域数据的完整性，防止区域传输&#x2F;同步时篡改</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>example.com.   IN   ZONEMD   1  1  2026021101  abcdef123456...</code></td>
+</tr>
+<tr>
+<td>SRV记录</td>
+<td>指定特定服务的服务器地址、端口和优先级，用于企业内网服务发现</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>_minecraft._tcp.example.com.   IN   SRV   0 5 25565 mc.example.com.</code></td>
+</tr>
+<tr>
+<td>CAA记录</td>
+<td>指定允许为域名颁发SSL证书的机构，提升域名证书安全性，防止恶意机构颁发证书</td>
+<td>索引项为域名天然适配</td>
+<td>&#x2F;</td>
+<td><code>@   IN   CAA   0   issuewild   &quot;letsencrypt.org&quot;</code></td>
+</tr>
+</tbody></table>
 ]]></content>
       <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
+        <category>网络原理</category>
       </categories>
   </entry>
   <entry>
@@ -2736,193 +2913,16 @@
       </categories>
   </entry>
   <entry>
-    <title>DNS资源记录</title>
-    <url>/blog/2026/03/04/DNS%E8%B5%84%E6%BA%90%E8%AE%B0%E5%BD%95/</url>
-    <content><![CDATA[<p>DNS资源记录（Resource Record，RR）是DNS系统的核心，DNS Zone文件，DNS网络协议和DNS系统架构皆围绕其进行。</p>
-<p>介绍DNS资源记录，核心在于3个点：</p>
-<ul>
-<li>本身核心作用</li>
-<li>组织形式是否适配分层结构</li>
-<li>与其他资源记录的关系</li>
-</ul>
-<p>本文分“常见资源记录”和“非常见资源记录”两部分进行介绍。</p>
-<h2 id="一、常见资源记录"><a href="#一、常见资源记录" class="headerlink" title="一、常见资源记录"></a><strong>一、常见资源记录</strong></h2><table>
-<thead>
-<tr>
-<th>资源记录类型</th>
-<th>核心作用</th>
-<th>组织形式是否适配分层结构</th>
-<th>与其他资源记录的关系</th>
-<th>示例（ZONE文件格式）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>A记录</td>
-<td>将域名映射到IPv4地址</td>
-<td>索引项为域名天然适配</td>
-<td>同一域名不能同时存在A记录和CNAME记录，否则会导致解析冲突</td>
-<td><code>example.com.   IN   A   1.2.3.4</code></td>
-</tr>
-<tr>
-<td>AAAA记录</td>
-<td>将域名映射到IPv6地址</td>
-<td>索引项为域名天然适配</td>
-<td>同一域名不能同时存在AAAA记录和CNAME记录，否则会导致解析冲突</td>
-<td><code>example.com.   IN   AAAA   2001:db8::1</code></td>
-</tr>
-<tr>
-<td>CNAME记录</td>
-<td>为域名设置别名</td>
-<td>索引项为域名天然适配</td>
-<td>同一域名不能同时存在A&#x2F;AAAA记录和CNAME记录，否则会导致解析冲突</td>
-<td><code>www.example.com.   IN   CNAME   example.com.</code></td>
-</tr>
-<tr>
-<td>PTR记录</td>
-<td>将IP地址映射到域名</td>
-<td>索引项为IP不天然适配，须设计分层结构，见下</td>
-<td>&#x2F;</td>
-<td><code>4.3.2.1.in-addr.arpa.   IN   PTR   host.example.com.</code></td>
-</tr>
-<tr>
-<td>NS记录</td>
-<td>指定域名的权威DNS服务器</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.   IN   NS   ns1.example.com.</code></td>
-</tr>
-<tr>
-<td>MX记录</td>
-<td>指定域名的邮件服务器及对应优先级等</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.  IN  MX  10  mail.example.com.</code></td>
-</tr>
-<tr>
-<td>TXT记录</td>
-<td>存储域名相关的任意文本信息，用于“域名验证”，“邮件安全验证（SPF&#x2F;DKIM&#x2F;DMARC）”等</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.  IN   TXT   &quot;v=spf1 ip4:1.2.3.4 include:spf.qq.com include:spf.163.com ~all&quot;</code><br/><code>example.com.   IN   TXT   &quot;v=DKIM1; k=rsa; p=MIIBIjA&quot;</code><br/><code>example.com.   IN   TXT   &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc@你的域名.com; fo=1; adkim=s; aspf=s&quot;</code></td>
-</tr>
-<tr>
-<td>SOA记录</td>
-<td>起始授权机构记录，存储域名的核心管理信息，比如“主DNS服务器”，“管理员邮箱”，“刷新时间”等</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td>SOA示例见下</td>
-</tr>
-</tbody></table>
-<hr>
-<p><strong>针对PTR记录设计分层结构</strong>：</p>
-<ul>
-<li>IPv4地址，将IPv4地址四段反转，追加<code>.in-addr.arpa</code>，比如<code>192.168.1.100 -&gt; 反转 -&gt; 100.1.168.192 -&gt; 追加 -&gt; 100.1.168.192.in-addr.arpa</code></li>
-<li>IPv6地址，展开IPv6地址为32位十六进制，去掉<code>::</code>补<code>0</code>，每一位单独反转，用<code>.</code>分隔，追加<code>.ip6.arpa</code>，比如<code>2001:db8::1 -&gt; 展开 -&gt; 20010db8000000000000000000000001 -&gt; 反转每一位 -&gt; 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2 -&gt; 追加 -&gt; 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa</code></li>
-</ul>
-<hr>
-<p><strong>SOA示例</strong>：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">; 管理员邮箱admin@example.com须写为admin.example.com</span><br><span class="line"></span><br><span class="line">example.com.  IN  SOA  ns1.example.com.  admin.example.com. (</span><br><span class="line">    2026021201  ; 序列号 (SERIAL)</span><br><span class="line">    7200        ; 刷新时间 (REFRESH, 2小时)</span><br><span class="line">    3600        ; 重试时间 (RETRY, 1小时)</span><br><span class="line">    1209600     ; 过期时间 (EXPIRE, 14天)</span><br><span class="line">    3600        ; 不存在记录负生存时间 (NXDOMAIN TTL, 1小时)</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+    <title>Debian开启邮件MTA</title>
+    <url>/blog/2019/01/17/Debian%E5%BC%80%E5%90%AF%E9%82%AE%E4%BB%B6MTA/</url>
+    <content><![CDATA[<p>Debian上默认安装的邮件MTA是“Exim4”，开启“Exim4”的命令如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo /etc/init.d/exim4 start</span><br></pre></td></tr></table></figure>
 
-<h2 id="二、非常见资源记录"><a href="#二、非常见资源记录" class="headerlink" title="二、非常见资源记录"></a><strong>二、非常见资源记录</strong></h2><p>非常见资源记录，主要用于特殊网络场景、协议扩展或域名管理。</p>
-<p>以下是一些非常见资源记录。</p>
-<table>
-<thead>
-<tr>
-<th>资源记录类型</th>
-<th>核心作用</th>
-<th>组织形式是否适配分层结构</th>
-<th>与其他资源记录的关系</th>
-<th>示例（ZONE文件格式）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>DNAME记录</td>
-<td>域名别名的“泛解析”，将一个子域名及其所有下级域名映射到另一个域名<br/>区别于CNAME：CNAME仅映射单个域名，DNAME支持“层级化域名批量映射”</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>api.example.com.   IN   DNAME   api.service.com.</code></td>
-</tr>
-<tr>
-<td>HINFO记录</td>
-<td>存储主机的硬件和操作系统信息</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>host1.example.com.   IN   HINFO   &quot;Intel x86_64&quot;   &quot;Linux 6.5.0&quot;</code></td>
-</tr>
-<tr>
-<td>SSHFP记录</td>
-<td>存储SSH服务器的公钥指纹，避免SSH登录时的“主机密钥未知”警告，提升安全性，但需客户端和服务器同时支持，普及率较低</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>server.example.com.   IN   SSHFP   1 2 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff</code></td>
-</tr>
-<tr>
-<td>IPSECKEY记录</td>
-<td>存储IPsec协议的密钥信息，用于IPsec隧道的密钥分发，需配合VPN设备配置，普通用户无需接触</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>host.example.com.  IN  IPSECKEY  10 0 2 .  AQABAAEAA...</code></td>
-</tr>
-<tr>
-<td>NSEC记录</td>
-<td>权威证明某域名<strong>不存在</strong>对应的资源记录，用于DNSSEC安全扩展</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.   IN   NSEC   www.example.com. A NS SOA MX TXT RRSIG NSEC</code></td>
-</tr>
-<tr>
-<td>NSEC3记录</td>
-<td>NSEC的升级版，通过哈希算法隐藏域名存在性，提升隐私性</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>1234567890ABCDEF.example.com.   IN   NSEC3  1 0 10 414243 9876543210FEDCBA A NS SOA MX TXT RRSIG NSEC3</code></td>
-</tr>
-<tr>
-<td>DNSKEY记录</td>
-<td>存储DNS区域的ZSK&#x2F;KSK公钥，为DNSSEC验签提供公钥基础，支撑双层签名体系</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.  IN  DNSKEY  256 3 8 AwEAA...</code></td>
-</tr>
-<tr>
-<td>DS记录</td>
-<td>存储KSK公钥的哈希摘要（含算法 + 摘要值），提交给上级域名服务器，构建DNSSEC信任链</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.  IN  DS  12345 8 2 4B1F9B5DCED890ABCDEF1234567890FEDCBA987</code></td>
-</tr>
-<tr>
-<td>RRSIG记录</td>
-<td>对DNS记录（如A记录、CNAME记录、DNSKEY记录等）进行数字签名，证明记录未被篡改</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.   IN   RRSIG  A     8  2  3600  20260301 20260215 12345 example.com. ...签名...</code></td>
-</tr>
-<tr>
-<td>ZONEMD记录</td>
-<td>对整个DNS区域的所有记录计算哈希值，验证区域数据的完整性，防止区域传输&#x2F;同步时篡改</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>example.com.   IN   ZONEMD   1  1  2026021101  abcdef123456...</code></td>
-</tr>
-<tr>
-<td>SRV记录</td>
-<td>指定特定服务的服务器地址、端口和优先级，用于企业内网服务发现</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>_minecraft._tcp.example.com.   IN   SRV   0 5 25565 mc.example.com.</code></td>
-</tr>
-<tr>
-<td>CAA记录</td>
-<td>指定允许为域名颁发SSL证书的机构，提升域名证书安全性，防止恶意机构颁发证书</td>
-<td>索引项为域名天然适配</td>
-<td>&#x2F;</td>
-<td><code>@   IN   CAA   0   issuewild   &quot;letsencrypt.org&quot;</code></td>
-</tr>
-</tbody></table>
+<p>备注：<br>“Exim4”这个邮件MTA可作为SMTP Server</p>
 ]]></content>
       <categories>
-        <category>网络原理</category>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
       </categories>
   </entry>
   <entry>
@@ -2966,25 +2966,6 @@
       <categories>
         <category>计算机操作系统</category>
         <category>Linux</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>GFW原理</title>
-    <url>/blog/2024/02/06/GFW%E5%8E%9F%E7%90%86/</url>
-    <content><![CDATA[<h2 id="一、防火墙原理"><a href="#一、防火墙原理" class="headerlink" title="一、防火墙原理"></a><strong>一、防火墙原理</strong></h2><p>防火墙屏蔽主要有以下这3种形式：</p>
-<ol>
-<li>DNS污染，进行域名解析的时候，它返回给你错误的IP</li>
-<li>封杀IP地址</li>
-<li>关键词过滤</li>
-</ol>
-<h2 id="二、穿越防火墙原理"><a href="#二、穿越防火墙原理" class="headerlink" title="二、穿越防火墙原理"></a><strong>二、穿越防火墙原理</strong></h2><p>针对以上屏蔽方式，解决方案分别如下：</p>
-<ol>
-<li>针对1，我们可以通过Hosts文件，在本地进行域名解析</li>
-<li>针对2和3，只能通过加密代理等方式进行，比如使用GoAgent（Google服务器作为代理服务器），VPN，ShadowSocks，Skype等程序和机制</li>
-</ol>
-]]></content>
-      <categories>
-        <category>网络原理</category>
       </categories>
   </entry>
   <entry>
@@ -3193,6 +3174,25 @@
         <category>语言</category>
         <category>Java</category>
         <category>Java并发</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>GFW原理</title>
+    <url>/blog/2024/02/06/GFW%E5%8E%9F%E7%90%86/</url>
+    <content><![CDATA[<h2 id="一、防火墙原理"><a href="#一、防火墙原理" class="headerlink" title="一、防火墙原理"></a><strong>一、防火墙原理</strong></h2><p>防火墙屏蔽主要有以下这3种形式：</p>
+<ol>
+<li>DNS污染，进行域名解析的时候，它返回给你错误的IP</li>
+<li>封杀IP地址</li>
+<li>关键词过滤</li>
+</ol>
+<h2 id="二、穿越防火墙原理"><a href="#二、穿越防火墙原理" class="headerlink" title="二、穿越防火墙原理"></a><strong>二、穿越防火墙原理</strong></h2><p>针对以上屏蔽方式，解决方案分别如下：</p>
+<ol>
+<li>针对1，我们可以通过Hosts文件，在本地进行域名解析</li>
+<li>针对2和3，只能通过加密代理等方式进行，比如使用GoAgent（Google服务器作为代理服务器），VPN，ShadowSocks，Skype等程序和机制</li>
+</ol>
+]]></content>
+      <categories>
+        <category>网络原理</category>
       </categories>
   </entry>
   <entry>
@@ -4119,9 +4119,9 @@
 <p>执行<code>git log --graph --topo-order --decorate --oneline --all</code>命令，查看此时的提交节点拓扑图，结果如下：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">*   5ba2e1a (HEAD, master) Merge branch &#x27;dev&#x27;</span><br><span class="line">|\  </span><br><span class="line">| * 6252efa 4.txt</span><br><span class="line">* | 5c28268 3.txt</span><br><span class="line">|/  </span><br><span class="line">* 7a9965c alter again</span><br><span class="line">* d0c01f4 add again</span><br><span class="line">* 5fb58d0 delete</span><br><span class="line">* ba32a2c rename</span><br><span class="line">* 4c4c21a alter</span><br><span class="line">* 46400e7 add</span><br></pre></td></tr></table></figure>
 <h2 id="六、进阶——远程仓库"><a href="#六、进阶——远程仓库" class="headerlink" title="六、进阶——远程仓库"></a><strong>六、进阶——远程仓库</strong></h2><h3 id="6-1、说明"><a href="#6-1、说明" class="headerlink" title="6.1、说明"></a><strong>6.1、说明</strong></h3><p>远程仓库的作用：既可作为本地仓库的远程备份，又可作为多人协作的中间联络者。接下来以流行的Github上的远程仓库为例进行介绍。</p>
-<h3 id="6-2、实战"><a href="#6-2、实战" class="headerlink" title="6.2、实战"></a><strong>6.2、实战</strong></h3><h4 id="6-2-1、关联本地仓库和远程仓库"><a href="#6-2-1、关联本地仓库和远程仓库" class="headerlink" title="6.2.1、关联本地仓库和远程仓库"></a><strong>6.2.1、关联本地仓库和远程仓库</strong></h4><p><strong>1、命令和说明</strong><br>如果通过执行<code>git clone 远程仓库地址</code>命令方式，克隆远程仓库而创建得到本地仓库，那么该本地仓库已自动与远程仓库建立关联；如果通过在目录下执行<code>git init</code>命令而初始化创建得到本地仓库，那么后续可执行<code>git remote add SHORT_NAME 远程仓库地址（SHORT_NAME表示远程仓库别名，便于后续引用该远程仓库，默认的别名为origin）</code>命令建立该本地仓库与远程仓库的关联。<br><strong>2、实战</strong><br>在Github上新建一个远程仓库（假设远程仓库地址为“<a href="mailto:&#x67;&#105;&#x74;&#x40;&#x67;&#x69;&#116;&#x68;&#117;&#x62;&#x2e;&#x63;&#x6f;&#109;">git@github.com</a>:dslztx&#x2F;learngit.git”），Git本地仓库使用已存在的“dslztx”本地仓库，将两者进行关联的命令为<code>git remote add origin git@github.com:dslztx/learngit.git</code>。</p>
-<h4 id="6-2-2、推送到远程仓库"><a href="#6-2-2、推送到远程仓库" class="headerlink" title="6.2.2、推送到远程仓库"></a><strong>6.2.2、推送到远程仓库</strong></h4><p><strong>1、命令和说明</strong><br><code>git push origin master</code>：将本地仓库的master分支的内容推送到远程仓库的master分支，如果有冲突，先解决冲突，再推送。<br><strong>2、实战</strong><br>在dslztx本地仓库下执行<code>git push origin master</code>命令，可发现“<a href="mailto:&#103;&#x69;&#x74;&#x40;&#103;&#105;&#x74;&#104;&#x75;&#x62;&#x2e;&#x63;&#111;&#109;">git@github.com</a>:dslztx&#x2F;learngit.git”指代的远程仓库下有了一个master分支，且该分支的内容与本地仓库的master分支内容一致。</p>
-<h4 id="6-2-3、从远程仓库拉取"><a href="#6-2-3、从远程仓库拉取" class="headerlink" title="6.2.3、从远程仓库拉取"></a><strong>6.2.3、从远程仓库拉取</strong></h4><p><strong>1、命令和说明</strong><br><code>git pull origin master</code>：从远程仓库的master分支拉取内容到本地仓库的master分支。<br><strong>2、实战</strong><br>在dslztx本地仓库下执行<code>git pull origin master</code>命令，可发现本地仓库master分支的内容与“<a href="mailto:&#x67;&#x69;&#x74;&#x40;&#x67;&#x69;&#x74;&#104;&#x75;&#x62;&#46;&#99;&#111;&#109;">git@github.com</a>:dslztx&#x2F;learngit.git”所指代远程仓库下master分支内容一致。</p>
+<h3 id="6-2、实战"><a href="#6-2、实战" class="headerlink" title="6.2、实战"></a><strong>6.2、实战</strong></h3><h4 id="6-2-1、关联本地仓库和远程仓库"><a href="#6-2-1、关联本地仓库和远程仓库" class="headerlink" title="6.2.1、关联本地仓库和远程仓库"></a><strong>6.2.1、关联本地仓库和远程仓库</strong></h4><p><strong>1、命令和说明</strong><br>如果通过执行<code>git clone 远程仓库地址</code>命令方式，克隆远程仓库而创建得到本地仓库，那么该本地仓库已自动与远程仓库建立关联；如果通过在目录下执行<code>git init</code>命令而初始化创建得到本地仓库，那么后续可执行<code>git remote add SHORT_NAME 远程仓库地址（SHORT_NAME表示远程仓库别名，便于后续引用该远程仓库，默认的别名为origin）</code>命令建立该本地仓库与远程仓库的关联。<br><strong>2、实战</strong><br>在Github上新建一个远程仓库（假设远程仓库地址为“<a href="mailto:&#x67;&#105;&#116;&#64;&#x67;&#105;&#x74;&#104;&#117;&#x62;&#46;&#x63;&#x6f;&#x6d;">git@github.com</a>:dslztx&#x2F;learngit.git”），Git本地仓库使用已存在的“dslztx”本地仓库，将两者进行关联的命令为<code>git remote add origin git@github.com:dslztx/learngit.git</code>。</p>
+<h4 id="6-2-2、推送到远程仓库"><a href="#6-2-2、推送到远程仓库" class="headerlink" title="6.2.2、推送到远程仓库"></a><strong>6.2.2、推送到远程仓库</strong></h4><p><strong>1、命令和说明</strong><br><code>git push origin master</code>：将本地仓库的master分支的内容推送到远程仓库的master分支，如果有冲突，先解决冲突，再推送。<br><strong>2、实战</strong><br>在dslztx本地仓库下执行<code>git push origin master</code>命令，可发现“<a href="mailto:&#x67;&#x69;&#x74;&#64;&#x67;&#105;&#116;&#x68;&#117;&#x62;&#46;&#99;&#x6f;&#109;">git@github.com</a>:dslztx&#x2F;learngit.git”指代的远程仓库下有了一个master分支，且该分支的内容与本地仓库的master分支内容一致。</p>
+<h4 id="6-2-3、从远程仓库拉取"><a href="#6-2-3、从远程仓库拉取" class="headerlink" title="6.2.3、从远程仓库拉取"></a><strong>6.2.3、从远程仓库拉取</strong></h4><p><strong>1、命令和说明</strong><br><code>git pull origin master</code>：从远程仓库的master分支拉取内容到本地仓库的master分支。<br><strong>2、实战</strong><br>在dslztx本地仓库下执行<code>git pull origin master</code>命令，可发现本地仓库master分支的内容与“<a href="mailto:&#103;&#x69;&#116;&#64;&#x67;&#105;&#116;&#x68;&#117;&#98;&#46;&#x63;&#111;&#x6d;">git@github.com</a>:dslztx&#x2F;learngit.git”所指代远程仓库下master分支内容一致。</p>
 <h2 id="七、进阶——标签管理"><a href="#七、进阶——标签管理" class="headerlink" title="七、进阶——标签管理"></a><strong>七、进阶——标签管理</strong></h2><h3 id="7-1、说明"><a href="#7-1、说明" class="headerlink" title="7.1、说明"></a><strong>7.1、说明</strong></h3><p>标签的作用：作为提交节点的别名，相较于提交节点ID，更加便于记忆和使用。</p>
 <h3 id="7-2、实战"><a href="#7-2、实战" class="headerlink" title="7.2、实战"></a><strong>7.2、实战</strong></h3><h4 id="7-2-1、查看标签"><a href="#7-2-1、查看标签" class="headerlink" title="7.2.1、查看标签"></a><strong>7.2.1、查看标签</strong></h4><p><strong>1、命令和说明</strong><br><code>git tag</code>：查看所有标签，标签默认按照标签名称的字典序进行排序。<br><strong>2、实战</strong><br>参见下面小节。</p>
 <h4 id="7-2-2、查看标签对应版本信息"><a href="#7-2-2、查看标签对应版本信息" class="headerlink" title="7.2.2、查看标签对应版本信息"></a><strong>7.2.2、查看标签对应版本信息</strong></h4><p><strong>1、命令和说明</strong><br><code>git show TAG_NAME</code>：查看指定标签对应的版本的信息。<br><strong>2、实战</strong><br>参见下面小节。</p>
@@ -5650,35 +5650,6 @@
       </categories>
   </entry>
   <entry>
-    <title>Hexo内支持“internal links”的语法</title>
-    <url>/blog/2016/06/26/Hexo%E5%86%85%E6%94%AF%E6%8C%81%E2%80%9Cinternal-links%E2%80%9D%E7%9A%84%E8%AF%AD%E6%B3%95/</url>
-    <content><![CDATA[<h2 id="一、问题背景"><a href="#一、问题背景" class="headerlink" title="一、问题背景"></a><strong>一、问题背景</strong></h2><p>站点内文章引用相同站点内其他资源时如果采用站点域名地址形式的话，下次迁移站点域名时，会造成很大成本。<br>为了应对以上情形，有两种思路：</p>
-<ol>
-<li>购买一个域名，长期持有，使得不必要迁移域名</li>
-<li>引用相同站点内其他资源时采用站点内地址形式</li>
-</ol>
-<p>接下来讨论第二种思路的实现。</p>
-<h2 id="二、引用相同站点内其他资源时采用站点内地址形式"><a href="#二、引用相同站点内其他资源时采用站点内地址形式" class="headerlink" title="二、引用相同站点内其他资源时采用站点内地址形式"></a><strong>二、引用相同站点内其他资源时采用站点内地址形式</strong></h2><p>使用Markdown语言语法引用站点内其他资源有两种形式：1）站点域名地址；2）站点内地址。<br>不过，经过Hexo转换引擎转换后，最终得到的站点内资源会被置于一定层次结构目录下，该种情形下使用Markdown语言语法的“站点内地址”形式，会比较繁琐。<br>经过Hexo转换引擎转换后，最终站点内资源的存放路径例子如：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">2016/06/25/使用Github Pages搭建个人博客/index.html</span><br></pre></td></tr></table></figure>
-
-<p>因此，使用Hexo转换引擎原生支持的“Hexo自带语法”才是最完美的解决方案，幸运的是，自3.0版本开始，Hexo提供满足上述要求的语法。具体语法定义如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&#123;% post_path hello-world %&#125;</span><br><span class="line">// /2015/01/16/hello-world/</span><br><span class="line">&#123;% post_link hello-world %&#125;</span><br><span class="line">// &lt;a href=&quot;/2015/01/16/hello-world/&quot;&gt;Hello World&lt;/a&gt;</span><br><span class="line">&#123;% post_link hello-world Custom Title %&#125;</span><br><span class="line">// &lt;a href=&quot;/2015/01/16/hello-world/&quot;&gt;Custom Title&lt;/a&gt;</span><br><span class="line"></span><br><span class="line">&#123;% asset_path example.jpg %&#125;</span><br><span class="line">// /2015/01/16/hello-world/example.jpg</span><br><span class="line">&#123;% asset_link example.jpg %&#125;</span><br><span class="line">// &lt;a href=&quot;/2015/01/16/hello-world/example.jpg&quot;&gt;example.jpg&lt;/a&gt;</span><br><span class="line">&#123;% asset_link example.jpg Example %&#125;</span><br><span class="line">// &lt;a href=&quot;/2015/01/16/hello-world/example.jpg&quot;&gt;Example&lt;/a&gt;</span><br><span class="line">&#123;% asset_img example.jpg %&#125;</span><br><span class="line">// &lt;img src=&quot;/2015/01/16/hello-world/example.jpg&quot;&gt;</span><br></pre></td></tr></table></figure>
-
-<br/>
-参考文献：
-[1]https://github.com/hexojs/hexo/wiki/Breaking-Changes-in-Hexo-3.0
-]]></content>
-      <categories>
-        <category>杂七杂八</category>
-        <category>搭建个人博客</category>
-      </categories>
-      <tags>
-        <tag>Hexo</tag>
-        <tag>语法</tag>
-        <tag>Internal Links</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>HashMap和ConcurrentHashMap</title>
     <url>/blog/2021/11/30/HashMap%E5%92%8CConcurrentHashMap/</url>
     <content><![CDATA[<p>本文介绍JDK 1.8下的HashMap和ConcurrentHashMap实现。</p>
@@ -5908,6 +5879,35 @@
         <category>Java</category>
         <category>容器</category>
       </categories>
+  </entry>
+  <entry>
+    <title>Hexo内支持“internal links”的语法</title>
+    <url>/blog/2016/06/26/Hexo%E5%86%85%E6%94%AF%E6%8C%81%E2%80%9Cinternal-links%E2%80%9D%E7%9A%84%E8%AF%AD%E6%B3%95/</url>
+    <content><![CDATA[<h2 id="一、问题背景"><a href="#一、问题背景" class="headerlink" title="一、问题背景"></a><strong>一、问题背景</strong></h2><p>站点内文章引用相同站点内其他资源时如果采用站点域名地址形式的话，下次迁移站点域名时，会造成很大成本。<br>为了应对以上情形，有两种思路：</p>
+<ol>
+<li>购买一个域名，长期持有，使得不必要迁移域名</li>
+<li>引用相同站点内其他资源时采用站点内地址形式</li>
+</ol>
+<p>接下来讨论第二种思路的实现。</p>
+<h2 id="二、引用相同站点内其他资源时采用站点内地址形式"><a href="#二、引用相同站点内其他资源时采用站点内地址形式" class="headerlink" title="二、引用相同站点内其他资源时采用站点内地址形式"></a><strong>二、引用相同站点内其他资源时采用站点内地址形式</strong></h2><p>使用Markdown语言语法引用站点内其他资源有两种形式：1）站点域名地址；2）站点内地址。<br>不过，经过Hexo转换引擎转换后，最终得到的站点内资源会被置于一定层次结构目录下，该种情形下使用Markdown语言语法的“站点内地址”形式，会比较繁琐。<br>经过Hexo转换引擎转换后，最终站点内资源的存放路径例子如：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">2016/06/25/使用Github Pages搭建个人博客/index.html</span><br></pre></td></tr></table></figure>
+
+<p>因此，使用Hexo转换引擎原生支持的“Hexo自带语法”才是最完美的解决方案，幸运的是，自3.0版本开始，Hexo提供满足上述要求的语法。具体语法定义如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&#123;% post_path hello-world %&#125;</span><br><span class="line">// /2015/01/16/hello-world/</span><br><span class="line">&#123;% post_link hello-world %&#125;</span><br><span class="line">// &lt;a href=&quot;/2015/01/16/hello-world/&quot;&gt;Hello World&lt;/a&gt;</span><br><span class="line">&#123;% post_link hello-world Custom Title %&#125;</span><br><span class="line">// &lt;a href=&quot;/2015/01/16/hello-world/&quot;&gt;Custom Title&lt;/a&gt;</span><br><span class="line"></span><br><span class="line">&#123;% asset_path example.jpg %&#125;</span><br><span class="line">// /2015/01/16/hello-world/example.jpg</span><br><span class="line">&#123;% asset_link example.jpg %&#125;</span><br><span class="line">// &lt;a href=&quot;/2015/01/16/hello-world/example.jpg&quot;&gt;example.jpg&lt;/a&gt;</span><br><span class="line">&#123;% asset_link example.jpg Example %&#125;</span><br><span class="line">// &lt;a href=&quot;/2015/01/16/hello-world/example.jpg&quot;&gt;Example&lt;/a&gt;</span><br><span class="line">&#123;% asset_img example.jpg %&#125;</span><br><span class="line">// &lt;img src=&quot;/2015/01/16/hello-world/example.jpg&quot;&gt;</span><br></pre></td></tr></table></figure>
+
+<br/>
+参考文献：
+[1]https://github.com/hexojs/hexo/wiki/Breaking-Changes-in-Hexo-3.0
+]]></content>
+      <categories>
+        <category>杂七杂八</category>
+        <category>搭建个人博客</category>
+      </categories>
+      <tags>
+        <tag>Hexo</tag>
+        <tag>语法</tag>
+        <tag>Internal Links</tag>
+      </tags>
   </entry>
   <entry>
     <title>IPsec协议套装之AH和ESP协议</title>
@@ -7880,146 +7880,6 @@ text-align: center
       </tags>
   </entry>
   <entry>
-    <title>JMM</title>
-    <url>/blog/2020/07/24/JMM/</url>
-    <content><![CDATA[<h2 id="一、内存模型"><a href="#一、内存模型" class="headerlink" title="一、内存模型"></a><strong>一、内存模型</strong></h2><h3 id="1-1、含义"><a href="#1-1、含义" class="headerlink" title="1.1、含义"></a><strong>1.1、含义</strong></h3><p>内存模型描述的是“对于一个变量A，线程t1能够读取到线程t2对该变量的写入”的条件，即关于内存可见性（这里和后续如无特别说明，都指代“广义内存可见性”）的条件。比如“线程t1对一个volatile变量的写入，线程t2能否读取到”，“线程t1将一个final变量传递给线程t2，在t2中该变量对应的实例是否真的已经构造完成，而不存在由于重排序导致的构造未完成情形”。</p>
-<p>有4点需要注意：</p>
-<ul>
-<li>线程t1和t2可以是同一个线程</li>
-<li>在有些场景中，不是“线程”，而是“协程” </li>
-<li>有不同层级的内存模型，比如“处理器层级的内存模型”，“语言层级的内存模型”</li>
-<li><font color='red'>“内存模型”主要围绕<code>可见性问题（“可见性问题”和“有序性问题”等价）</code>，这是主要矛盾，其中所涉及到的“原子性问题”是次要矛盾，因此，JMM内容归属于“可见性与有序性”分类</font></li>
-</ul>
-<h3 id="1-2、理论参考模型——顺序一致性内存模型"><a href="#1-2、理论参考模型——顺序一致性内存模型" class="headerlink" title="1.2、理论参考模型——顺序一致性内存模型"></a><strong>1.2、理论参考模型——顺序一致性内存模型</strong></h3><p>顺序一致性内存模型是一个理想化的理论参考模型，它提供极强的内存可见性保证。</p>
-<p>顺序一致性内存模型有两大特性：</p>
-<ol>
-<li>一个线程中的所有操作必须按照程序的顺序来执行</li>
-<li>（不管程序是否同步）所有线程都只能看到一个单一的操作执行顺序。因为，在顺序一致性内存模型中，每个操作都必须原子执行且立刻对所有线程可见</li>
-</ol>
-<h3 id="1-3、实际内存模型"><a href="#1-3、实际内存模型" class="headerlink" title="1.3、实际内存模型"></a><strong>1.3、实际内存模型</strong></h3><p>根据顺序一致性内存模型的描述可知，顺序一致性内存模型与“重排序（这里和后续如无特别说明，都指代‘广义重排序’）”的冲突是显而易见的。<br>比如：</p>
-<ul>
-<li>如果存在引入<code>高速缓存-写缓冲器-失效队列</code>机制导致的狭义可见性问题（属于“广义重排序”的一种），那么顺序一致性内存模型的第2点就不能满足</li>
-<li>如果存在狭义重排序问题，那么顺序一致性内存模型的第1点就不能满足</li>
-</ul>
-<p>而我们知道，当不允许重排序时，执行性能会变得很差。</p>
-<p>因此，总结来说，顺序一致性内存模型具有的优缺点分别如下：</p>
-<ul>
-<li>优点，易编程性好</li>
-<li>缺点，执行性能差</li>
-</ul>
-<br/>
-
-<p>实际内存模型往往通过损失“易编程性”来获得“执行性能的提升”，具体手段就是允许重排序，所允许的重排序类型越多，则“损失的易编程性越大，执行性能提升越多”。</p>
-<p>以下图1给出了几个实际内存模型（包括几个“处理器层级内存模型”和几个“语言层级内存模型”）在“执行性能-易编程性”二维图中的相对位置。</p>
-<p>图1</p>
-<p><img src="https://blog.dslztx.top/imgs/20200724-0-1.png"></p>
-<h4 id="1-3-1、处理器层级实际内存模型"><a href="#1-3-1、处理器层级实际内存模型" class="headerlink" title="1.3.1、处理器层级实际内存模型"></a><strong>1.3.1、处理器层级实际内存模型</strong></h4><p>处理器层级实际内存模型根据所允许的重排序类型分为4种：TSO，PSO，RMO和PowerPC。如表1所示。</p>
-<p>表1</p>
-<table>
-<thead>
-<tr>
-<th>内存模型类别</th>
-<th>Store-Load重排序</th>
-<th>Store-Store重排序</th>
-<th>Load-Load和Load-Store重排序</th>
-<th>可以更早读取到其他处理器的写（也是一种重排序）</th>
-<th>可以更早读取到当前处理器的写（也是一种重排序）</th>
-<th>具体处理器案例</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>TSO</td>
-<td>Y</td>
-<td></td>
-<td></td>
-<td></td>
-<td>Y</td>
-<td>SPARC-TSO，X86</td>
-</tr>
-<tr>
-<td>PSO</td>
-<td>Y</td>
-<td>Y</td>
-<td></td>
-<td></td>
-<td>Y</td>
-<td>SPARC-PSO</td>
-</tr>
-<tr>
-<td>RMO</td>
-<td>Y</td>
-<td>Y</td>
-<td>Y</td>
-<td></td>
-<td>Y</td>
-<td>IA64<sup>[2]</sup></td>
-</tr>
-<tr>
-<td>PowerPC</td>
-<td>Y</td>
-<td>Y</td>
-<td>Y</td>
-<td>Y</td>
-<td>Y</td>
-<td>PowerPC<sup>[3]</sup></td>
-</tr>
-</tbody></table>
-<p><strong>备注：</strong></p>
-<ul>
-<li>SPARC架构见[1]</li>
-<li>两个PowerPC：一个是内存模型类别，一个是具体处理器案例</li>
-</ul>
-<h4 id="1-3-2、语言层级实际内存模型"><a href="#1-3-2、语言层级实际内存模型" class="headerlink" title="1.3.2、语言层级实际内存模型"></a><strong>1.3.2、语言层级实际内存模型</strong></h4><p>比如有：</p>
-<ul>
-<li>C++ 11的内存模型——C++ 11 MM</li>
-<li>Java的内存模型——JMM</li>
-<li>.Net的内存模型——CLR2.0 MM</li>
-<li>Go的内存模型</li>
-<li>Rust的内存模型</li>
-</ul>
-<h2 id="二、JMM"><a href="#二、JMM" class="headerlink" title="二、JMM"></a><strong>二、JMM</strong></h2><p>Java内存模型，英文全称为“Java Memory Model”，简称JMM。</p>
-<p>在谈论JMM的时候，经常会涉及到JSR-133，这两者的关系是：JSR-133是一个定义JMM的规范，它增强改进了旧规范定义的JMM。</p>
-<p>JMM有3大特性：</p>
-<ul>
-<li>单线程程序。单线程程序的执行具有顺序一致性，即“程序的执行结果与该程序在顺序一致性内存模型中的执行结果相同”</li>
-<li>正确同步的多线程程序。正确同步的多线程程序的执行具有顺序一致性，即“程序的执行结果与该程序在顺序一致性内存模型中的执行结果相同”</li>
-<li>未同步&#x2F;未正确同步的多线程程序。JMM为它们提供了最小安全性保障，即“线程执行时读取到的值，要么是之前某个线程写入的值，要么是默认值（0、null、false）”</li>
-</ul>
-<p>为便于程序员编写正确同步的多线程程序，JMM设计了一整套规范，作了基础设施实现（主要使用“内存屏障”消除不需要的“重排序”），向程序员提供交付了“JMM内存抽象模型”，“相关语法关键词”，“happens-before规则”以及其他相关语义确保。</p>
-<h3 id="2-1、JMM内存抽象模型"><a href="#2-1、JMM内存抽象模型" class="headerlink" title="2.1、JMM内存抽象模型"></a><strong>2.1、JMM内存抽象模型</strong></h3><p>JMM向程序员提供一个抽象的内存模型，向下屏蔽千差万别的具体硬件差异，具体如图2所示。</p>
-<p>关于这个抽象内存模型有以下几点说明：</p>
-<ul>
-<li>Java进程的内存主要分为“程序计数器，Java虚拟机栈，本地方法栈，Java堆，方法区，直接内存”，其中对于线程私有内存（程序计数器，Java虚拟机栈，本地方法栈）中的变量不会存在可见性问题，因此示意图中的主内存指代线程共享内存（Java堆，方法区，直接内存），且一般就是指“Java堆”</li>
-<li>在视图中每个线程都有一个私有的本地内存，本地内存中存储了主内存中共享变量的副本。但其实本地内存只是JMM用来便于描述的一个抽象概念，它并不真实存在，而只是“缓存、写缓冲区、寄存器”等机制的代指</li>
-</ul>
-<p>图2</p>
-<p><img src="https://blog.dslztx.top/imgs/20200724-0-2.jpg"></p>
-<h3 id="2-2、相关语法关键词"><a href="#2-2、相关语法关键词" class="headerlink" title="2.2、相关语法关键词"></a><strong>2.2、相关语法关键词</strong></h3><p>相关实现提供的语法关键词有：</p>
-<ul>
-<li>synchronized</li>
-<li>volatile</li>
-<li>final</li>
-<li>…</li>
-</ul>
-<p>需要注意的是，上述关键词的完整语法语义不只来自于JMM，也来自于其他的Java语言语法规范。</p>
-<h3 id="2-3、happens-before规则"><a href="#2-3、happens-before规则" class="headerlink" title="2.3、happens-before规则"></a><strong>2.3、happens-before规则</strong></h3><p>详见<a href="/blog/2019/12/17/happens-before%E8%A7%84%E5%88%99/" title="happens-before规则">《happens-before规则》</a>。</p>
-<h3 id="2-4、其他相关语义确保"><a href="#2-4、其他相关语义确保" class="headerlink" title="2.4、其他相关语义确保"></a><strong>2.4、其他相关语义确保</strong></h3><p>比如：</p>
-<ul>
-<li>JMM不保证对long型和double型变量的简单读和写操作具有原子性；JMM保证对除了long型和double型之外的变量的简单读和写操作具有原子性</li>
-<li>在构造方法中对final实例成员变量A赋值，在构造方法返回之前，被构造对象的实例对象引用不被其他线程所见，在构造方法返回后，通过该实例对象引用读取A，那么对于该<code>读操作</code>来说，“构造方法中对A的赋值确保内存可见，如果A是个引用变量，其指向实例对象P，那么构造方法之前所有对P的操作都确保内存可见”。详见[10]中“final关键词内存可见语义规则”小节</li>
-<li>类的初始化（Class被加载之后，被线程使用之前）是线程安全的，具体是通过加锁实现的[9]</li>
-</ul>
-<br/>
-
-<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="https://zh.wikipedia.org/wiki/SPARC">https://zh.wikipedia.org/wiki/SPARC</a><br>[2]<a href="https://baike.baidu.com/item/ia64">https://baike.baidu.com/item/ia64</a><br>[3]<a href="https://zh.wikipedia.org/wiki/PowerPC">https://zh.wikipedia.org/wiki/PowerPC</a><br>[4]<a href="https://tiancaiamao.gitbooks.io/go-internals/content/zh/10.1.html">https://tiancaiamao.gitbooks.io/go-internals/content/zh/10.1.html</a><br>[5]《Java并发编程的艺术》<br>[6]《JSR-133：Java内存<sup>TM</sup>模型与线程规范》<br>[7]<a href="https://developer.ibm.com/zh/articles/j-jtp03304/">https://developer.ibm.com/zh/articles/j-jtp03304/</a><br>[8]<a href="https://www.cs.umd.edu/~pugh/java/memoryModel/jsr-133-faq.html">https://www.cs.umd.edu/~pugh/java/memoryModel/jsr-133-faq.html</a><br>[9]《Java并发编程的艺术》P72<br>[10]<a href="/blog/2020/07/25/synchronized-volatile-final%E5%85%B3%E9%94%AE%E8%AF%8D/" title="synchronized-volatile-final关键词">《synchronized-volatile-final关键词》</a></p>
-]]></content>
-      <categories>
-        <category>语言</category>
-        <category>Java</category>
-        <category>Java并发</category>
-      </categories>
-  </entry>
-  <entry>
     <title>JDK正则表达式</title>
     <url>/blog/2017/05/26/JDK%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/</url>
     <content><![CDATA[<p>使用的JDK版本为jdk1.7.0_79，它的正则表达式匹配引擎采用的匹配模型见<a href="/blog/2017/06/02/%E4%B8%80%E7%A7%8D%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E5%8C%B9%E9%85%8D%E6%A8%A1%E5%9E%8B/" title="一种正则表达式匹配模型">《一种正则表达式匹配模型》</a>。<br>匹配过程涉及到两个对象：正则表达式（可由所有字符构成，包括打印字符和非打印字符）和目标字符串（可由所有字符构成，包括打印字符和非打印字符）。</p>
@@ -8840,6 +8700,146 @@ text-align: center
 ]]></content>
       <categories>
         <category>语言</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>JMM</title>
+    <url>/blog/2020/07/24/JMM/</url>
+    <content><![CDATA[<h2 id="一、内存模型"><a href="#一、内存模型" class="headerlink" title="一、内存模型"></a><strong>一、内存模型</strong></h2><h3 id="1-1、含义"><a href="#1-1、含义" class="headerlink" title="1.1、含义"></a><strong>1.1、含义</strong></h3><p>内存模型描述的是“对于一个变量A，线程t1能够读取到线程t2对该变量的写入”的条件，即关于内存可见性（这里和后续如无特别说明，都指代“广义内存可见性”）的条件。比如“线程t1对一个volatile变量的写入，线程t2能否读取到”，“线程t1将一个final变量传递给线程t2，在t2中该变量对应的实例是否真的已经构造完成，而不存在由于重排序导致的构造未完成情形”。</p>
+<p>有4点需要注意：</p>
+<ul>
+<li>线程t1和t2可以是同一个线程</li>
+<li>在有些场景中，不是“线程”，而是“协程” </li>
+<li>有不同层级的内存模型，比如“处理器层级的内存模型”，“语言层级的内存模型”</li>
+<li><font color='red'>“内存模型”主要围绕<code>可见性问题（“可见性问题”和“有序性问题”等价）</code>，这是主要矛盾，其中所涉及到的“原子性问题”是次要矛盾，因此，JMM内容归属于“可见性与有序性”分类</font></li>
+</ul>
+<h3 id="1-2、理论参考模型——顺序一致性内存模型"><a href="#1-2、理论参考模型——顺序一致性内存模型" class="headerlink" title="1.2、理论参考模型——顺序一致性内存模型"></a><strong>1.2、理论参考模型——顺序一致性内存模型</strong></h3><p>顺序一致性内存模型是一个理想化的理论参考模型，它提供极强的内存可见性保证。</p>
+<p>顺序一致性内存模型有两大特性：</p>
+<ol>
+<li>一个线程中的所有操作必须按照程序的顺序来执行</li>
+<li>（不管程序是否同步）所有线程都只能看到一个单一的操作执行顺序。因为，在顺序一致性内存模型中，每个操作都必须原子执行且立刻对所有线程可见</li>
+</ol>
+<h3 id="1-3、实际内存模型"><a href="#1-3、实际内存模型" class="headerlink" title="1.3、实际内存模型"></a><strong>1.3、实际内存模型</strong></h3><p>根据顺序一致性内存模型的描述可知，顺序一致性内存模型与“重排序（这里和后续如无特别说明，都指代‘广义重排序’）”的冲突是显而易见的。<br>比如：</p>
+<ul>
+<li>如果存在引入<code>高速缓存-写缓冲器-失效队列</code>机制导致的狭义可见性问题（属于“广义重排序”的一种），那么顺序一致性内存模型的第2点就不能满足</li>
+<li>如果存在狭义重排序问题，那么顺序一致性内存模型的第1点就不能满足</li>
+</ul>
+<p>而我们知道，当不允许重排序时，执行性能会变得很差。</p>
+<p>因此，总结来说，顺序一致性内存模型具有的优缺点分别如下：</p>
+<ul>
+<li>优点，易编程性好</li>
+<li>缺点，执行性能差</li>
+</ul>
+<br/>
+
+<p>实际内存模型往往通过损失“易编程性”来获得“执行性能的提升”，具体手段就是允许重排序，所允许的重排序类型越多，则“损失的易编程性越大，执行性能提升越多”。</p>
+<p>以下图1给出了几个实际内存模型（包括几个“处理器层级内存模型”和几个“语言层级内存模型”）在“执行性能-易编程性”二维图中的相对位置。</p>
+<p>图1</p>
+<p><img src="https://blog.dslztx.top/imgs/20200724-0-1.png"></p>
+<h4 id="1-3-1、处理器层级实际内存模型"><a href="#1-3-1、处理器层级实际内存模型" class="headerlink" title="1.3.1、处理器层级实际内存模型"></a><strong>1.3.1、处理器层级实际内存模型</strong></h4><p>处理器层级实际内存模型根据所允许的重排序类型分为4种：TSO，PSO，RMO和PowerPC。如表1所示。</p>
+<p>表1</p>
+<table>
+<thead>
+<tr>
+<th>内存模型类别</th>
+<th>Store-Load重排序</th>
+<th>Store-Store重排序</th>
+<th>Load-Load和Load-Store重排序</th>
+<th>可以更早读取到其他处理器的写（也是一种重排序）</th>
+<th>可以更早读取到当前处理器的写（也是一种重排序）</th>
+<th>具体处理器案例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TSO</td>
+<td>Y</td>
+<td></td>
+<td></td>
+<td></td>
+<td>Y</td>
+<td>SPARC-TSO，X86</td>
+</tr>
+<tr>
+<td>PSO</td>
+<td>Y</td>
+<td>Y</td>
+<td></td>
+<td></td>
+<td>Y</td>
+<td>SPARC-PSO</td>
+</tr>
+<tr>
+<td>RMO</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td></td>
+<td>Y</td>
+<td>IA64<sup>[2]</sup></td>
+</tr>
+<tr>
+<td>PowerPC</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>PowerPC<sup>[3]</sup></td>
+</tr>
+</tbody></table>
+<p><strong>备注：</strong></p>
+<ul>
+<li>SPARC架构见[1]</li>
+<li>两个PowerPC：一个是内存模型类别，一个是具体处理器案例</li>
+</ul>
+<h4 id="1-3-2、语言层级实际内存模型"><a href="#1-3-2、语言层级实际内存模型" class="headerlink" title="1.3.2、语言层级实际内存模型"></a><strong>1.3.2、语言层级实际内存模型</strong></h4><p>比如有：</p>
+<ul>
+<li>C++ 11的内存模型——C++ 11 MM</li>
+<li>Java的内存模型——JMM</li>
+<li>.Net的内存模型——CLR2.0 MM</li>
+<li>Go的内存模型</li>
+<li>Rust的内存模型</li>
+</ul>
+<h2 id="二、JMM"><a href="#二、JMM" class="headerlink" title="二、JMM"></a><strong>二、JMM</strong></h2><p>Java内存模型，英文全称为“Java Memory Model”，简称JMM。</p>
+<p>在谈论JMM的时候，经常会涉及到JSR-133，这两者的关系是：JSR-133是一个定义JMM的规范，它增强改进了旧规范定义的JMM。</p>
+<p>JMM有3大特性：</p>
+<ul>
+<li>单线程程序。单线程程序的执行具有顺序一致性，即“程序的执行结果与该程序在顺序一致性内存模型中的执行结果相同”</li>
+<li>正确同步的多线程程序。正确同步的多线程程序的执行具有顺序一致性，即“程序的执行结果与该程序在顺序一致性内存模型中的执行结果相同”</li>
+<li>未同步&#x2F;未正确同步的多线程程序。JMM为它们提供了最小安全性保障，即“线程执行时读取到的值，要么是之前某个线程写入的值，要么是默认值（0、null、false）”</li>
+</ul>
+<p>为便于程序员编写正确同步的多线程程序，JMM设计了一整套规范，作了基础设施实现（主要使用“内存屏障”消除不需要的“重排序”），向程序员提供交付了“JMM内存抽象模型”，“相关语法关键词”，“happens-before规则”以及其他相关语义确保。</p>
+<h3 id="2-1、JMM内存抽象模型"><a href="#2-1、JMM内存抽象模型" class="headerlink" title="2.1、JMM内存抽象模型"></a><strong>2.1、JMM内存抽象模型</strong></h3><p>JMM向程序员提供一个抽象的内存模型，向下屏蔽千差万别的具体硬件差异，具体如图2所示。</p>
+<p>关于这个抽象内存模型有以下几点说明：</p>
+<ul>
+<li>Java进程的内存主要分为“程序计数器，Java虚拟机栈，本地方法栈，Java堆，方法区，直接内存”，其中对于线程私有内存（程序计数器，Java虚拟机栈，本地方法栈）中的变量不会存在可见性问题，因此示意图中的主内存指代线程共享内存（Java堆，方法区，直接内存），且一般就是指“Java堆”</li>
+<li>在视图中每个线程都有一个私有的本地内存，本地内存中存储了主内存中共享变量的副本。但其实本地内存只是JMM用来便于描述的一个抽象概念，它并不真实存在，而只是“缓存、写缓冲区、寄存器”等机制的代指</li>
+</ul>
+<p>图2</p>
+<p><img src="https://blog.dslztx.top/imgs/20200724-0-2.jpg"></p>
+<h3 id="2-2、相关语法关键词"><a href="#2-2、相关语法关键词" class="headerlink" title="2.2、相关语法关键词"></a><strong>2.2、相关语法关键词</strong></h3><p>相关实现提供的语法关键词有：</p>
+<ul>
+<li>synchronized</li>
+<li>volatile</li>
+<li>final</li>
+<li>…</li>
+</ul>
+<p>需要注意的是，上述关键词的完整语法语义不只来自于JMM，也来自于其他的Java语言语法规范。</p>
+<h3 id="2-3、happens-before规则"><a href="#2-3、happens-before规则" class="headerlink" title="2.3、happens-before规则"></a><strong>2.3、happens-before规则</strong></h3><p>详见<a href="/blog/2019/12/17/happens-before%E8%A7%84%E5%88%99/" title="happens-before规则">《happens-before规则》</a>。</p>
+<h3 id="2-4、其他相关语义确保"><a href="#2-4、其他相关语义确保" class="headerlink" title="2.4、其他相关语义确保"></a><strong>2.4、其他相关语义确保</strong></h3><p>比如：</p>
+<ul>
+<li>JMM不保证对long型和double型变量的简单读和写操作具有原子性；JMM保证对除了long型和double型之外的变量的简单读和写操作具有原子性</li>
+<li>在构造方法中对final实例成员变量A赋值，在构造方法返回之前，被构造对象的实例对象引用不被其他线程所见，在构造方法返回后，通过该实例对象引用读取A，那么对于该<code>读操作</code>来说，“构造方法中对A的赋值确保内存可见，如果A是个引用变量，其指向实例对象P，那么构造方法之前所有对P的操作都确保内存可见”。详见[10]中“final关键词内存可见语义规则”小节</li>
+<li>类的初始化（Class被加载之后，被线程使用之前）是线程安全的，具体是通过加锁实现的[9]</li>
+</ul>
+<br/>
+
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="https://zh.wikipedia.org/wiki/SPARC">https://zh.wikipedia.org/wiki/SPARC</a><br>[2]<a href="https://baike.baidu.com/item/ia64">https://baike.baidu.com/item/ia64</a><br>[3]<a href="https://zh.wikipedia.org/wiki/PowerPC">https://zh.wikipedia.org/wiki/PowerPC</a><br>[4]<a href="https://tiancaiamao.gitbooks.io/go-internals/content/zh/10.1.html">https://tiancaiamao.gitbooks.io/go-internals/content/zh/10.1.html</a><br>[5]《Java并发编程的艺术》<br>[6]《JSR-133：Java内存<sup>TM</sup>模型与线程规范》<br>[7]<a href="https://developer.ibm.com/zh/articles/j-jtp03304/">https://developer.ibm.com/zh/articles/j-jtp03304/</a><br>[8]<a href="https://www.cs.umd.edu/~pugh/java/memoryModel/jsr-133-faq.html">https://www.cs.umd.edu/~pugh/java/memoryModel/jsr-133-faq.html</a><br>[9]《Java并发编程的艺术》P72<br>[10]<a href="/blog/2020/07/25/synchronized-volatile-final%E5%85%B3%E9%94%AE%E8%AF%8D/" title="synchronized-volatile-final关键词">《synchronized-volatile-final关键词》</a></p>
+]]></content>
+      <categories>
+        <category>语言</category>
+        <category>Java</category>
+        <category>Java并发</category>
       </categories>
   </entry>
   <entry>
@@ -10450,57 +10450,6 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>Java编程思想#复用类</title>
-    <url>/blog/2018/01/07/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E5%A4%8D%E7%94%A8%E7%B1%BB/</url>
-    <content><![CDATA[<p>“类”有“广义”和“狭义”之分。“广义的类”包括：狭义的类（Class），抽象类（Abstract Class），接口（Interface），枚举（Enum），注解（Annotation）。<font color='red'>为了进行区分，在接下来的叙述中，“类”指代“广义的类”，“具体类”指代“狭义的类”。</font></p>
-<h2 id="一、类的本质分类"><a href="#一、类的本质分类" class="headerlink" title="一、类的本质分类"></a><strong>一、类的本质分类</strong></h2><p>根据以上叙述可知，“类”包括：具体类（Class），抽象类（Abstract Class），接口（Interface），枚举（Enum），注解（Annotation）。但是本质上“类”只包括“具体类和接口”两种，原因描述如下：</p>
-<ul>
-<li>“抽象类”本质上是“含有抽象方法的具体类”</li>
-<li>“枚举”本质上是“具体类”，可以使用<code>javap</code>命令进行查看</li>
-<li>“注解”本质上是“接口”，可以使用<code>javap</code>命令进行查看</li>
-</ul>
-<p>而内部类只是处于类中的“具体类，抽象类，接口，枚举，注解”的特定称呼而已。<br><br/><br><font color='red'>在接下来的描述中，“类”就只包含“具体类”和“接口”。</font></p>
-<h2 id="二、复用类的3种方式"><a href="#二、复用类的3种方式" class="headerlink" title="二、复用类的3种方式"></a><strong>二、复用类的3种方式</strong></h2><h3 id="2-1、组合"><a href="#2-1、组合" class="headerlink" title="2.1、组合"></a><strong>2.1、组合</strong></h3><p>复用现有类的功能。</p>
-<h3 id="2-2、继承"><a href="#2-2、继承" class="headerlink" title="2.2、继承"></a><strong>2.2、继承</strong></h3><p>复用现有类的形式。</p>
-<h3 id="2-3、代理"><a href="#2-3、代理" class="headerlink" title="2.3、代理"></a><strong>2.3、代理</strong></h3><p>组合和继承之间的中庸之道，我们将一个实例对象（只有具体类才具有实例对象）作为字段置于所要构造的新类（具体类）中（就像组合），但与此同时在新类中暴露该实例对象的某个方法子集（就像继承）。</p>
-<h2 id="三、继承"><a href="#三、继承" class="headerlink" title="三、继承"></a><strong>三、继承</strong></h2><p>关于“继承”有以下几点描述：</p>
-<ul>
-<li>当创建一个类时，总是在继承，除非已明确指出要从其他类继承，否则就是在隐式地从Java的标准根类Object继承 （接口跟Object类的关系在“接口”章节进行详细介绍）</li>
-<li>继承时，会自动继承基类中可被继承的字段和方法</li>
-<li>继承时，可以继承基类方法，覆盖基类方法，重载基类方法，可以通过<code>@Override</code>注解断言“覆盖基类方法”，从而防止意外重载基类的方法 </li>
-<li>生成导出类实例对象（导出类为具体类）时，会有基类子实例对象（基类为具体类）生成。当创建了一个导出类的实例对象时，该实例对象包含了一个基类的子实例对象，这个子实例对象与你用基类直接创建的实例对象是一样的。二者区别在于，后者来自外部，而基类的子实例对象被包装在导出类实例对象内部</li>
-<li>在生成导出类实例对象时，对基类子实例对象的正确初始化也是至关重要的，这个只能通过调用基类构造器来完成。JVM会在导出类的构造器中插入对基类构造器的调用，只有基类构造器才能完成基类子实例对象的正确初始化。如果基类构造器为带参构造器，那么在导出类构造器中必须通过<code>super</code>语句显式调用基类的带参构造器</li>
-</ul>
-<h2 id="四、完备介绍“初始化与清理”"><a href="#四、完备介绍“初始化与清理”" class="headerlink" title="四、完备介绍“初始化与清理”"></a><strong>四、完备介绍“初始化与清理”</strong></h2><p>在包含“具体类，抽象类，接口，枚举，注解”（本质上只有“具体类”和“接口”），且存在继承关系的背景下，对<a href="/blog/2017/11/21/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E6%B8%85%E7%90%86/" title="Java编程思想#初始化与清理">Java编程思想#初始化与清理</a>作补充，完备介绍“初始化与清理”相关内容。<br>一个综合复杂的继承关系示例图如图1所示。</p>
-<p>图1</p>
-<p><img src="https://blog.dslztx.top/imgs/20180107-0-1.png"></p>
-<h3 id="4-1、完备介绍“初始化”"><a href="#4-1、完备介绍“初始化”" class="headerlink" title="4.1、完备介绍“初始化”"></a><strong>4.1、完备介绍“初始化”</strong></h3><h4 id="4-1-1、完备介绍“类对象初始化”"><a href="#4-1-1、完备介绍“类对象初始化”" class="headerlink" title="4.1.1、完备介绍“类对象初始化”"></a><strong>4.1.1、完备介绍“类对象初始化”</strong></h4><p>触发时机：第一次访问类的“静态字段，静态方法，构造方法”，<code>Class.forName(相应类类路径)</code>语句第一次执行。<font color='red'>类对象初始化最多执行一次。</font><br>触发后初始化过程：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">public void initializeForClassObject(当前类) &#123;</span><br><span class="line">  当前类在之前已经完成初始化则直接返回</span><br><span class="line"></span><br><span class="line">  if (当前类是具体类) &#123;</span><br><span class="line">    if (存在当前类的“父类具体类”)&#123;</span><br><span class="line">      //递归进行“父类具体类”的类对象初始化</span><br><span class="line">      initializeForClassObject(父类具体类）</span><br><span class="line">          </span><br><span class="line">      1、默认初始化（有可能在此之前已经完成，那么不再重复）</span><br><span class="line">      2、定义初始化</span><br><span class="line">      3、静态初始化语句初始化</span><br><span class="line">    &#125; else&#123;</span><br><span class="line">      //即当前类是java.lang.Object</span><br><span class="line">      </span><br><span class="line">      1、默认初始化（有可能在此之前已经完成，那么不再重复）</span><br><span class="line">      2、定义初始化</span><br><span class="line">      3、静态初始化语句初始化</span><br><span class="line">    &#125;</span><br><span class="line">  &#125; else &#123;</span><br><span class="line">    //即当前类是接口</span><br><span class="line"></span><br><span class="line">    1、默认初始化（有可能在此之前已经完成，那么不再重复）</span><br><span class="line">    2、定义初始化</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>备注：<br>类对象的默认初始化有可能已经先于其他初始化（定义初始化，静态初始化语句初始化）完成，具体机制跟虚拟机的具体实现相关，且默认初始化不是整个初始化流程的关键所在，因此这里不再深究。</p>
-<h4 id="4-1-2、完备介绍“实例对象初始化”"><a href="#4-1-2、完备介绍“实例对象初始化”" class="headerlink" title="4.1.2、完备介绍“实例对象初始化”"></a><strong>4.1.2、完备介绍“实例对象初始化”</strong></h4><p>触发时机：创建实例对象（再次提醒：只能通过构造器创建实例对象，接口没有实例对象，只能对应于具体类）。<br>触发后初始化过程：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">public void initializeForInstanceObject(当前具体类) &#123;</span><br><span class="line">  首先分配当前具体类和所有祖先具体类的内存，并进行默认初始化</span><br><span class="line"></span><br><span class="line">  //接下来执行构造器方法</span><br><span class="line">  构造方法(当前具体类)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">public void 构造方法(当前具体类) &#123;</span><br><span class="line">  if (构造器方法中首语句是this语句) &#123;</span><br><span class="line">    调用this语句指代的构造器方法——构造方法(当前具体类)</span><br><span class="line">    执行“构造器方法中其他语句（不能再包含this语句）”</span><br><span class="line">  &#125; else &#123;</span><br><span class="line">    if (本类是Object类) &#123;</span><br><span class="line">      执行“定义初始化”（构造方法中隐式包含相应的触发执行语句）</span><br><span class="line">      执行“实例初始化语句初始化”（构造方法中隐式包含相应的触发执行语句）</span><br><span class="line">      执行“构造器方法中其他语句”</span><br><span class="line">    &#125; else &#123;</span><br><span class="line">      隐式或显式调用super语句，调用父类具体类的构造方法——构造方法(父类具体类)</span><br><span class="line"></span><br><span class="line">      执行“定义初始化”（构造方法中隐式包含相应的触发执行语句）</span><br><span class="line">      执行“实例初始化语句初始化”（构造方法中隐式包含相应的触发执行语句）</span><br><span class="line">      执行“构造器方法中其他语句”</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h3 id="4-2、完备介绍“清理”"><a href="#4-2、完备介绍“清理”" class="headerlink" title="4.2、完备介绍“清理”"></a><strong>4.2、完备介绍“清理”</strong></h3><p>由<a href="/blog/2017/11/21/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E6%B8%85%E7%90%86/" title="Java编程思想#初始化与清理">Java编程思想#初始化与清理</a>可知，当我们需要清理一些自定义的资源时，不能依赖<code>finalize</code>方法，得自己编写特殊的清理方法。在继承场景下，另外还需要注意这些清理方法的调用顺序：跟资源初始化顺序相反，防止出现“在清理资源时，该资源所依赖资源已经被提前清理，而导致错误”的情形。</p>
-<h2 id="五、其他"><a href="#五、其他" class="headerlink" title="五、其他"></a><strong>五、其他</strong></h2><h3 id="5-1、super关键词"><a href="#5-1、super关键词" class="headerlink" title="5.1、super关键词"></a><strong>5.1、super关键词</strong></h3><p>跟this关键词类似，关于this关键词可参见<a href="/blog/2017/11/21/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E6%B8%85%E7%90%86/" title="Java编程思想#初始化与清理">Java编程思想#初始化与清理</a>。super关键词有两个用途：“指代基类实例对象”和“在构造器中调用基类构造器”。<br><font color='red'>跟this关键词不一样的是，可执行<code>return this;</code>语句，不可执行<code>return super;</code>语句，可认为这个区别基于“基类的子实例对象被包装在导出类实例对象内部”的特性。</font><br>使用super调用基类构造器有以下限制：</p>
-<ul>
-<li>“super调用基类构造器”只能在构造器中使用</li>
-<li>“super调用基类构造器”只能置于构造器最起始处</li>
-<li>“super调用基类构造器”在同一个构造器中至多使用1次</li>
-</ul>
-<h3 id="5-2、java命令能够作用于具有包访问权限的类生成的class文件"><a href="#5-2、java命令能够作用于具有包访问权限的类生成的class文件" class="headerlink" title="5.2、java命令能够作用于具有包访问权限的类生成的class文件"></a><strong>5.2、java命令能够作用于具有包访问权限的类生成的class文件</strong></h3><p>现在有一个“Main.java”文件，其中内容如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">public class Main &#123;</span><br><span class="line">  public static void main(String[] args) &#123;</span><br><span class="line">    System.out.println(&quot;Hello World&quot;);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">class SecondClass &#123;</span><br><span class="line">  public static void main(String[] args) &#123;</span><br><span class="line">    System.out.println(&quot;Hello World&quot;);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>执行<code>javac Main.java</code>命令，得到“Main.class”和“SecondClass.class”两个文件。执行<code>java Main</code>命令，得到打印的“Hello World”内容；执行<code>java SecondClass</code>命令，也能够得到打印的“Hello World”内容。<br>以上说明了java命令不只能够作用于具有public访问权限的类生成的class文件，也能够作用于具有包访问权限的类生成的class文件。</p>
-<br/>
-参考文献：
-[1]https://docs.oracle.com/javase/specs/jls/se7/html/jls-12.html
-[2]https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-5.html
-]]></content>
-      <categories>
-        <category>语言</category>
-        <category>Java</category>
-      </categories>
-  </entry>
-  <entry>
     <title>Java编程思想#初始化与清理</title>
     <url>/blog/2017/11/21/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E6%B8%85%E7%90%86/</url>
     <content><![CDATA[<p>本文在“针对类（Class）和抽象类（Abstract Class）（即不包括接口（Interface），枚举（Enum），注解（Annotation）），且不存在继承关系”的背景下进行介绍。</p>
@@ -10552,6 +10501,57 @@ text-align: center
 <p>在<code>int a = f(c);</code>语句处，编译器报出<code>Illegal forward reference</code>（非法的向前引用）错误。这看起来是“向前引用”失效了。<br>其实这个“向前引用”失效跟初始化顺序相关，编译器认为你的本意是将“10”传给<code>f()</code>方法，如果上面这段代码编译通过的话，<code>f()</code>方法最后得到的传入值将是“0”（c的默认初始化值为0)。为了防止这种“surprise”的产生，编译器报出了如上错误。（如果将<code>int a = f(c);</code>语句和<code>int c = 10;</code>语句互换位置，编译器就不会报错）<br>又有以下一段代码：</p>
 <figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line"></span><br><span class="line">  <span class="type">int</span> <span class="variable">a</span> <span class="operator">=</span> g();</span><br><span class="line"></span><br><span class="line">  <span class="type">int</span> <span class="title function_">g</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> c;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">    <span class="type">Main</span> <span class="variable">main</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Main</span>();</span><br><span class="line">    System.out.println(main.a);</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="type">int</span> <span class="variable">c</span> <span class="operator">=</span> <span class="number">10</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>该段代码编译能够通过，但是从严格意义上来，如果按照上述思路，那么<code>int a = g();</code>语句也是一个非法的向前引用。<br>综上，Java关于这个问题的语法糖真是不伦不类。</p>
+]]></content>
+      <categories>
+        <category>语言</category>
+        <category>Java</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Java编程思想#复用类</title>
+    <url>/blog/2018/01/07/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E5%A4%8D%E7%94%A8%E7%B1%BB/</url>
+    <content><![CDATA[<p>“类”有“广义”和“狭义”之分。“广义的类”包括：狭义的类（Class），抽象类（Abstract Class），接口（Interface），枚举（Enum），注解（Annotation）。<font color='red'>为了进行区分，在接下来的叙述中，“类”指代“广义的类”，“具体类”指代“狭义的类”。</font></p>
+<h2 id="一、类的本质分类"><a href="#一、类的本质分类" class="headerlink" title="一、类的本质分类"></a><strong>一、类的本质分类</strong></h2><p>根据以上叙述可知，“类”包括：具体类（Class），抽象类（Abstract Class），接口（Interface），枚举（Enum），注解（Annotation）。但是本质上“类”只包括“具体类和接口”两种，原因描述如下：</p>
+<ul>
+<li>“抽象类”本质上是“含有抽象方法的具体类”</li>
+<li>“枚举”本质上是“具体类”，可以使用<code>javap</code>命令进行查看</li>
+<li>“注解”本质上是“接口”，可以使用<code>javap</code>命令进行查看</li>
+</ul>
+<p>而内部类只是处于类中的“具体类，抽象类，接口，枚举，注解”的特定称呼而已。<br><br/><br><font color='red'>在接下来的描述中，“类”就只包含“具体类”和“接口”。</font></p>
+<h2 id="二、复用类的3种方式"><a href="#二、复用类的3种方式" class="headerlink" title="二、复用类的3种方式"></a><strong>二、复用类的3种方式</strong></h2><h3 id="2-1、组合"><a href="#2-1、组合" class="headerlink" title="2.1、组合"></a><strong>2.1、组合</strong></h3><p>复用现有类的功能。</p>
+<h3 id="2-2、继承"><a href="#2-2、继承" class="headerlink" title="2.2、继承"></a><strong>2.2、继承</strong></h3><p>复用现有类的形式。</p>
+<h3 id="2-3、代理"><a href="#2-3、代理" class="headerlink" title="2.3、代理"></a><strong>2.3、代理</strong></h3><p>组合和继承之间的中庸之道，我们将一个实例对象（只有具体类才具有实例对象）作为字段置于所要构造的新类（具体类）中（就像组合），但与此同时在新类中暴露该实例对象的某个方法子集（就像继承）。</p>
+<h2 id="三、继承"><a href="#三、继承" class="headerlink" title="三、继承"></a><strong>三、继承</strong></h2><p>关于“继承”有以下几点描述：</p>
+<ul>
+<li>当创建一个类时，总是在继承，除非已明确指出要从其他类继承，否则就是在隐式地从Java的标准根类Object继承 （接口跟Object类的关系在“接口”章节进行详细介绍）</li>
+<li>继承时，会自动继承基类中可被继承的字段和方法</li>
+<li>继承时，可以继承基类方法，覆盖基类方法，重载基类方法，可以通过<code>@Override</code>注解断言“覆盖基类方法”，从而防止意外重载基类的方法 </li>
+<li>生成导出类实例对象（导出类为具体类）时，会有基类子实例对象（基类为具体类）生成。当创建了一个导出类的实例对象时，该实例对象包含了一个基类的子实例对象，这个子实例对象与你用基类直接创建的实例对象是一样的。二者区别在于，后者来自外部，而基类的子实例对象被包装在导出类实例对象内部</li>
+<li>在生成导出类实例对象时，对基类子实例对象的正确初始化也是至关重要的，这个只能通过调用基类构造器来完成。JVM会在导出类的构造器中插入对基类构造器的调用，只有基类构造器才能完成基类子实例对象的正确初始化。如果基类构造器为带参构造器，那么在导出类构造器中必须通过<code>super</code>语句显式调用基类的带参构造器</li>
+</ul>
+<h2 id="四、完备介绍“初始化与清理”"><a href="#四、完备介绍“初始化与清理”" class="headerlink" title="四、完备介绍“初始化与清理”"></a><strong>四、完备介绍“初始化与清理”</strong></h2><p>在包含“具体类，抽象类，接口，枚举，注解”（本质上只有“具体类”和“接口”），且存在继承关系的背景下，对<a href="/blog/2017/11/21/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E6%B8%85%E7%90%86/" title="Java编程思想#初始化与清理">Java编程思想#初始化与清理</a>作补充，完备介绍“初始化与清理”相关内容。<br>一个综合复杂的继承关系示例图如图1所示。</p>
+<p>图1</p>
+<p><img src="https://blog.dslztx.top/imgs/20180107-0-1.png"></p>
+<h3 id="4-1、完备介绍“初始化”"><a href="#4-1、完备介绍“初始化”" class="headerlink" title="4.1、完备介绍“初始化”"></a><strong>4.1、完备介绍“初始化”</strong></h3><h4 id="4-1-1、完备介绍“类对象初始化”"><a href="#4-1-1、完备介绍“类对象初始化”" class="headerlink" title="4.1.1、完备介绍“类对象初始化”"></a><strong>4.1.1、完备介绍“类对象初始化”</strong></h4><p>触发时机：第一次访问类的“静态字段，静态方法，构造方法”，<code>Class.forName(相应类类路径)</code>语句第一次执行。<font color='red'>类对象初始化最多执行一次。</font><br>触发后初始化过程：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">public void initializeForClassObject(当前类) &#123;</span><br><span class="line">  当前类在之前已经完成初始化则直接返回</span><br><span class="line"></span><br><span class="line">  if (当前类是具体类) &#123;</span><br><span class="line">    if (存在当前类的“父类具体类”)&#123;</span><br><span class="line">      //递归进行“父类具体类”的类对象初始化</span><br><span class="line">      initializeForClassObject(父类具体类）</span><br><span class="line">          </span><br><span class="line">      1、默认初始化（有可能在此之前已经完成，那么不再重复）</span><br><span class="line">      2、定义初始化</span><br><span class="line">      3、静态初始化语句初始化</span><br><span class="line">    &#125; else&#123;</span><br><span class="line">      //即当前类是java.lang.Object</span><br><span class="line">      </span><br><span class="line">      1、默认初始化（有可能在此之前已经完成，那么不再重复）</span><br><span class="line">      2、定义初始化</span><br><span class="line">      3、静态初始化语句初始化</span><br><span class="line">    &#125;</span><br><span class="line">  &#125; else &#123;</span><br><span class="line">    //即当前类是接口</span><br><span class="line"></span><br><span class="line">    1、默认初始化（有可能在此之前已经完成，那么不再重复）</span><br><span class="line">    2、定义初始化</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>备注：<br>类对象的默认初始化有可能已经先于其他初始化（定义初始化，静态初始化语句初始化）完成，具体机制跟虚拟机的具体实现相关，且默认初始化不是整个初始化流程的关键所在，因此这里不再深究。</p>
+<h4 id="4-1-2、完备介绍“实例对象初始化”"><a href="#4-1-2、完备介绍“实例对象初始化”" class="headerlink" title="4.1.2、完备介绍“实例对象初始化”"></a><strong>4.1.2、完备介绍“实例对象初始化”</strong></h4><p>触发时机：创建实例对象（再次提醒：只能通过构造器创建实例对象，接口没有实例对象，只能对应于具体类）。<br>触发后初始化过程：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">public void initializeForInstanceObject(当前具体类) &#123;</span><br><span class="line">  首先分配当前具体类和所有祖先具体类的内存，并进行默认初始化</span><br><span class="line"></span><br><span class="line">  //接下来执行构造器方法</span><br><span class="line">  构造方法(当前具体类)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">public void 构造方法(当前具体类) &#123;</span><br><span class="line">  if (构造器方法中首语句是this语句) &#123;</span><br><span class="line">    调用this语句指代的构造器方法——构造方法(当前具体类)</span><br><span class="line">    执行“构造器方法中其他语句（不能再包含this语句）”</span><br><span class="line">  &#125; else &#123;</span><br><span class="line">    if (本类是Object类) &#123;</span><br><span class="line">      执行“定义初始化”（构造方法中隐式包含相应的触发执行语句）</span><br><span class="line">      执行“实例初始化语句初始化”（构造方法中隐式包含相应的触发执行语句）</span><br><span class="line">      执行“构造器方法中其他语句”</span><br><span class="line">    &#125; else &#123;</span><br><span class="line">      隐式或显式调用super语句，调用父类具体类的构造方法——构造方法(父类具体类)</span><br><span class="line"></span><br><span class="line">      执行“定义初始化”（构造方法中隐式包含相应的触发执行语句）</span><br><span class="line">      执行“实例初始化语句初始化”（构造方法中隐式包含相应的触发执行语句）</span><br><span class="line">      执行“构造器方法中其他语句”</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="4-2、完备介绍“清理”"><a href="#4-2、完备介绍“清理”" class="headerlink" title="4.2、完备介绍“清理”"></a><strong>4.2、完备介绍“清理”</strong></h3><p>由<a href="/blog/2017/11/21/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E6%B8%85%E7%90%86/" title="Java编程思想#初始化与清理">Java编程思想#初始化与清理</a>可知，当我们需要清理一些自定义的资源时，不能依赖<code>finalize</code>方法，得自己编写特殊的清理方法。在继承场景下，另外还需要注意这些清理方法的调用顺序：跟资源初始化顺序相反，防止出现“在清理资源时，该资源所依赖资源已经被提前清理，而导致错误”的情形。</p>
+<h2 id="五、其他"><a href="#五、其他" class="headerlink" title="五、其他"></a><strong>五、其他</strong></h2><h3 id="5-1、super关键词"><a href="#5-1、super关键词" class="headerlink" title="5.1、super关键词"></a><strong>5.1、super关键词</strong></h3><p>跟this关键词类似，关于this关键词可参见<a href="/blog/2017/11/21/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E6%B8%85%E7%90%86/" title="Java编程思想#初始化与清理">Java编程思想#初始化与清理</a>。super关键词有两个用途：“指代基类实例对象”和“在构造器中调用基类构造器”。<br><font color='red'>跟this关键词不一样的是，可执行<code>return this;</code>语句，不可执行<code>return super;</code>语句，可认为这个区别基于“基类的子实例对象被包装在导出类实例对象内部”的特性。</font><br>使用super调用基类构造器有以下限制：</p>
+<ul>
+<li>“super调用基类构造器”只能在构造器中使用</li>
+<li>“super调用基类构造器”只能置于构造器最起始处</li>
+<li>“super调用基类构造器”在同一个构造器中至多使用1次</li>
+</ul>
+<h3 id="5-2、java命令能够作用于具有包访问权限的类生成的class文件"><a href="#5-2、java命令能够作用于具有包访问权限的类生成的class文件" class="headerlink" title="5.2、java命令能够作用于具有包访问权限的类生成的class文件"></a><strong>5.2、java命令能够作用于具有包访问权限的类生成的class文件</strong></h3><p>现在有一个“Main.java”文件，其中内容如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">public class Main &#123;</span><br><span class="line">  public static void main(String[] args) &#123;</span><br><span class="line">    System.out.println(&quot;Hello World&quot;);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">class SecondClass &#123;</span><br><span class="line">  public static void main(String[] args) &#123;</span><br><span class="line">    System.out.println(&quot;Hello World&quot;);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>执行<code>javac Main.java</code>命令，得到“Main.class”和“SecondClass.class”两个文件。执行<code>java Main</code>命令，得到打印的“Hello World”内容；执行<code>java SecondClass</code>命令，也能够得到打印的“Hello World”内容。<br>以上说明了java命令不只能够作用于具有public访问权限的类生成的class文件，也能够作用于具有包访问权限的类生成的class文件。</p>
+<br/>
+参考文献：
+[1]https://docs.oracle.com/javase/specs/jls/se7/html/jls-12.html
+[2]https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-5.html
 ]]></content>
       <categories>
         <category>语言</category>
@@ -10701,18 +10701,6 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>Java编程思想第4版</title>
-    <url>/blog/2018/07/29/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3%E7%AC%AC4%E7%89%88/</url>
-    <content><![CDATA[<h2 id="一、-对象导论"><a href="#一、-对象导论" class="headerlink" title="一、 对象导论"></a><strong>一、 对象导论</strong></h2><h2 id="二、一切都是对象"><a href="#二、一切都是对象" class="headerlink" title="二、一切都是对象"></a><strong>二、一切都是对象</strong></h2><h2 id="三、操作符"><a href="#三、操作符" class="headerlink" title="三、操作符"></a><strong>三、操作符</strong></h2><h2 id="四、控制执行流程"><a href="#四、控制执行流程" class="headerlink" title="四、控制执行流程"></a><strong>四、控制执行流程</strong></h2><h2 id="五、初始化与清理"><a href="#五、初始化与清理" class="headerlink" title="五、初始化与清理"></a><strong>五、初始化与清理</strong></h2><h2 id="六、访问权限控制"><a href="#六、访问权限控制" class="headerlink" title="六、访问权限控制"></a><strong>六、访问权限控制</strong></h2><h2 id="七、复用类"><a href="#七、复用类" class="headerlink" title="七、复用类"></a><strong>七、复用类</strong></h2><h2 id="八、多态"><a href="#八、多态" class="headerlink" title="八、多态"></a><strong>八、多态</strong></h2><h2 id="九、接口"><a href="#九、接口" class="headerlink" title="九、接口"></a><strong>九、接口</strong></h2><h2 id="十、内部类"><a href="#十、内部类" class="headerlink" title="十、内部类"></a><strong>十、内部类</strong></h2><h2 id="十一、持有对象"><a href="#十一、持有对象" class="headerlink" title="十一、持有对象"></a><strong>十一、持有对象</strong></h2><h2 id="十二、通过异常处理错误"><a href="#十二、通过异常处理错误" class="headerlink" title="十二、通过异常处理错误"></a><strong>十二、通过异常处理错误</strong></h2><h2 id="十三、字符串"><a href="#十三、字符串" class="headerlink" title="十三、字符串"></a><strong>十三、字符串</strong></h2><h2 id="十四、类型信息"><a href="#十四、类型信息" class="headerlink" title="十四、类型信息"></a><strong>十四、类型信息</strong></h2><h2 id="十五、泛型"><a href="#十五、泛型" class="headerlink" title="十五、泛型"></a><strong>十五、泛型</strong></h2><h2 id="十六、数组"><a href="#十六、数组" class="headerlink" title="十六、数组"></a><strong>十六、数组</strong></h2><h2 id="十七、容器深入研究"><a href="#十七、容器深入研究" class="headerlink" title="十七、容器深入研究"></a><strong>十七、容器深入研究</strong></h2><h2 id="十八、Java-I-O系统"><a href="#十八、Java-I-O系统" class="headerlink" title="十八、Java I&#x2F;O系统"></a><strong>十八、Java I&#x2F;O系统</strong></h2><h2 id="十九、枚举类型"><a href="#十九、枚举类型" class="headerlink" title="十九、枚举类型"></a><strong>十九、枚举类型</strong></h2><h2 id="二十、注解"><a href="#二十、注解" class="headerlink" title="二十、注解"></a><strong>二十、注解</strong></h2><h2 id="二十一、并发"><a href="#二十一、并发" class="headerlink" title="二十一、并发"></a><strong>二十一、并发</strong></h2><p>关联内容博文：<br>0. <a href="/blog/2020/07/31/Java%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/" title="Java并发编程基础">Java并发编程基础</a></p>
-<h2 id="二十二、图形化用户界面"><a href="#二十二、图形化用户界面" class="headerlink" title="二十二、图形化用户界面"></a><strong>二十二、图形化用户界面</strong></h2><br/>
-附录A 补充材料
-附录B 资源
-]]></content>
-      <categories>
-        <category>书籍文档</category>
-      </categories>
-  </entry>
-  <entry>
     <title>Java编程思想#访问权限控制</title>
     <url>/blog/2017/12/04/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3-%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6/</url>
     <content><![CDATA[<h2 id="一、Java的包机制"><a href="#一、Java的包机制" class="headerlink" title="一、Java的包机制"></a><strong>一、Java的包机制</strong></h2><h3 id="1-1、包机制的基本概念"><a href="#1-1、包机制的基本概念" class="headerlink" title="1.1、包机制的基本概念"></a><strong>1.1、包机制的基本概念</strong></h3><p>包机制是一个代码组织方案，用来解决名称冲突问题。为使得包的命名是独一无二的，常用的一个命名方案是使用反顺序的域名作为顶级包名。包的命名层次与目录层次结构一一对应。</p>
@@ -10810,6 +10798,18 @@ text-align: center
       <categories>
         <category>语言</category>
         <category>Java</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Java编程思想第4版</title>
+    <url>/blog/2018/07/29/Java%E7%BC%96%E7%A8%8B%E6%80%9D%E6%83%B3%E7%AC%AC4%E7%89%88/</url>
+    <content><![CDATA[<h2 id="一、-对象导论"><a href="#一、-对象导论" class="headerlink" title="一、 对象导论"></a><strong>一、 对象导论</strong></h2><h2 id="二、一切都是对象"><a href="#二、一切都是对象" class="headerlink" title="二、一切都是对象"></a><strong>二、一切都是对象</strong></h2><h2 id="三、操作符"><a href="#三、操作符" class="headerlink" title="三、操作符"></a><strong>三、操作符</strong></h2><h2 id="四、控制执行流程"><a href="#四、控制执行流程" class="headerlink" title="四、控制执行流程"></a><strong>四、控制执行流程</strong></h2><h2 id="五、初始化与清理"><a href="#五、初始化与清理" class="headerlink" title="五、初始化与清理"></a><strong>五、初始化与清理</strong></h2><h2 id="六、访问权限控制"><a href="#六、访问权限控制" class="headerlink" title="六、访问权限控制"></a><strong>六、访问权限控制</strong></h2><h2 id="七、复用类"><a href="#七、复用类" class="headerlink" title="七、复用类"></a><strong>七、复用类</strong></h2><h2 id="八、多态"><a href="#八、多态" class="headerlink" title="八、多态"></a><strong>八、多态</strong></h2><h2 id="九、接口"><a href="#九、接口" class="headerlink" title="九、接口"></a><strong>九、接口</strong></h2><h2 id="十、内部类"><a href="#十、内部类" class="headerlink" title="十、内部类"></a><strong>十、内部类</strong></h2><h2 id="十一、持有对象"><a href="#十一、持有对象" class="headerlink" title="十一、持有对象"></a><strong>十一、持有对象</strong></h2><h2 id="十二、通过异常处理错误"><a href="#十二、通过异常处理错误" class="headerlink" title="十二、通过异常处理错误"></a><strong>十二、通过异常处理错误</strong></h2><h2 id="十三、字符串"><a href="#十三、字符串" class="headerlink" title="十三、字符串"></a><strong>十三、字符串</strong></h2><h2 id="十四、类型信息"><a href="#十四、类型信息" class="headerlink" title="十四、类型信息"></a><strong>十四、类型信息</strong></h2><h2 id="十五、泛型"><a href="#十五、泛型" class="headerlink" title="十五、泛型"></a><strong>十五、泛型</strong></h2><h2 id="十六、数组"><a href="#十六、数组" class="headerlink" title="十六、数组"></a><strong>十六、数组</strong></h2><h2 id="十七、容器深入研究"><a href="#十七、容器深入研究" class="headerlink" title="十七、容器深入研究"></a><strong>十七、容器深入研究</strong></h2><h2 id="十八、Java-I-O系统"><a href="#十八、Java-I-O系统" class="headerlink" title="十八、Java I&#x2F;O系统"></a><strong>十八、Java I&#x2F;O系统</strong></h2><h2 id="十九、枚举类型"><a href="#十九、枚举类型" class="headerlink" title="十九、枚举类型"></a><strong>十九、枚举类型</strong></h2><h2 id="二十、注解"><a href="#二十、注解" class="headerlink" title="二十、注解"></a><strong>二十、注解</strong></h2><h2 id="二十一、并发"><a href="#二十一、并发" class="headerlink" title="二十一、并发"></a><strong>二十一、并发</strong></h2><p>关联内容博文：<br>0. <a href="/blog/2020/07/31/Java%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/" title="Java并发编程基础">Java并发编程基础</a></p>
+<h2 id="二十二、图形化用户界面"><a href="#二十二、图形化用户界面" class="headerlink" title="二十二、图形化用户界面"></a><strong>二十二、图形化用户界面</strong></h2><br/>
+附录A 补充材料
+附录B 资源
+]]></content>
+      <categories>
+        <category>书籍文档</category>
       </categories>
   </entry>
   <entry>
@@ -11183,6 +11183,39 @@ text-align: center
 <br/>
 参考文献：
 [1]http://superuser.com/questions/993833/why-is-a-created-own-bookmarks-file-deleted-by-chrome/993845?noredirect=1#comment1372457_993845
+]]></content>
+      <categories>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Linux文件系统之3种区块与4类文件</title>
+    <url>/blog/2016/12/21/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B9%8B3%E7%A7%8D%E5%8C%BA%E5%9D%97%E4%B8%8E4%E7%B1%BB%E6%96%87%E4%BB%B6/</url>
+    <content><![CDATA[<h2 id="一、3种区块"><a href="#一、3种区块" class="headerlink" title="一、3种区块"></a><strong>一、3种区块</strong></h2><p>Linux的文件系统中有3种区块：superblock，inode，block。<br><strong>superblock</strong><br>记录文件系统的整体信息，包括inode和block的总量，使用量，剩余量，文件系统的格式与相关信息等。<br><strong>inode</strong><br>记录文件的属性信息，包括权限，拥有者，所属组，修改时间等，并且保存真正存放数据的block序号。<br><strong>block</strong><br>存放具体数据，目录文件的block存放的是下面文件的&lt;文件名，inode序号&gt;。</p>
+<h2 id="二、4类文件"><a href="#二、4类文件" class="headerlink" title="二、4类文件"></a><strong>二、4类文件</strong></h2><p>Linux的文件可分为4类：一般文件，目录文件，软符号链接文件与硬符号链接文件。</p>
+<h2 id="三、3种区块与4类文件的联系"><a href="#三、3种区块与4类文件的联系" class="headerlink" title="三、3种区块与4类文件的联系"></a><strong>三、3种区块与4类文件的联系</strong></h2><p>接下来将以上3种区块与对这4类文件的操作联系起来。</p>
+<h3 id="3-1、增加"><a href="#3-1、增加" class="headerlink" title="3.1、增加"></a><strong>3.1、增加</strong></h3><h4 id="3-1-1、对一般文件"><a href="#3-1-1、对一般文件" class="headerlink" title="3.1.1、对一般文件"></a><strong>3.1.1、对一般文件</strong></h4><p>分配一个inode区块，根据文件大小分配一定数量的block区块，inode区块保存这些block区块的序号。<br>在所在目录中对应的block区块中增加一行记录，有该文件的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-1-2、对目录文件"><a href="#3-1-2、对目录文件" class="headerlink" title="3.1.2、对目录文件"></a><strong>3.1.2、对目录文件</strong></h4><p>分配一个inode区块，一般分配一个block区块[如果目录下面文件过多，可以分配多个block区块]，inode区块保存这个block区块的序号。<br>在所在目录中对应的block区块中增加一行记录，有该目录文件的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-1-3、对软符号链接文件"><a href="#3-1-3、对软符号链接文件" class="headerlink" title="3.1.3、对软符号链接文件"></a><strong>3.1.3、对软符号链接文件</strong></h4><p>分配一个inode区块，没有block区块，inode区块有个软符号链接文件的特殊标识，并且保存有“链接到文件”的路径，这个路径必须得是绝对路径，否则可能出错，相当于Windows操作系统下的快捷方式。<br>在所在目录中对应的block区块中增加一行记录，有该文件的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-1-4、对硬符号链接文件"><a href="#3-1-4、对硬符号链接文件" class="headerlink" title="3.1.4、对硬符号链接文件"></a><strong>3.1.4、对硬符号链接文件</strong></h4><p>不分配inode区块，也不分配block区块，直接在所在目录中对应的block区块中增加一行记录，有“链接到文件”的&lt;文件名，inode序号&gt;。</p>
+<h3 id="3-2、删除"><a href="#3-2、删除" class="headerlink" title="3.2、删除"></a><strong>3.2、删除</strong></h3><h4 id="3-2-1、对一般文件"><a href="#3-2-1、对一般文件" class="headerlink" title="3.2.1、对一般文件"></a><strong>3.2.1、对一般文件</strong></h4><p>回收inode和所有的block区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-2-2、对目录文件"><a href="#3-2-2、对目录文件" class="headerlink" title="3.2.2、对目录文件"></a><strong>3.2.2、对目录文件</strong></h4><p>回收inode和所有的block区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-2-3、对软符号链接文件"><a href="#3-2-3、对软符号链接文件" class="headerlink" title="3.2.3、对软符号链接文件"></a><strong>3.2.3、对软符号链接文件</strong></h4><p>回收inode区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
+<h4 id="3-2-4、对硬符号链接文件"><a href="#3-2-4、对硬符号链接文件" class="headerlink" title="3.2.4、对硬符号链接文件"></a><strong>3.2.4、对硬符号链接文件</strong></h4><p>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
+<h3 id="3-3、修改"><a href="#3-3、修改" class="headerlink" title="3.3、修改"></a><strong>3.3、修改</strong></h3><h4 id="3-3-1、对一般文件"><a href="#3-3-1、对一般文件" class="headerlink" title="3.3.1、对一般文件"></a><strong>3.3.1、对一般文件</strong></h4><p>修改的是block里面的内容。</p>
+<h4 id="3-3-2、对目录文件"><a href="#3-3-2、对目录文件" class="headerlink" title="3.3.2、对目录文件"></a><strong>3.3.2、对目录文件</strong></h4><p>修改的是block里面的内容。</p>
+<h4 id="3-3-3、对软符号链接文件"><a href="#3-3-3、对软符号链接文件" class="headerlink" title="3.3.3、对软符号链接文件"></a><strong>3.3.3、对软符号链接文件</strong></h4><p>修改的是“链接到文件”的block里面的内容。</p>
+<h4 id="3-3-4、对硬符号链接文件"><a href="#3-3-4、对硬符号链接文件" class="headerlink" title="3.3.4、对硬符号链接文件"></a><strong>3.3.4、对硬符号链接文件</strong></h4><p>修改的是“链接到文件”的block里面的内容。</p>
+<h3 id="3-4、查看"><a href="#3-4、查看" class="headerlink" title="3.4、查看"></a><strong>3.4、查看</strong></h3><h4 id="3-4-1、对一般文件"><a href="#3-4-1、对一般文件" class="headerlink" title="3.4.1、对一般文件"></a><strong>3.4.1、对一般文件</strong></h4><p>查看的是block里面的内容。</p>
+<h4 id="3-4-2、对目录文件"><a href="#3-4-2、对目录文件" class="headerlink" title="3.4.2、对目录文件"></a><strong>3.4.2、对目录文件</strong></h4><p>查看的是block里面的内容。</p>
+<h4 id="3-4-3、对软符号链接文件"><a href="#3-4-3、对软符号链接文件" class="headerlink" title="3.4.3、对软符号链接文件"></a><strong>3.4.3、对软符号链接文件</strong></h4><p>查看的是“链接到文件”的block里面的内容。</p>
+<h4 id="3-4-4、对硬符号链接文件"><a href="#3-4-4、对硬符号链接文件" class="headerlink" title="3.4.4、对硬符号链接文件"></a><strong>3.4.4、对硬符号链接文件</strong></h4><p>查看的是“链接到文件”的block里面的内容。</p>
+<br/>
+参考文献：
+[1]《鸟哥的Linux私房菜：基础学习篇》
+[2]http://roclinux.cn/?p=754
+[3]https://www.nixtutor.com/freebsd/understanding-symbolic-links/
 ]]></content>
       <categories>
         <category>计算机操作系统</category>
@@ -11577,39 +11610,6 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>Linux文件系统之3种区块与4类文件</title>
-    <url>/blog/2016/12/21/Linux%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B9%8B3%E7%A7%8D%E5%8C%BA%E5%9D%97%E4%B8%8E4%E7%B1%BB%E6%96%87%E4%BB%B6/</url>
-    <content><![CDATA[<h2 id="一、3种区块"><a href="#一、3种区块" class="headerlink" title="一、3种区块"></a><strong>一、3种区块</strong></h2><p>Linux的文件系统中有3种区块：superblock，inode，block。<br><strong>superblock</strong><br>记录文件系统的整体信息，包括inode和block的总量，使用量，剩余量，文件系统的格式与相关信息等。<br><strong>inode</strong><br>记录文件的属性信息，包括权限，拥有者，所属组，修改时间等，并且保存真正存放数据的block序号。<br><strong>block</strong><br>存放具体数据，目录文件的block存放的是下面文件的&lt;文件名，inode序号&gt;。</p>
-<h2 id="二、4类文件"><a href="#二、4类文件" class="headerlink" title="二、4类文件"></a><strong>二、4类文件</strong></h2><p>Linux的文件可分为4类：一般文件，目录文件，软符号链接文件与硬符号链接文件。</p>
-<h2 id="三、3种区块与4类文件的联系"><a href="#三、3种区块与4类文件的联系" class="headerlink" title="三、3种区块与4类文件的联系"></a><strong>三、3种区块与4类文件的联系</strong></h2><p>接下来将以上3种区块与对这4类文件的操作联系起来。</p>
-<h3 id="3-1、增加"><a href="#3-1、增加" class="headerlink" title="3.1、增加"></a><strong>3.1、增加</strong></h3><h4 id="3-1-1、对一般文件"><a href="#3-1-1、对一般文件" class="headerlink" title="3.1.1、对一般文件"></a><strong>3.1.1、对一般文件</strong></h4><p>分配一个inode区块，根据文件大小分配一定数量的block区块，inode区块保存这些block区块的序号。<br>在所在目录中对应的block区块中增加一行记录，有该文件的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-1-2、对目录文件"><a href="#3-1-2、对目录文件" class="headerlink" title="3.1.2、对目录文件"></a><strong>3.1.2、对目录文件</strong></h4><p>分配一个inode区块，一般分配一个block区块[如果目录下面文件过多，可以分配多个block区块]，inode区块保存这个block区块的序号。<br>在所在目录中对应的block区块中增加一行记录，有该目录文件的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-1-3、对软符号链接文件"><a href="#3-1-3、对软符号链接文件" class="headerlink" title="3.1.3、对软符号链接文件"></a><strong>3.1.3、对软符号链接文件</strong></h4><p>分配一个inode区块，没有block区块，inode区块有个软符号链接文件的特殊标识，并且保存有“链接到文件”的路径，这个路径必须得是绝对路径，否则可能出错，相当于Windows操作系统下的快捷方式。<br>在所在目录中对应的block区块中增加一行记录，有该文件的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-1-4、对硬符号链接文件"><a href="#3-1-4、对硬符号链接文件" class="headerlink" title="3.1.4、对硬符号链接文件"></a><strong>3.1.4、对硬符号链接文件</strong></h4><p>不分配inode区块，也不分配block区块，直接在所在目录中对应的block区块中增加一行记录，有“链接到文件”的&lt;文件名，inode序号&gt;。</p>
-<h3 id="3-2、删除"><a href="#3-2、删除" class="headerlink" title="3.2、删除"></a><strong>3.2、删除</strong></h3><h4 id="3-2-1、对一般文件"><a href="#3-2-1、对一般文件" class="headerlink" title="3.2.1、对一般文件"></a><strong>3.2.1、对一般文件</strong></h4><p>回收inode和所有的block区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-2-2、对目录文件"><a href="#3-2-2、对目录文件" class="headerlink" title="3.2.2、对目录文件"></a><strong>3.2.2、对目录文件</strong></h4><p>回收inode和所有的block区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-2-3、对软符号链接文件"><a href="#3-2-3、对软符号链接文件" class="headerlink" title="3.2.3、对软符号链接文件"></a><strong>3.2.3、对软符号链接文件</strong></h4><p>回收inode区块。<br>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
-<h4 id="3-2-4、对硬符号链接文件"><a href="#3-2-4、对硬符号链接文件" class="headerlink" title="3.2.4、对硬符号链接文件"></a><strong>3.2.4、对硬符号链接文件</strong></h4><p>在所在目录对应的block区块中删除相应的&lt;文件名，inode序号&gt;。</p>
-<h3 id="3-3、修改"><a href="#3-3、修改" class="headerlink" title="3.3、修改"></a><strong>3.3、修改</strong></h3><h4 id="3-3-1、对一般文件"><a href="#3-3-1、对一般文件" class="headerlink" title="3.3.1、对一般文件"></a><strong>3.3.1、对一般文件</strong></h4><p>修改的是block里面的内容。</p>
-<h4 id="3-3-2、对目录文件"><a href="#3-3-2、对目录文件" class="headerlink" title="3.3.2、对目录文件"></a><strong>3.3.2、对目录文件</strong></h4><p>修改的是block里面的内容。</p>
-<h4 id="3-3-3、对软符号链接文件"><a href="#3-3-3、对软符号链接文件" class="headerlink" title="3.3.3、对软符号链接文件"></a><strong>3.3.3、对软符号链接文件</strong></h4><p>修改的是“链接到文件”的block里面的内容。</p>
-<h4 id="3-3-4、对硬符号链接文件"><a href="#3-3-4、对硬符号链接文件" class="headerlink" title="3.3.4、对硬符号链接文件"></a><strong>3.3.4、对硬符号链接文件</strong></h4><p>修改的是“链接到文件”的block里面的内容。</p>
-<h3 id="3-4、查看"><a href="#3-4、查看" class="headerlink" title="3.4、查看"></a><strong>3.4、查看</strong></h3><h4 id="3-4-1、对一般文件"><a href="#3-4-1、对一般文件" class="headerlink" title="3.4.1、对一般文件"></a><strong>3.4.1、对一般文件</strong></h4><p>查看的是block里面的内容。</p>
-<h4 id="3-4-2、对目录文件"><a href="#3-4-2、对目录文件" class="headerlink" title="3.4.2、对目录文件"></a><strong>3.4.2、对目录文件</strong></h4><p>查看的是block里面的内容。</p>
-<h4 id="3-4-3、对软符号链接文件"><a href="#3-4-3、对软符号链接文件" class="headerlink" title="3.4.3、对软符号链接文件"></a><strong>3.4.3、对软符号链接文件</strong></h4><p>查看的是“链接到文件”的block里面的内容。</p>
-<h4 id="3-4-4、对硬符号链接文件"><a href="#3-4-4、对硬符号链接文件" class="headerlink" title="3.4.4、对硬符号链接文件"></a><strong>3.4.4、对硬符号链接文件</strong></h4><p>查看的是“链接到文件”的block里面的内容。</p>
-<br/>
-参考文献：
-[1]《鸟哥的Linux私房菜：基础学习篇》
-[2]http://roclinux.cn/?p=754
-[3]https://www.nixtutor.com/freebsd/understanding-symbolic-links/
-]]></content>
-      <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
-      </categories>
-  </entry>
-  <entry>
     <title>Linux进程概述</title>
     <url>/blog/2018/09/24/Linux%E8%BF%9B%E7%A8%8B%E6%A6%82%E8%BF%B0/</url>
     <content><![CDATA[<h2 id="一、Linux进程创建"><a href="#一、Linux进程创建" class="headerlink" title="一、Linux进程创建"></a><strong>一、Linux进程创建</strong></h2><p>可执行文件 ——&gt; 运行创建Linux进程。</p>
@@ -11634,6 +11634,78 @@ text-align: center
 [2]https://stackoverflow.com/questions/726690/what-killed-my-process-and-why
 [3]https://askubuntu.com/questions/709336/how-to-find-out-why-process-was-killed-on-server
 [4]https://lwn.net/Articles/317814/
+]]></content>
+      <categories>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>MBR规范详解</title>
+    <url>/blog/2015/06/25/MBR%E8%A7%84%E8%8C%83%E8%AF%A6%E8%A7%A3/</url>
+    <content><![CDATA[<p>在本文中，MBR有两种含义：一是指MBR规范中的MBR；二是指对硬盘的第一个扇区的称呼。</p>
+<h2 id="一、不同种类的boot-sector"><a href="#一、不同种类的boot-sector" class="headerlink" title="一、不同种类的boot sector"></a><strong>一、不同种类的boot sector</strong></h2><p>在硬盘已经被分区的前提下，boot sector可以分为以下3类：</p>
+<ol>
+<li>MBR：master boot record，硬盘的第一个扇区</li>
+<li>VBR：volume boot record，主分区和逻辑分区的第一个扇区</li>
+<li>EBR：extended boot record，扩展分区中保存有逻辑分区位置信息的扇区，多个EBR之间通过指针链接成一个链表，EBR可以存在于扩展分区中除了逻辑分区以外的所有的扇区中。对于EBR来说，第一个EBR处于扩展分区的第一个扇区，接下来的EBR没有“第一个扇区”的概念</li>
+</ol>
+<h2 id="二、MBR"><a href="#二、MBR" class="headerlink" title="二、MBR"></a><strong>二、MBR</strong></h2><p>MBR中具有两部分：分区信息（partion table）和引导代码（bootstrap code）。<br>现在常见的分区信息中每条分区记录有32位，那么最大支持空间是2TB。</p>
+<p>经典的MBR规范中，它的结构如图1所示。</p>
+<p>图1</p>
+<p><img src="https://blog.dslztx.top/imgs/20150625-0-1.png"></p>
+<p>它的partion entry结构如图2所示。</p>
+<p>图2</p>
+<p><img src="https://blog.dslztx.top/imgs/20150625-0-2.png"></p>
+<p>由该partion entry可知，如果硬盘稍微大点，chs逻辑硬盘地址方案中的c值有可能就不能由现在分配的位数表达了。因而，在MBR规范中，直接舍弃“virtual CHS values逻辑硬盘地址方案”，而采用LBA方案。<br>4个partion entry可以指向主分区或者扩展分区，但是扩展分区至多一个。</p>
+<h2 id="三、EBR"><a href="#三、EBR" class="headerlink" title="三、EBR"></a><strong>三、EBR</strong></h2><p>在扩展分区中，使用EBR来定位逻辑分区，它的结构如图3所示。</p>
+<p>图3</p>
+<p><img src="https://blog.dslztx.top/imgs/20150625-0-3.png"></p>
+<p>在其中，一般情况下，前446个字节，third entry和fourth entry中的值都为0。first entry指向属于该EBR的逻辑分区的位置；second entry指向下一个EBR的位置。</p>
+<h2 id="四、VBR"><a href="#四、VBR" class="headerlink" title="四、VBR"></a><strong>四、VBR</strong></h2><p>主分区和逻辑分区的第一个扇区被称为VBR，在VBR中可以保存在本分区安装的操作系统的引导代码。</p>
+<h2 id="五、开机加载流程"><a href="#五、开机加载流程" class="headerlink" title="五、开机加载流程"></a><strong>五、开机加载流程</strong></h2><h3 id="5-1、单操作系统"><a href="#5-1、单操作系统" class="headerlink" title="5.1、单操作系统"></a><strong>5.1、单操作系统</strong></h3><p><strong>1、需加载操作系统在主分区</strong></p>
+<ol>
+<li>首先BIOS加载MBR</li>
+<li>执行MBR中的引导代码，这时候分为两种情况，一种是引导代码直接加载操作系统；另外一种是加载活动分区中的VBR，让其加载操作系统，在后者情形下，会发生如下这些步骤：<ol>
+<li>读取MBR中的分区信息，确定活动分区（这里某条主分区的partion entry被标识为active）</li>
+<li>加载活动主分区的VBR</li>
+<li>执行VBR中的引导代码，加载操作系统</li>
+</ol>
+</li>
+</ol>
+<p><strong>2、需加载操作系统在逻辑分区</strong></p>
+<ol>
+<li>首先BIOS加载MBR</li>
+<li>执行MBR中的引导代码，这时候分为两种情况，一种是引导代码直接加载操作系统；另外一种是加载活动分区中的VBR，让其加载操作系统，在后者情形下，会发生如下这些步骤：<ol>
+<li>读取MBR中的分区信息，确定活动分区(这里扩展分区partion entry被标识为active）</li>
+<li>加载扩展分区上的第一个扇区中的第一个EBR，根据这个EBR遍历EBR链接表，找到被标识为active的逻辑分区位置</li>
+<li>加载活动逻辑分区的VBR</li>
+<li>执行VBR中的引导代码，加载操作系统</li>
+</ol>
+</li>
+</ol>
+<h3 id="5-2、双操作系统"><a href="#5-2、双操作系统" class="headerlink" title="5.2、双操作系统"></a><strong>5.2、双操作系统</strong></h3><ol>
+<li>首先BIOS加载MBR</li>
+<li>执行MBR中的引导代码，给出可选择加载操作系统列表供用户选择</li>
+<li>在用户选择加载某个操作系统后，MBR中的引导代码根据某个映射机制能够得到需加载操作系统所在的活动分区位置信息</li>
+<li>加载活动分区的VBR</li>
+<li>执行VBR中的引导代码，加载操作系统</li>
+</ol>
+<h2 id="六、MBR规范变种"><a href="#六、MBR规范变种" class="headerlink" title="六、MBR规范变种"></a><strong>六、MBR规范变种</strong></h2><p>现在出现了很多的MBR规范变种，主要原因有两个：</p>
+<ul>
+<li>随着时间的推移，为了提升MBR规范所拥有的能力，对原有MBR规范进行了改进</li>
+<li>不同操作系统在支持MBR规范的时候，会增加特定于自身的一些限制，这些从某个角度来看，也是MBR规范的变种</li>
+</ul>
+<p>比如随着时间的推移，出现了如下形式的现代MBR结构：</p>
+<p><img src="https://blog.dslztx.top/imgs/20150625-0-4.png"></p>
+<p>又有Dos，OS&#x2F;2等操作系统只支持CHS寻址方案，因而对MBR规范增加了如下的限制，这使得也产生了MBR规范的变种[5]：</p>
+<ul>
+<li>MBR所处的柱面和第一个主分区的开始柱面都为0柱面，这些操作系统直接限制第一个主分区的起始扇区是0柱面第2个磁头上的第一个扇区，这浪费了0柱面第1个磁头上除了第一个扇区以外的所有扇区（0柱面第1个磁头上的第一个扇区是MBR所在扇区）</li>
+<li>EBR所处的柱面和该EBR所对应的逻辑分区的开始柱面都为c柱面，这些操作系统直接限制逻辑分区的起始扇区是c柱面第2个磁头上的第一个扇区，这浪费了c柱面第1个磁头上除了第一个扇区以外的所有扇区（c柱面第1个磁头上的第一个扇区是EBR所在扇区）</li>
+</ul>
+<br/>
+
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="https://en.wikipedia.org/wiki/Master_boot_record">https://en.wikipedia.org/wiki/Master_boot_record</a><br>[2]<a href="https://en.wikipedia.org/wiki/Volume_boot_record">https://en.wikipedia.org/wiki/Volume_boot_record</a><br>[3]<a href="https://en.wikipedia.org/wiki/Extended_boot_record#ask1.1">https://en.wikipedia.org/wiki/Extended_boot_record#ask1.1</a><br>[4]<a href="https://en.wikipedia.org/wiki/Boot_sector">https://en.wikipedia.org/wiki/Boot_sector</a><br>[5]man cfdisk</p>
 ]]></content>
       <categories>
         <category>计算机操作系统</category>
@@ -11851,78 +11923,6 @@ text-align: center
         <category>语言</category>
         <category>Java</category>
         <category>Java并发</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>MBR规范详解</title>
-    <url>/blog/2015/06/25/MBR%E8%A7%84%E8%8C%83%E8%AF%A6%E8%A7%A3/</url>
-    <content><![CDATA[<p>在本文中，MBR有两种含义：一是指MBR规范中的MBR；二是指对硬盘的第一个扇区的称呼。</p>
-<h2 id="一、不同种类的boot-sector"><a href="#一、不同种类的boot-sector" class="headerlink" title="一、不同种类的boot sector"></a><strong>一、不同种类的boot sector</strong></h2><p>在硬盘已经被分区的前提下，boot sector可以分为以下3类：</p>
-<ol>
-<li>MBR：master boot record，硬盘的第一个扇区</li>
-<li>VBR：volume boot record，主分区和逻辑分区的第一个扇区</li>
-<li>EBR：extended boot record，扩展分区中保存有逻辑分区位置信息的扇区，多个EBR之间通过指针链接成一个链表，EBR可以存在于扩展分区中除了逻辑分区以外的所有的扇区中。对于EBR来说，第一个EBR处于扩展分区的第一个扇区，接下来的EBR没有“第一个扇区”的概念</li>
-</ol>
-<h2 id="二、MBR"><a href="#二、MBR" class="headerlink" title="二、MBR"></a><strong>二、MBR</strong></h2><p>MBR中具有两部分：分区信息（partion table）和引导代码（bootstrap code）。<br>现在常见的分区信息中每条分区记录有32位，那么最大支持空间是2TB。</p>
-<p>经典的MBR规范中，它的结构如图1所示。</p>
-<p>图1</p>
-<p><img src="https://blog.dslztx.top/imgs/20150625-0-1.png"></p>
-<p>它的partion entry结构如图2所示。</p>
-<p>图2</p>
-<p><img src="https://blog.dslztx.top/imgs/20150625-0-2.png"></p>
-<p>由该partion entry可知，如果硬盘稍微大点，chs逻辑硬盘地址方案中的c值有可能就不能由现在分配的位数表达了。因而，在MBR规范中，直接舍弃“virtual CHS values逻辑硬盘地址方案”，而采用LBA方案。<br>4个partion entry可以指向主分区或者扩展分区，但是扩展分区至多一个。</p>
-<h2 id="三、EBR"><a href="#三、EBR" class="headerlink" title="三、EBR"></a><strong>三、EBR</strong></h2><p>在扩展分区中，使用EBR来定位逻辑分区，它的结构如图3所示。</p>
-<p>图3</p>
-<p><img src="https://blog.dslztx.top/imgs/20150625-0-3.png"></p>
-<p>在其中，一般情况下，前446个字节，third entry和fourth entry中的值都为0。first entry指向属于该EBR的逻辑分区的位置；second entry指向下一个EBR的位置。</p>
-<h2 id="四、VBR"><a href="#四、VBR" class="headerlink" title="四、VBR"></a><strong>四、VBR</strong></h2><p>主分区和逻辑分区的第一个扇区被称为VBR，在VBR中可以保存在本分区安装的操作系统的引导代码。</p>
-<h2 id="五、开机加载流程"><a href="#五、开机加载流程" class="headerlink" title="五、开机加载流程"></a><strong>五、开机加载流程</strong></h2><h3 id="5-1、单操作系统"><a href="#5-1、单操作系统" class="headerlink" title="5.1、单操作系统"></a><strong>5.1、单操作系统</strong></h3><p><strong>1、需加载操作系统在主分区</strong></p>
-<ol>
-<li>首先BIOS加载MBR</li>
-<li>执行MBR中的引导代码，这时候分为两种情况，一种是引导代码直接加载操作系统；另外一种是加载活动分区中的VBR，让其加载操作系统，在后者情形下，会发生如下这些步骤：<ol>
-<li>读取MBR中的分区信息，确定活动分区（这里某条主分区的partion entry被标识为active）</li>
-<li>加载活动主分区的VBR</li>
-<li>执行VBR中的引导代码，加载操作系统</li>
-</ol>
-</li>
-</ol>
-<p><strong>2、需加载操作系统在逻辑分区</strong></p>
-<ol>
-<li>首先BIOS加载MBR</li>
-<li>执行MBR中的引导代码，这时候分为两种情况，一种是引导代码直接加载操作系统；另外一种是加载活动分区中的VBR，让其加载操作系统，在后者情形下，会发生如下这些步骤：<ol>
-<li>读取MBR中的分区信息，确定活动分区(这里扩展分区partion entry被标识为active）</li>
-<li>加载扩展分区上的第一个扇区中的第一个EBR，根据这个EBR遍历EBR链接表，找到被标识为active的逻辑分区位置</li>
-<li>加载活动逻辑分区的VBR</li>
-<li>执行VBR中的引导代码，加载操作系统</li>
-</ol>
-</li>
-</ol>
-<h3 id="5-2、双操作系统"><a href="#5-2、双操作系统" class="headerlink" title="5.2、双操作系统"></a><strong>5.2、双操作系统</strong></h3><ol>
-<li>首先BIOS加载MBR</li>
-<li>执行MBR中的引导代码，给出可选择加载操作系统列表供用户选择</li>
-<li>在用户选择加载某个操作系统后，MBR中的引导代码根据某个映射机制能够得到需加载操作系统所在的活动分区位置信息</li>
-<li>加载活动分区的VBR</li>
-<li>执行VBR中的引导代码，加载操作系统</li>
-</ol>
-<h2 id="六、MBR规范变种"><a href="#六、MBR规范变种" class="headerlink" title="六、MBR规范变种"></a><strong>六、MBR规范变种</strong></h2><p>现在出现了很多的MBR规范变种，主要原因有两个：</p>
-<ul>
-<li>随着时间的推移，为了提升MBR规范所拥有的能力，对原有MBR规范进行了改进</li>
-<li>不同操作系统在支持MBR规范的时候，会增加特定于自身的一些限制，这些从某个角度来看，也是MBR规范的变种</li>
-</ul>
-<p>比如随着时间的推移，出现了如下形式的现代MBR结构：</p>
-<p><img src="https://blog.dslztx.top/imgs/20150625-0-4.png"></p>
-<p>又有Dos，OS&#x2F;2等操作系统只支持CHS寻址方案，因而对MBR规范增加了如下的限制，这使得也产生了MBR规范的变种[5]：</p>
-<ul>
-<li>MBR所处的柱面和第一个主分区的开始柱面都为0柱面，这些操作系统直接限制第一个主分区的起始扇区是0柱面第2个磁头上的第一个扇区，这浪费了0柱面第1个磁头上除了第一个扇区以外的所有扇区（0柱面第1个磁头上的第一个扇区是MBR所在扇区）</li>
-<li>EBR所处的柱面和该EBR所对应的逻辑分区的开始柱面都为c柱面，这些操作系统直接限制逻辑分区的起始扇区是c柱面第2个磁头上的第一个扇区，这浪费了c柱面第1个磁头上除了第一个扇区以外的所有扇区（c柱面第1个磁头上的第一个扇区是EBR所在扇区）</li>
-</ul>
-<br/>
-
-<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="https://en.wikipedia.org/wiki/Master_boot_record">https://en.wikipedia.org/wiki/Master_boot_record</a><br>[2]<a href="https://en.wikipedia.org/wiki/Volume_boot_record">https://en.wikipedia.org/wiki/Volume_boot_record</a><br>[3]<a href="https://en.wikipedia.org/wiki/Extended_boot_record#ask1.1">https://en.wikipedia.org/wiki/Extended_boot_record#ask1.1</a><br>[4]<a href="https://en.wikipedia.org/wiki/Boot_sector">https://en.wikipedia.org/wiki/Boot_sector</a><br>[5]man cfdisk</p>
-]]></content>
-      <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
       </categories>
   </entry>
   <entry>
@@ -12479,7 +12479,7 @@ text-align: center
 <h5 id="4-1-4-2、user-defined-field"><a href="#4-1-4-2、user-defined-field" class="headerlink" title="4.1.4.2、user-defined-field"></a><strong>4.1.4.2、user-defined-field</strong></h5><p><font color='red'>user-defined-field</font>&#x3D;&lt; 用户自定义完全私有的消息头字段（Header-Field），为了避免冲突，消息头字段名称（Field-Name）一般以“X-&#x2F;x-”字符串作为前缀 &gt;</p>
 <h3 id="4-2、转发"><a href="#4-2、转发" class="headerlink" title="4.2、转发"></a><strong>4.2、转发</strong></h3><p>转发消息时会在不改变原有消息头字段（Header-Field）的基础上，增加一些以“Resent-”字符串作为前缀的消息头字段（Header-Field），这些消息头字段（Header-Field）的含义跟去掉“Resent-”字符串前缀对应的消息头字段（Header-Field）一致。</p>
 <h3 id="4-3、再细化"><a href="#4-3、再细化" class="headerlink" title="4.3、再细化"></a><strong>4.3、再细化</strong></h3><h4 id="4-3-1、“Trace”族消息头字段"><a href="#4-3-1、“Trace”族消息头字段" class="headerlink" title="4.3.1、“Trace”族消息头字段"></a><strong>4.3.1、“Trace”族消息头字段</strong></h4><p>“Trace”族消息头字段主要由消息投递环节各个设备（除了发件人设备s）添加，用于记录路由信息。定义如下：<br><font color='red'>source</font>&#x3D;[<font color='red'>trace</font>]<font color='red'>originator</font>[<font color='red'>resent</font>]<br><font color='red'>trace</font>&#x3D;(<font color='red'>return</font>)(1*<font color='red'>received</font>)<br><font color='red'>return</font>&#x3D;”Return-path””:”<font color='red'>route-addr</font>(<font color='red'>CRLF</font>)<br><font color='red'>received</font>&#x3D;”Received””:”[“from”<font color='red'>domain</font>][“by”<font color='red'>domain</font>][“via”<font color='red'>atom</font>]&#40;*(“with”<font color='red'>atom</font>)&#41;[“id”<font color='red'>msg-id</font>][“for”<font color='red'>addr-spec</font>]”;”<font color='red'>date-time</font>(<font color='red'>CRLF</font>)<br><font color='red'>msg-id</font>&#x3D;”&lt;”<font color='red'>addr-spec</font>“&gt;”</p>
-<h5 id="4-3-1-1、“Return-Path”消息头字段"><a href="#4-3-1-1、“Return-Path”消息头字段" class="headerlink" title="4.3.1.1、“Return-Path”消息头字段"></a><strong>4.3.1.1、“Return-Path”消息头字段</strong></h5><p>该消息头字段由消息投递环节最后一个设备（收件人设备e）添加，给出了确切地指向发件人的路由信息。类似的“Reply-To”消息头字段由发件人设备s添加，显式指定回复消息的接收者。<br>比如如下“Return-Path”字段值表示：消息反向依次经历“domain1，domain2，…，domainN”设备，消息发件人为“<a href="mailto:&#100;&#115;&#x6c;&#x7a;&#x74;&#x78;&#64;&#100;&#111;&#109;&#97;&#x69;&#x6e;&#x2e;&#x63;&#x6e;">dslztx@domain.cn</a>”。</p>
+<h5 id="4-3-1-1、“Return-Path”消息头字段"><a href="#4-3-1-1、“Return-Path”消息头字段" class="headerlink" title="4.3.1.1、“Return-Path”消息头字段"></a><strong>4.3.1.1、“Return-Path”消息头字段</strong></h5><p>该消息头字段由消息投递环节最后一个设备（收件人设备e）添加，给出了确切地指向发件人的路由信息。类似的“Reply-To”消息头字段由发件人设备s添加，显式指定回复消息的接收者。<br>比如如下“Return-Path”字段值表示：消息反向依次经历“domain1，domain2，…，domainN”设备，消息发件人为“<a href="mailto:&#x64;&#x73;&#108;&#122;&#x74;&#x78;&#x40;&#100;&#x6f;&#x6d;&#97;&#x69;&#110;&#x2e;&#99;&#110;">dslztx@domain.cn</a>”。</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">@domain1,@domain2,...,@domainN:dslztx@domain.cn</span><br></pre></td></tr></table></figure>
 <h5 id="4-3-1-2、“Received”消息头字段"><a href="#4-3-1-2、“Received”消息头字段" class="headerlink" title="4.3.1.2、“Received”消息头字段"></a><strong>4.3.1.2、“Received”消息头字段</strong></h5><p>该消息头字段由消息投递环节的各个设备添加（除了发件人设备s），用于记录消息在两个设备间的传递过程。<br>“from”：来源设备的IP地址、域名或主机名。<br>“by”：当前设备的IP地址、域名或主机名。<br>“via”：使用的物理传输路径，比如“Arpanet”、“Phonenet”等，具体值在“Network Information Center”中注册。<br>“with”：使用的传输协议，比如“SMTP”、“ESMTP”、“X.25”等，具体值在“Network Information Center”中注册。<br>“id”：消息在当前设备中的唯一序列号。<br>“for”：消息的收件人地址（“原始形式”，在消息投递环节中，消息的收件人地址有可能被各个设备转变成各种扩展形式，比如“缩写形式”）。<br>紧随其后的时间戳是当前设备接收该消息的时间。</p>
 <h4 id="4-3-2、“Originator”族消息头字段"><a href="#4-3-2、“Originator”族消息头字段" class="headerlink" title="4.3.2、“Originator”族消息头字段"></a><strong>4.3.2、“Originator”族消息头字段</strong></h4><p>“Originator”族消息头字段主要用于记录消息的发件人，也可用于显式指定回复消息的接收者。定义如下：<br><font color='red'>originator</font>&#x3D;<font color='red'>authentic</font>[“Reply-To””:”(1#<font color='red'>address</font>)(<font color='red'>CRLF</font>)]<br><font color='red'>authentic</font>&#x3D;”From””:”<font color='red'>mailbox</font>(<font color='red'>CRLF</font>)&#x2F;(“Sender””:”<font color='red'>mailbox</font>(<font color='red'>CRLF</font>)”From””:”(1#<font color='red'>mailbox</font>)(<font color='red'>CRLF</font>))</p>
@@ -12503,7 +12503,7 @@ text-align: center
 <h2 id="五、日期和时间规范"><a href="#五、日期和时间规范" class="headerlink" title="五、日期和时间规范"></a><strong>五、日期和时间规范</strong></h2><h3 id="5-1、定义"><a href="#5-1、定义" class="headerlink" title="5.1、定义"></a><strong>5.1、定义</strong></h3><p><font color='red'>date-time</font>&#x3D;&#91;<font color='red'>day</font>“,”&#93;(<font color='red'>date</font>)(<font color='red'>time</font>)<br><font color='red'>day</font>&#x3D;”Mon”&#x2F;“Tue”&#x2F;“Wed”&#x2F;“Thu”&#x2F;“Fri”&#x2F;“Sat”&#x2F;“Sun”<br><font color='red'>date</font>&#x3D;(1*2<font color='red'>DIGIT</font>)(<font color='red'>month</font>)(2<font color='red'>DIGIT</font>)<br><font color='red'>month</font>&#x3D;”Jan”&#x2F;“Feb”&#x2F;“Mar”&#x2F;“Apr”&#x2F;“May”&#x2F;“Jun”&#x2F;“Jul”&#x2F;“Aug”&#x2F;“Sep”&#x2F;“Oct”&#x2F;“Nov”&#x2F;“Dec”<br><font color='red'>time</font>&#x3D;(<font color='red'>hour</font>)(<font color='red'>zone</font>)<br><font color='red'>hour</font>&#x3D;2<font color='red'>DIGIT</font>“:”2<font color='red'>DIGIT</font>[“:”2<font color='red'>DIGIT</font>]<br><font color='red'>zone</font>&#x3D;”UT”&#x2F;“GMT”&#x2F;“EST”&#x2F;“EDT”&#x2F;“CST”&#x2F;“CDT”&#x2F;“MST”&#x2F;“MDT”&#x2F;“PST”&#x2F;“PDT”&#x2F;1<font color='red'>ALPHA</font>&#x2F;((“+”&#x2F;“-“)4<font color='red'>DIGIT</font>)</p>
 <h3 id="5-2、“zone”含义"><a href="#5-2、“zone”含义" class="headerlink" title="5.2、“zone”含义"></a><strong>5.2、“<font color='red'>zone</font>”含义</strong></h3><p>“UT”：表示“Universal Time”或者“Greenwich Mean Time”。<br>“GMT”：表示“Greenwich Mean Time”。<br>“EST&#x2F;EDT&#x2F;CST&#x2F;CDT&#x2F;MST&#x2F;MDT&#x2F;PST&#x2F;PDT”：表示北美时区标准。<br>“1<font color='red'>ALPHA</font>”：军事标准，“Z”表示“Universal Time”，“A”表示相对于“Universal Time”早1小时，“M”表示相对于“Universal Time”早12小时，“N”表示相对于“Universal Time”晚1小时，“Y”表示相对于“Universal Time”晚12小时等。<br>‘((“+”&#x2F;“-“)4<font color='red'>DIGIT</font>)’：与“UT”的偏移值。</p>
 <h2 id="六、地址规范"><a href="#六、地址规范" class="headerlink" title="六、地址规范"></a><strong>六、地址规范</strong></h2><h3 id="6-1、定义"><a href="#6-1、定义" class="headerlink" title="6.1、定义"></a><strong>6.1、定义</strong></h3><p><font color='red'>address</font>&#x3D;<font color='red'>mailbox</font>&#x2F;<font color='red'>group</font><br><font color='red'>mailbox</font>&#x3D;<font color='red'>addr-spec</font>&#x2F;(<font color='red'>phrase</font>)(<font color='red'>route-addr</font>)<br><font color='red'>addr-spec</font>&#x3D;<font color='red'>local-part</font>“@”<font color='red'>domain</font><br><font color='red'>local-part</font>&#x3D;<font color='red'>word</font>*(“.”<font color='red'>word</font>)<br><font color='red'>domain</font>&#x3D;<font color='red'>sub-domain</font>*(“.”<font color='red'>sub-domain</font>)<br><font color='red'>sub-domain</font>&#x3D;<font color='red'>domain-ref</font>&#x2F;<font color='red'>domain-literal</font><br><font color='red'>domain-ref</font>&#x3D;<font color='red'>atom</font><br><font color='red'>route-addr</font>&#x3D;”&lt;”[<font color='red'>route</font>]<font color='red'>addr-spec</font>“&gt;”<br><font color='red'>route</font>&#x3D;1#(“@”<font color='red'>domain</font>)”:”<br><font color='red'>group</font>&#x3D;<font color='red'>phrase</font>“:”[#<font color='red'>mailbox</font>]”;”</p>
-<h3 id="6-2、含义"><a href="#6-2、含义" class="headerlink" title="6.2、含义"></a><strong>6.2、含义</strong></h3><p><font color='red'>mailbox</font>举例如：“<a href="mailto:&#x47;&#x65;&#x6f;&#x72;&#103;&#101;&#x40;&#103;&#x6d;&#97;&#x69;&#x6c;&#x2e;&#99;&#x6f;&#x6d;">George@gmail.com</a>”，“George Jones&#60;Group@Host&#62;”等。</p>
+<h3 id="6-2、含义"><a href="#6-2、含义" class="headerlink" title="6.2、含义"></a><strong>6.2、含义</strong></h3><p><font color='red'>mailbox</font>举例如：“<a href="mailto:&#x47;&#x65;&#111;&#x72;&#103;&#101;&#64;&#103;&#109;&#97;&#x69;&#108;&#46;&#99;&#111;&#109;">George@gmail.com</a>”，“George Jones&#60;Group@Host&#62;”等。</p>
 <h4 id="6-2-1、Domain-Literial"><a href="#6-2-1、Domain-Literial" class="headerlink" title="6.2.1、Domain-Literial"></a><strong>6.2.1、Domain-Literial</strong></h4><p>表示“ARPA Internet”地址，由4部分组成，每一部分都是一个8比特整型数值，形如：[10.0.3.19]。<font color='red'>“Domain-Literial”的使用不再被鼓励。</font></p>
 <h4 id="6-2-2、Postmaster-Domain"><a href="#6-2-2、Postmaster-Domain" class="headerlink" title="6.2.2、Postmaster@Domain"></a><strong>6.2.2、Postmaster@Domain</strong></h4><p>作为特殊保留地址（表示相应域名下管理员的地址），不区分大小写。</p>
 <h2 id="七、字段添加过程"><a href="#七、字段添加过程" class="headerlink" title="七、字段添加过程"></a><strong>七、字段添加过程</strong></h2><p>一封消息从“生成”到“到达”收件人需要经历一系列设备，示意图如图1所示。</p>
@@ -13551,103 +13551,6 @@ text-align: center
       </tags>
   </entry>
   <entry>
-    <title>Tmux快捷键</title>
-    <url>/blog/2018/05/30/Tmux%E5%BF%AB%E6%8D%B7%E9%94%AE/</url>
-    <content><![CDATA[<p>通过<code>tmux new-session或者tmux</code>命令创建一个Tmux会话，由于作者的使用模式是“一个Tmux窗口，多个Tmux窗格”，因此通过“退出所有Tmux窗格和唯一的Tmux窗口”的形式来退出上述Tmux会话。<br>当只有一个窗格时，窗口即窗格，窗格即窗口。<br>作者具体的Tmux配置文件如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># 改变Tmux快捷键前缀</span><br><span class="line">unbind C-b</span><br><span class="line">set -g prefix C-f</span><br><span class="line"></span><br><span class="line"># 分别重定义定位到上、下、左、右侧窗格的快捷键主键</span><br><span class="line">bind-key k select-pane -U</span><br><span class="line">bind-key j select-pane -D</span><br><span class="line">bind-key h select-pane -L</span><br><span class="line">bind-key l select-pane -R</span><br><span class="line"></span><br><span class="line"># 定义在复制模式下，按下“v”字符开始选取待复制内容</span><br><span class="line">bind-key -t vi-copy &#x27;v&#x27; begin-selection</span><br><span class="line"></span><br><span class="line"># 定义按下“y”字符将复制模式下待复制内容复制到Tmux内存</span><br><span class="line">bind-key -t vi-copy &#x27;y&#x27; copy-selection</span><br><span class="line"></span><br><span class="line"># 定义按下“快捷键前缀+p”从Tmux内存中复制粘贴“复制模式下待复制内容”到本地，由于跟Tmux内存交互，需要在Tmux程序作用域内</span><br><span class="line">bind p paste-buffer</span><br><span class="line"></span><br><span class="line"># 定义按下“Y”字符将复制模式下待复制内容复制到X System内存（放在X System内存的优势在于非Tmux程序也可以复制粘贴）</span><br><span class="line">bind-key -t vi-copy &#x27;Y&#x27; copy-pipe &#x27;xclip -i -selection clipboard&#x27;</span><br><span class="line"></span><br><span class="line"># 定义按下“快捷键前缀+P”从X System内存中复制粘贴“复制模式下待复制内容”到本地</span><br><span class="line">bind-key &#x27;P&#x27; run-shell &quot;tmux set-buffer \&quot;$(xclip -o -selection clipboard)\&quot;; tmux paste-buffer&quot;</span><br></pre></td></tr></table></figure>
-<h2 id="一、窗口和窗格"><a href="#一、窗口和窗格" class="headerlink" title="一、窗口和窗格"></a><strong>一、窗口和窗格</strong></h2><table>
-<thead>
-<tr>
-<th>描述</th>
-<th>快捷键</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>垂直分隔窗口，得到左右两个窗格</td>
-<td>PREFIX+%</td>
-</tr>
-<tr>
-<td>水平分隔窗口，得到上下两个窗格</td>
-<td>PREFIX+”</td>
-</tr>
-<tr>
-<td>退出窗格</td>
-<td><code>Ctrl+d</code>快捷键或者<code>exit</code>命令，这两者本质上是Shell的快捷键和命令，不属于Tmux</td>
-</tr>
-<tr>
-<td>强制关闭窗格</td>
-<td>PREFIX+x</td>
-</tr>
-<tr>
-<td>定位到左侧窗格（循环）</td>
-<td>PREFIX+h</td>
-</tr>
-<tr>
-<td>定位到右侧窗格（循环）</td>
-<td>PREFIX+l</td>
-</tr>
-<tr>
-<td>定位到上侧窗格（循环）</td>
-<td>PREFIX+k</td>
-</tr>
-<tr>
-<td>定位到下侧窗格（循环）</td>
-<td>PREFIX+j</td>
-</tr>
-<tr>
-<td>向上移动窗格</td>
-<td>PREFIX+{</td>
-</tr>
-<tr>
-<td>向下移动窗格</td>
-<td>PREFIX+}</td>
-</tr>
-<tr>
-<td>重新布局窗格</td>
-<td>PREFIX+<code>Shift+Space</code></td>
-</tr>
-<tr>
-<td>快速跳到相应窗格</td>
-<td>PREFIX+f q，然后按下相应的数字（只能是0-9）</td>
-</tr>
-</tbody></table>
-<h2 id="二、Tmux复制模式"><a href="#二、Tmux复制模式" class="headerlink" title="二、Tmux复制模式"></a><strong>二、Tmux复制模式</strong></h2><p>按下<code>PREFIX+[</code>快捷键进入复制模式，在复制模式下按下<code>q</code>字符退出复制模式。<br>复制模式类似于Vim的普通模式，键盘操作风格也类似，在复制模式下，按下<code>v</code>字符，进行待复制内容的选取，类似于进入Vim的可视模式，键盘操作风格也类似。<br><font color='red'>需要注意的是，上述键盘操作风格可通过配置修改成非Vim风格。</font><br>待复制内容选取完成后，根据上述配置文件说明可知，有两种情形，详细描述可见图1和图2。</p>
-<p>图1</p>
-<p><img src="https://blog.dslztx.top/imgs/20180530-0-1.svg"></p>
-<p>图2</p>
-<p><img src="https://blog.dslztx.top/imgs/20180530-0-2.svg"></p>
-]]></content>
-      <categories>
-        <category>生产力工具</category>
-        <category>键盘流</category>
-      </categories>
-      <tags>
-        <tag>Tmux</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Ubuntu 16.04设置LC_CTYPE错误</title>
-    <url>/blog/2017/08/01/Ubuntu-16-04%E8%AE%BE%E7%BD%AELC-CTYPE%E9%94%99%E8%AF%AF/</url>
-    <content><![CDATA[<p>作者的Ubuntu 16.04已经在“系统设置–语言支持”中安装了“汉语”。</p>
-<h2 id="一、问题背景"><a href="#一、问题背景" class="headerlink" title="一、问题背景"></a><strong>一、问题背景</strong></h2><p>在应用中，需要将“LC_CTYPE”环境变量值设为“zh_CN.gbk”，执行<code>export LC_CTYPE=zh_CN.gbk</code>命令，出现如下错误：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">bash: 警告: setlocale: LC_CTYPE: 无法改变区域选项 (zh_CN.gbk): 没有那个文件或目录</span><br></pre></td></tr></table></figure>
-<h2 id="二、问题原因"><a href="#二、问题原因" class="headerlink" title="二、问题原因"></a><strong>二、问题原因</strong></h2><p>以上错误提示系统不支持“zh_CN.gbk”语言模块，执行<code>locale -a</code>命令查看系统支持的语言模块，果然不包含“zh_CN.gbk”。具体结果如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">C</span><br><span class="line">C.UTF-8</span><br><span class="line">en_AG</span><br><span class="line">en_AG.utf8</span><br><span class="line">en_AU.utf8</span><br><span class="line">en_BW.utf8</span><br><span class="line">en_CA.utf8</span><br><span class="line">en_DK.utf8</span><br><span class="line">en_GB.utf8</span><br><span class="line">en_HK.utf8</span><br><span class="line">en_IE.utf8</span><br><span class="line">en_IN</span><br><span class="line">en_IN.utf8</span><br><span class="line">en_NG</span><br><span class="line">en_NG.utf8</span><br><span class="line">en_NZ.utf8</span><br><span class="line">en_PH.utf8</span><br><span class="line">en_SG.utf8</span><br><span class="line">en_US.utf8</span><br><span class="line">en_ZA.utf8</span><br><span class="line">en_ZM</span><br><span class="line">en_ZM.utf8</span><br><span class="line">en_ZW.utf8</span><br><span class="line">POSIX</span><br><span class="line">zh_CN.utf8</span><br><span class="line">zh_SG.utf8</span><br></pre></td></tr></table></figure>
-<h2 id="三、问题解决"><a href="#三、问题解决" class="headerlink" title="三、问题解决"></a><strong>三、问题解决</strong></h2><p>执行<code>sudo locale-gen &quot;zh_CN.gbk&quot;</code>命令，安装“zh_CN.gbk”语言模块，安装完成后再执行<code>locale -a</code>命令，结果如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">C</span><br><span class="line">C.UTF-8</span><br><span class="line">en_AG</span><br><span class="line">en_AG.utf8</span><br><span class="line">en_AU.utf8</span><br><span class="line">en_BW.utf8</span><br><span class="line">en_CA.utf8</span><br><span class="line">en_DK.utf8</span><br><span class="line">en_GB.utf8</span><br><span class="line">en_HK.utf8</span><br><span class="line">en_IE.utf8</span><br><span class="line">en_IN</span><br><span class="line">en_IN.utf8</span><br><span class="line">en_NG</span><br><span class="line">en_NG.utf8</span><br><span class="line">en_NZ.utf8</span><br><span class="line">en_PH.utf8</span><br><span class="line">en_SG.utf8</span><br><span class="line">en_US.utf8</span><br><span class="line">en_ZA.utf8</span><br><span class="line">en_ZM</span><br><span class="line">en_ZM.utf8</span><br><span class="line">en_ZW.utf8</span><br><span class="line">POSIX</span><br><span class="line">zh_CN.gbk</span><br><span class="line">zh_CN.utf8</span><br><span class="line">zh_SG.utf8</span><br></pre></td></tr></table></figure>
-<p>根据以上结果可知系统已经支持“zh_CN.gbk”语言模块，此时执行<code>export LC_CTYPE=zh_CN.gbk</code>命令不再报错。</p>
-<br/>
-参看文献：
-[1]https://askubuntu.com/questions/162391/how-do-i-fix-my-locale-issue
-[2]man locale-gen
-[3]man locale.gen
-]]></content>
-      <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
-      </categories>
-  </entry>
-  <entry>
     <title>ThreadPoolExecutor</title>
     <url>/blog/2021/05/13/ThreadPoolExecutor/</url>
     <content><![CDATA[<p>ThreadPoolExecutor类，是一个“使用线程池调度执行所提交任务”的执行器，可简称“TPE”，它在日常工作中经常被用到，十分重要。</p>
@@ -13817,6 +13720,103 @@ text-align: center
         <category>语言</category>
         <category>Java</category>
         <category>Java并发</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Tmux快捷键</title>
+    <url>/blog/2018/05/30/Tmux%E5%BF%AB%E6%8D%B7%E9%94%AE/</url>
+    <content><![CDATA[<p>通过<code>tmux new-session或者tmux</code>命令创建一个Tmux会话，由于作者的使用模式是“一个Tmux窗口，多个Tmux窗格”，因此通过“退出所有Tmux窗格和唯一的Tmux窗口”的形式来退出上述Tmux会话。<br>当只有一个窗格时，窗口即窗格，窗格即窗口。<br>作者具体的Tmux配置文件如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># 改变Tmux快捷键前缀</span><br><span class="line">unbind C-b</span><br><span class="line">set -g prefix C-f</span><br><span class="line"></span><br><span class="line"># 分别重定义定位到上、下、左、右侧窗格的快捷键主键</span><br><span class="line">bind-key k select-pane -U</span><br><span class="line">bind-key j select-pane -D</span><br><span class="line">bind-key h select-pane -L</span><br><span class="line">bind-key l select-pane -R</span><br><span class="line"></span><br><span class="line"># 定义在复制模式下，按下“v”字符开始选取待复制内容</span><br><span class="line">bind-key -t vi-copy &#x27;v&#x27; begin-selection</span><br><span class="line"></span><br><span class="line"># 定义按下“y”字符将复制模式下待复制内容复制到Tmux内存</span><br><span class="line">bind-key -t vi-copy &#x27;y&#x27; copy-selection</span><br><span class="line"></span><br><span class="line"># 定义按下“快捷键前缀+p”从Tmux内存中复制粘贴“复制模式下待复制内容”到本地，由于跟Tmux内存交互，需要在Tmux程序作用域内</span><br><span class="line">bind p paste-buffer</span><br><span class="line"></span><br><span class="line"># 定义按下“Y”字符将复制模式下待复制内容复制到X System内存（放在X System内存的优势在于非Tmux程序也可以复制粘贴）</span><br><span class="line">bind-key -t vi-copy &#x27;Y&#x27; copy-pipe &#x27;xclip -i -selection clipboard&#x27;</span><br><span class="line"></span><br><span class="line"># 定义按下“快捷键前缀+P”从X System内存中复制粘贴“复制模式下待复制内容”到本地</span><br><span class="line">bind-key &#x27;P&#x27; run-shell &quot;tmux set-buffer \&quot;$(xclip -o -selection clipboard)\&quot;; tmux paste-buffer&quot;</span><br></pre></td></tr></table></figure>
+<h2 id="一、窗口和窗格"><a href="#一、窗口和窗格" class="headerlink" title="一、窗口和窗格"></a><strong>一、窗口和窗格</strong></h2><table>
+<thead>
+<tr>
+<th>描述</th>
+<th>快捷键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>垂直分隔窗口，得到左右两个窗格</td>
+<td>PREFIX+%</td>
+</tr>
+<tr>
+<td>水平分隔窗口，得到上下两个窗格</td>
+<td>PREFIX+”</td>
+</tr>
+<tr>
+<td>退出窗格</td>
+<td><code>Ctrl+d</code>快捷键或者<code>exit</code>命令，这两者本质上是Shell的快捷键和命令，不属于Tmux</td>
+</tr>
+<tr>
+<td>强制关闭窗格</td>
+<td>PREFIX+x</td>
+</tr>
+<tr>
+<td>定位到左侧窗格（循环）</td>
+<td>PREFIX+h</td>
+</tr>
+<tr>
+<td>定位到右侧窗格（循环）</td>
+<td>PREFIX+l</td>
+</tr>
+<tr>
+<td>定位到上侧窗格（循环）</td>
+<td>PREFIX+k</td>
+</tr>
+<tr>
+<td>定位到下侧窗格（循环）</td>
+<td>PREFIX+j</td>
+</tr>
+<tr>
+<td>向上移动窗格</td>
+<td>PREFIX+{</td>
+</tr>
+<tr>
+<td>向下移动窗格</td>
+<td>PREFIX+}</td>
+</tr>
+<tr>
+<td>重新布局窗格</td>
+<td>PREFIX+<code>Shift+Space</code></td>
+</tr>
+<tr>
+<td>快速跳到相应窗格</td>
+<td>PREFIX+f q，然后按下相应的数字（只能是0-9）</td>
+</tr>
+</tbody></table>
+<h2 id="二、Tmux复制模式"><a href="#二、Tmux复制模式" class="headerlink" title="二、Tmux复制模式"></a><strong>二、Tmux复制模式</strong></h2><p>按下<code>PREFIX+[</code>快捷键进入复制模式，在复制模式下按下<code>q</code>字符退出复制模式。<br>复制模式类似于Vim的普通模式，键盘操作风格也类似，在复制模式下，按下<code>v</code>字符，进行待复制内容的选取，类似于进入Vim的可视模式，键盘操作风格也类似。<br><font color='red'>需要注意的是，上述键盘操作风格可通过配置修改成非Vim风格。</font><br>待复制内容选取完成后，根据上述配置文件说明可知，有两种情形，详细描述可见图1和图2。</p>
+<p>图1</p>
+<p><img src="https://blog.dslztx.top/imgs/20180530-0-1.svg"></p>
+<p>图2</p>
+<p><img src="https://blog.dslztx.top/imgs/20180530-0-2.svg"></p>
+]]></content>
+      <categories>
+        <category>生产力工具</category>
+        <category>键盘流</category>
+      </categories>
+      <tags>
+        <tag>Tmux</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Ubuntu 16.04设置LC_CTYPE错误</title>
+    <url>/blog/2017/08/01/Ubuntu-16-04%E8%AE%BE%E7%BD%AELC-CTYPE%E9%94%99%E8%AF%AF/</url>
+    <content><![CDATA[<p>作者的Ubuntu 16.04已经在“系统设置–语言支持”中安装了“汉语”。</p>
+<h2 id="一、问题背景"><a href="#一、问题背景" class="headerlink" title="一、问题背景"></a><strong>一、问题背景</strong></h2><p>在应用中，需要将“LC_CTYPE”环境变量值设为“zh_CN.gbk”，执行<code>export LC_CTYPE=zh_CN.gbk</code>命令，出现如下错误：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">bash: 警告: setlocale: LC_CTYPE: 无法改变区域选项 (zh_CN.gbk): 没有那个文件或目录</span><br></pre></td></tr></table></figure>
+<h2 id="二、问题原因"><a href="#二、问题原因" class="headerlink" title="二、问题原因"></a><strong>二、问题原因</strong></h2><p>以上错误提示系统不支持“zh_CN.gbk”语言模块，执行<code>locale -a</code>命令查看系统支持的语言模块，果然不包含“zh_CN.gbk”。具体结果如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">C</span><br><span class="line">C.UTF-8</span><br><span class="line">en_AG</span><br><span class="line">en_AG.utf8</span><br><span class="line">en_AU.utf8</span><br><span class="line">en_BW.utf8</span><br><span class="line">en_CA.utf8</span><br><span class="line">en_DK.utf8</span><br><span class="line">en_GB.utf8</span><br><span class="line">en_HK.utf8</span><br><span class="line">en_IE.utf8</span><br><span class="line">en_IN</span><br><span class="line">en_IN.utf8</span><br><span class="line">en_NG</span><br><span class="line">en_NG.utf8</span><br><span class="line">en_NZ.utf8</span><br><span class="line">en_PH.utf8</span><br><span class="line">en_SG.utf8</span><br><span class="line">en_US.utf8</span><br><span class="line">en_ZA.utf8</span><br><span class="line">en_ZM</span><br><span class="line">en_ZM.utf8</span><br><span class="line">en_ZW.utf8</span><br><span class="line">POSIX</span><br><span class="line">zh_CN.utf8</span><br><span class="line">zh_SG.utf8</span><br></pre></td></tr></table></figure>
+<h2 id="三、问题解决"><a href="#三、问题解决" class="headerlink" title="三、问题解决"></a><strong>三、问题解决</strong></h2><p>执行<code>sudo locale-gen &quot;zh_CN.gbk&quot;</code>命令，安装“zh_CN.gbk”语言模块，安装完成后再执行<code>locale -a</code>命令，结果如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">C</span><br><span class="line">C.UTF-8</span><br><span class="line">en_AG</span><br><span class="line">en_AG.utf8</span><br><span class="line">en_AU.utf8</span><br><span class="line">en_BW.utf8</span><br><span class="line">en_CA.utf8</span><br><span class="line">en_DK.utf8</span><br><span class="line">en_GB.utf8</span><br><span class="line">en_HK.utf8</span><br><span class="line">en_IE.utf8</span><br><span class="line">en_IN</span><br><span class="line">en_IN.utf8</span><br><span class="line">en_NG</span><br><span class="line">en_NG.utf8</span><br><span class="line">en_NZ.utf8</span><br><span class="line">en_PH.utf8</span><br><span class="line">en_SG.utf8</span><br><span class="line">en_US.utf8</span><br><span class="line">en_ZA.utf8</span><br><span class="line">en_ZM</span><br><span class="line">en_ZM.utf8</span><br><span class="line">en_ZW.utf8</span><br><span class="line">POSIX</span><br><span class="line">zh_CN.gbk</span><br><span class="line">zh_CN.utf8</span><br><span class="line">zh_SG.utf8</span><br></pre></td></tr></table></figure>
+<p>根据以上结果可知系统已经支持“zh_CN.gbk”语言模块，此时执行<code>export LC_CTYPE=zh_CN.gbk</code>命令不再报错。</p>
+<br/>
+参看文献：
+[1]https://askubuntu.com/questions/162391/how-do-i-fix-my-locale-issue
+[2]man locale-gen
+[3]man locale.gen
+]]></content>
+      <categories>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
       </categories>
   </entry>
   <entry>
@@ -14229,6 +14229,15 @@ text-align: center
       </categories>
   </entry>
   <entry>
+    <title>Version Control With Git</title>
+    <url>/blog/2017/03/10/Version-Control-With-Git/</url>
+    <content><![CDATA[<p>1、<a href="/blog/2017/03/09/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E4%BB%8B%E7%BB%8D/" title="《Version Control With Git》介绍">《Version Control With Git》介绍</a><br/>2、<a href="/blog/2017/03/10/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%AE%89%E8%A3%85Git/" title="《Version Control With Git》安装Git">《Version Control With Git》安装Git</a><br/>3、<a href="/blog/2017/03/20/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%85%A5%E9%97%A8/" title="《Version Control With Git》入门">《Version Control With Git》入门</a><br/>4、<a href="/blog/2017/03/29/%E3%80%8AVersion-Control-With-Git%E3%80%8BGit%E5%BA%93%E7%9A%84%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" title="《Version Control With Git》Git库的基础数据结构">《Version Control With Git》Git库的基础数据结构</a></p>
+]]></content>
+      <categories>
+        <category>书籍文档</category>
+      </categories>
+  </entry>
+  <entry>
     <title>Unsafe类</title>
     <url>/blog/2020/07/29/Unsafe%E7%B1%BB/</url>
     <content><![CDATA[<p>本文介绍<code>sun.misc.Unsafe</code>类，它是实现Java并发包的基石类之一。<br>分4个类别进行介绍：</p>
@@ -14382,15 +14391,6 @@ text-align: center
         <category>语言</category>
         <category>Java</category>
         <category>Java并发</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>Version Control With Git</title>
-    <url>/blog/2017/03/10/Version-Control-With-Git/</url>
-    <content><![CDATA[<p>1、<a href="/blog/2017/03/09/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E4%BB%8B%E7%BB%8D/" title="《Version Control With Git》介绍">《Version Control With Git》介绍</a><br/>2、<a href="/blog/2017/03/10/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%AE%89%E8%A3%85Git/" title="《Version Control With Git》安装Git">《Version Control With Git》安装Git</a><br/>3、<a href="/blog/2017/03/20/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E5%85%A5%E9%97%A8/" title="《Version Control With Git》入门">《Version Control With Git》入门</a><br/>4、<a href="/blog/2017/03/29/%E3%80%8AVersion-Control-With-Git%E3%80%8BGit%E5%BA%93%E7%9A%84%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" title="《Version Control With Git》Git库的基础数据结构">《Version Control With Git》Git库的基础数据结构</a></p>
-]]></content>
-      <categories>
-        <category>书籍文档</category>
       </categories>
   </entry>
   <entry>
@@ -17556,6 +17556,18 @@ text-align: center
       </categories>
   </entry>
   <entry>
+    <title>kill命令</title>
+    <url>/blog/2016/04/30/kill%E5%91%BD%E4%BB%A4/</url>
+    <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">kill -KILL PID</span><br></pre></td></tr></table></figure>
+<h2 id="二、含义与选项"><a href="#二、含义与选项" class="headerlink" title="二、含义与选项"></a><strong>二、含义与选项</strong></h2><h3 id="2-1、含义"><a href="#2-1、含义" class="headerlink" title="2.1、含义"></a><strong>2.1、含义</strong></h3><p>发送“KILL”信号通知“PID”对应的进程直接关闭（无需做关闭前处理工作），这个信号不能被对应的进程抓住和忽略。<br>kill命令默认是发送“TERM”信号，这个信号也是通知对应的进程关闭，但是对应的进程可以抓住该信号，并进行一些关闭前处理工作，最后由自身决定是否关闭，因而有可能最后忽略该信号。</p>
+<h3 id="2-2、选项"><a href="#2-2、选项" class="headerlink" title="2.2、选项"></a><strong>2.2、选项</strong></h3><p>跟“-KILL”信号等价的有“-9”和“-SIGKILL”，但是在不同平台上，有可能“-9”信号对应的是不同的信号，因而为了通用性，尽量不用“-9”这种数字形式来表示信号，而用“-KILL”或者“-SIGKILL”这种形式。<br>同理的，跟“-TERM”信号等价的有“-15”和“-SIGTERM”。</p>
+]]></content>
+      <categories>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
+      </categories>
+  </entry>
+  <entry>
     <title>less命令</title>
     <url>/blog/2017/01/04/less%E5%91%BD%E4%BB%A4/</url>
     <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">less [FILE | -]</span><br></pre></td></tr></table></figure>
@@ -17573,18 +17585,6 @@ text-align: center
       <tags>
         <tag>Linux命令</tag>
       </tags>
-  </entry>
-  <entry>
-    <title>kill命令</title>
-    <url>/blog/2016/04/30/kill%E5%91%BD%E4%BB%A4/</url>
-    <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">kill -KILL PID</span><br></pre></td></tr></table></figure>
-<h2 id="二、含义与选项"><a href="#二、含义与选项" class="headerlink" title="二、含义与选项"></a><strong>二、含义与选项</strong></h2><h3 id="2-1、含义"><a href="#2-1、含义" class="headerlink" title="2.1、含义"></a><strong>2.1、含义</strong></h3><p>发送“KILL”信号通知“PID”对应的进程直接关闭（无需做关闭前处理工作），这个信号不能被对应的进程抓住和忽略。<br>kill命令默认是发送“TERM”信号，这个信号也是通知对应的进程关闭，但是对应的进程可以抓住该信号，并进行一些关闭前处理工作，最后由自身决定是否关闭，因而有可能最后忽略该信号。</p>
-<h3 id="2-2、选项"><a href="#2-2、选项" class="headerlink" title="2.2、选项"></a><strong>2.2、选项</strong></h3><p>跟“-KILL”信号等价的有“-9”和“-SIGKILL”，但是在不同平台上，有可能“-9”信号对应的是不同的信号，因而为了通用性，尽量不用“-9”这种数字形式来表示信号，而用“-KILL”或者“-SIGKILL”这种形式。<br>同理的，跟“-TERM”信号等价的有“-15”和“-SIGTERM”。</p>
-]]></content>
-      <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
-      </categories>
   </entry>
   <entry>
     <title>ln命令</title>
@@ -18380,25 +18380,6 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>ssh-add命令</title>
-    <url>/blog/2017/02/14/ssh-add%E5%91%BD%E4%BB%A4/</url>
-    <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ssh-add [-dDl] [私钥文件路径，私钥文件如果有密码，输入密码]</span><br></pre></td></tr></table></figure>
-<h2 id="二、含义和选项"><a href="#二、含义和选项" class="headerlink" title="二、含义和选项"></a><strong>二、含义和选项</strong></h2><h3 id="2-1、含义"><a href="#2-1、含义" class="headerlink" title="2.1、含义"></a><strong>2.1、含义</strong></h3><p>增加，删除，查看由ssh-agent程序管理的私钥文件。</p>
-<h3 id="2-2、选项"><a href="#2-2、选项" class="headerlink" title="2.2、选项"></a><strong>2.2、选项</strong></h3><p>“-d”：在由ssh-agent程序管理的私钥文件库中删除指定的私钥文件。<br>“-D”：删除所有由ssh-agent程序管理的私钥文件。<br>“-l”：查看所有由ssh-agent程序管理的私钥文件，以私钥文件指纹形式展现。</p>
-<h2 id="三、其他"><a href="#三、其他" class="headerlink" title="三、其他"></a><strong>三、其他</strong></h2><p>只有当ssh-agent程序运行时，ssh-add命令才能正常工作。</p>
-<br/>
-参考文献：
-[1]man ssh-add
-]]></content>
-      <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
-      </categories>
-      <tags>
-        <tag>Linux命令</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>sort命令</title>
     <url>/blog/2016/11/18/sort%E5%91%BD%E4%BB%A4/</url>
     <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sort [-d | -g | -M | -h | -n] [-r] [-f] [-t CHAR] [-k KEYDEF [-k KEYDEF ... -k KEYDEF]] FILE</span><br></pre></td></tr></table></figure>
@@ -18491,6 +18472,25 @@ text-align: center
 [3]http://stackoverflow.com/questions/1255782/whats-the-difference-between-general-numeric-sort-and-numeric-sort-options
 [4]http://stackoverflow.com/questions/12162210/sort-by-just-month-name-and-day-bash
 [5]http://unix.stackexchange.com/questions/8352/sorting-by-date
+]]></content>
+      <categories>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
+      </categories>
+      <tags>
+        <tag>Linux命令</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>ssh-add命令</title>
+    <url>/blog/2017/02/14/ssh-add%E5%91%BD%E4%BB%A4/</url>
+    <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ssh-add [-dDl] [私钥文件路径，私钥文件如果有密码，输入密码]</span><br></pre></td></tr></table></figure>
+<h2 id="二、含义和选项"><a href="#二、含义和选项" class="headerlink" title="二、含义和选项"></a><strong>二、含义和选项</strong></h2><h3 id="2-1、含义"><a href="#2-1、含义" class="headerlink" title="2.1、含义"></a><strong>2.1、含义</strong></h3><p>增加，删除，查看由ssh-agent程序管理的私钥文件。</p>
+<h3 id="2-2、选项"><a href="#2-2、选项" class="headerlink" title="2.2、选项"></a><strong>2.2、选项</strong></h3><p>“-d”：在由ssh-agent程序管理的私钥文件库中删除指定的私钥文件。<br>“-D”：删除所有由ssh-agent程序管理的私钥文件。<br>“-l”：查看所有由ssh-agent程序管理的私钥文件，以私钥文件指纹形式展现。</p>
+<h2 id="三、其他"><a href="#三、其他" class="headerlink" title="三、其他"></a><strong>三、其他</strong></h2><p>只有当ssh-agent程序运行时，ssh-add命令才能正常工作。</p>
+<br/>
+参考文献：
+[1]man ssh-add
 ]]></content>
       <categories>
         <category>计算机操作系统</category>
@@ -18966,6 +18966,24 @@ text-align: center
       </categories>
   </entry>
   <entry>
+    <title>tail命令</title>
+    <url>/blog/2016/12/30/tail%E5%91%BD%E4%BB%A4/</url>
+    <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">tail [-n K] [-f] [FILE | -]</span><br></pre></td></tr></table></figure>
+<h2 id="二、含义与选项"><a href="#二、含义与选项" class="headerlink" title="二、含义与选项"></a><strong>二、含义与选项</strong></h2><h3 id="2-1、含义"><a href="#2-1、含义" class="headerlink" title="2.1、含义"></a><strong>2.1、含义</strong></h3><p>显示文件或者基本输入的后几行，默认为后10行。</p>
+<h3 id="2-2、选项"><a href="#2-2、选项" class="headerlink" title="2.2、选项"></a><strong>2.2、选项</strong></h3><p>“-n K”：表示显示文件或者基本输入的后K行。<br>“-f”：表示随着文件或者基本输入内容的增加而增加显示内容。</p>
+<br/>
+参考文献：
+[1]man tail
+]]></content>
+      <categories>
+        <category>计算机操作系统</category>
+        <category>Linux</category>
+      </categories>
+      <tags>
+        <tag>Linux命令</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>synchronized锁内部实现</title>
     <url>/blog/2020/03/26/synchronized%E9%94%81%E5%86%85%E9%83%A8%E5%AE%9E%E7%8E%B0/</url>
     <content><![CDATA[<h2 id="一、基本语义"><a href="#一、基本语义" class="headerlink" title="一、基本语义"></a><strong>一、基本语义</strong></h2><h3 id="1-1、两种形式、一种锁"><a href="#1-1、两种形式、一种锁" class="headerlink" title="1.1、两种形式、一种锁"></a><strong>1.1、两种形式、一种锁</strong></h3><p>synchronized关键词对应synchronized锁，synchronized关键词有两种形式的用法：1）<code>synchronized方法</code>；2）<code>synchronized(Java对象obj)语句块</code>。</p>
@@ -19257,24 +19275,6 @@ text-align: center
         <category>Java</category>
         <category>Java并发</category>
       </categories>
-  </entry>
-  <entry>
-    <title>tail命令</title>
-    <url>/blog/2016/12/30/tail%E5%91%BD%E4%BB%A4/</url>
-    <content><![CDATA[<h2 id="一、常用用法"><a href="#一、常用用法" class="headerlink" title="一、常用用法"></a><strong>一、常用用法</strong></h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">tail [-n K] [-f] [FILE | -]</span><br></pre></td></tr></table></figure>
-<h2 id="二、含义与选项"><a href="#二、含义与选项" class="headerlink" title="二、含义与选项"></a><strong>二、含义与选项</strong></h2><h3 id="2-1、含义"><a href="#2-1、含义" class="headerlink" title="2.1、含义"></a><strong>2.1、含义</strong></h3><p>显示文件或者基本输入的后几行，默认为后10行。</p>
-<h3 id="2-2、选项"><a href="#2-2、选项" class="headerlink" title="2.2、选项"></a><strong>2.2、选项</strong></h3><p>“-n K”：表示显示文件或者基本输入的后K行。<br>“-f”：表示随着文件或者基本输入内容的增加而增加显示内容。</p>
-<br/>
-参考文献：
-[1]man tail
-]]></content>
-      <categories>
-        <category>计算机操作系统</category>
-        <category>Linux</category>
-      </categories>
-      <tags>
-        <tag>Linux命令</tag>
-      </tags>
   </entry>
   <entry>
     <title>tar命令</title>
@@ -19644,16 +19644,6 @@ text-align: center
       </categories>
   </entry>
   <entry>
-    <title>《Version Control With Git》介绍</title>
-    <url>/blog/2017/03/09/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E4%BB%8B%E7%BB%8D/</url>
-    <content><![CDATA[<p>“Version Control System（VCS）”发展简要：<br>1、“Source Code Control System”，简称“SCCS”<br>2、“Revision Control System”，简称“RCS”<br>3、“Concurrent Version System”，简称“CVS”<br>4、“Subversion”，简称“SVN”<br>5、“BitKeeper”<br>6、“Mercurial”<br>7、“Git”</p>
-]]></content>
-      <categories>
-        <category>生产力工具</category>
-        <category>Git</category>
-      </categories>
-  </entry>
-  <entry>
     <title>《Version Control With Git》Git库的基础数据结构</title>
     <url>/blog/2017/03/29/%E3%80%8AVersion-Control-With-Git%E3%80%8BGit%E5%BA%93%E7%9A%84%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/</url>
     <content><![CDATA[<p>本文介绍Git库的基础数据结构，这是Git得以运转的基础。Git库的基础数据结构根据作用主要可分为“支持存放数据信息的”，“支持存放配置信息的”和“支持存放索引信息的”这3大类。详细描述见表1。</p>
@@ -19714,6 +19704,16 @@ text-align: center
 <br/>
 参考文献：
 [1]https://git-scm.com/book/be/v2/Git-Internals-Packfiles
+]]></content>
+      <categories>
+        <category>生产力工具</category>
+        <category>Git</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>《Version Control With Git》介绍</title>
+    <url>/blog/2017/03/09/%E3%80%8AVersion-Control-With-Git%E3%80%8B%E4%BB%8B%E7%BB%8D/</url>
+    <content><![CDATA[<p>“Version Control System（VCS）”发展简要：<br>1、“Source Code Control System”，简称“SCCS”<br>2、“Revision Control System”，简称“RCS”<br>3、“Concurrent Version System”，简称“CVS”<br>4、“Subversion”，简称“SVN”<br>5、“BitKeeper”<br>6、“Mercurial”<br>7、“Git”</p>
 ]]></content>
       <categories>
         <category>生产力工具</category>
@@ -23727,64 +23727,6 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
       </categories>
   </entry>
   <entry>
-    <title>并发Set</title>
-    <url>/blog/2021/09/29/%E5%B9%B6%E5%8F%91Set/</url>
-    <content><![CDATA[<p>本文介绍并发Set，有几点说明：</p>
-<ul>
-<li>其在Java容器中的划分位置见[1]</li>
-<li>根接口为Set，其内元素允许为<code>NULL</code></li>
-<li>并发Set的常见使用场景不太用到迭代器，故本文对迭代器不作深入叙述</li>
-<li><font color='red'>如果实在不行，可用并发Map实现并发Set的功能，只要将“键值”取为某个特殊值即可</font></li>
-<li>接下来介绍其常见的两个子类：<ul>
-<li>CopyOnWriteArraySet</li>
-<li>SynchronizedSet</li>
-</ul>
-</li>
-</ul>
-<br/>
-
-<p>接下来对具体实现子类的介绍，主要基于以下几个维度：</p>
-<ul>
-<li>是否有界，分为“设计是否有界”和“实际是否有界”，实际有“设计有界，实际有界”，“设计无界，实际无界”和“设计无界，实际有界，可称为假性无界”这3种情况</li>
-<li>底层数据结构基于“数组”，还是“链表”</li>
-<li>实现操作的线程安全策略</li>
-<li>生成的迭代器性质[1]</li>
-</ul>
-<h2 id="一、CopyOnWriteArraySet"><a href="#一、CopyOnWriteArraySet" class="headerlink" title="一、CopyOnWriteArraySet"></a><strong>一、CopyOnWriteArraySet</strong></h2><p><strong>1、核心原理</strong></p>
-<ul>
-<li>基于<code>CopyOnWriteArrayList</code></li>
-<li>有界性与<code>CopyOnWriteArrayList</code>一致</li>
-<li>实现操作的线程安全策略借助于<code>CopyOnWriteArrayList</code></li>
-<li>生成的迭代器就是所基于<code>CopyOnWriteArrayList</code>生成的迭代器</li>
-<li>由于基于<code>CopyOnWriteArrayList</code>，所以其增删改查操作的时间复杂度劣于<code>HashSet</code></li>
-</ul>
-<p><strong>2、构造参数</strong></p>
-<ul>
-<li><code>Collection&lt;? extends E&gt; c</code>：初始化元素来源集合</li>
-</ul>
-<h2 id="二、SynchronizedSet"><a href="#二、SynchronizedSet" class="headerlink" title="二、SynchronizedSet"></a><strong>二、SynchronizedSet</strong></h2><p><code>java.util.Collections</code>类中的内部类。</p>
-<p><strong>1、核心原理</strong></p>
-<ul>
-<li>基于所传入的Set实例，有界性也依赖于它</li>
-<li>使用<code>synchronized</code>实现操作的线程安全，故属于<code>同步容器</code></li>
-<li>生成所传入Set实例的迭代器，故迭代器性质须具体情况具体分析</li>
-</ul>
-<p><strong>2、构造参数</strong></p>
-<ul>
-<li><code>Set&lt;E&gt; s</code>：SynchronizedSet实例所基于的底层Set实例，注意其跟“初始化元素来源集合”不一样，后者在复制后就不再有关联</li>
-<li><code>Object mutex</code>：传入的锁对象</li>
-</ul>
-<br/>
-
-<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="/blog/2021/06/21/Java%E5%AE%B9%E5%99%A8/" title="Java容器">《Java容器》</a></p>
-]]></content>
-      <categories>
-        <category>语言</category>
-        <category>Java</category>
-        <category>Java并发</category>
-      </categories>
-  </entry>
-  <entry>
     <title>并发Queue</title>
     <url>/blog/2021/08/11/%E5%B9%B6%E5%8F%91Queue/</url>
     <content><![CDATA[<p>本文介绍并发Queue，有几点说明：</p>
@@ -24387,6 +24329,103 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
       </categories>
   </entry>
   <entry>
+    <title>并发Set</title>
+    <url>/blog/2021/09/29/%E5%B9%B6%E5%8F%91Set/</url>
+    <content><![CDATA[<p>本文介绍并发Set，有几点说明：</p>
+<ul>
+<li>其在Java容器中的划分位置见[1]</li>
+<li>根接口为Set，其内元素允许为<code>NULL</code></li>
+<li>并发Set的常见使用场景不太用到迭代器，故本文对迭代器不作深入叙述</li>
+<li><font color='red'>如果实在不行，可用并发Map实现并发Set的功能，只要将“键值”取为某个特殊值即可</font></li>
+<li>接下来介绍其常见的两个子类：<ul>
+<li>CopyOnWriteArraySet</li>
+<li>SynchronizedSet</li>
+</ul>
+</li>
+</ul>
+<br/>
+
+<p>接下来对具体实现子类的介绍，主要基于以下几个维度：</p>
+<ul>
+<li>是否有界，分为“设计是否有界”和“实际是否有界”，实际有“设计有界，实际有界”，“设计无界，实际无界”和“设计无界，实际有界，可称为假性无界”这3种情况</li>
+<li>底层数据结构基于“数组”，还是“链表”</li>
+<li>实现操作的线程安全策略</li>
+<li>生成的迭代器性质[1]</li>
+</ul>
+<h2 id="一、CopyOnWriteArraySet"><a href="#一、CopyOnWriteArraySet" class="headerlink" title="一、CopyOnWriteArraySet"></a><strong>一、CopyOnWriteArraySet</strong></h2><p><strong>1、核心原理</strong></p>
+<ul>
+<li>基于<code>CopyOnWriteArrayList</code></li>
+<li>有界性与<code>CopyOnWriteArrayList</code>一致</li>
+<li>实现操作的线程安全策略借助于<code>CopyOnWriteArrayList</code></li>
+<li>生成的迭代器就是所基于<code>CopyOnWriteArrayList</code>生成的迭代器</li>
+<li>由于基于<code>CopyOnWriteArrayList</code>，所以其增删改查操作的时间复杂度劣于<code>HashSet</code></li>
+</ul>
+<p><strong>2、构造参数</strong></p>
+<ul>
+<li><code>Collection&lt;? extends E&gt; c</code>：初始化元素来源集合</li>
+</ul>
+<h2 id="二、SynchronizedSet"><a href="#二、SynchronizedSet" class="headerlink" title="二、SynchronizedSet"></a><strong>二、SynchronizedSet</strong></h2><p><code>java.util.Collections</code>类中的内部类。</p>
+<p><strong>1、核心原理</strong></p>
+<ul>
+<li>基于所传入的Set实例，有界性也依赖于它</li>
+<li>使用<code>synchronized</code>实现操作的线程安全，故属于<code>同步容器</code></li>
+<li>生成所传入Set实例的迭代器，故迭代器性质须具体情况具体分析</li>
+</ul>
+<p><strong>2、构造参数</strong></p>
+<ul>
+<li><code>Set&lt;E&gt; s</code>：SynchronizedSet实例所基于的底层Set实例，注意其跟“初始化元素来源集合”不一样，后者在复制后就不再有关联</li>
+<li><code>Object mutex</code>：传入的锁对象</li>
+</ul>
+<br/>
+
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="/blog/2021/06/21/Java%E5%AE%B9%E5%99%A8/" title="Java容器">《Java容器》</a></p>
+]]></content>
+      <categories>
+        <category>语言</category>
+        <category>Java</category>
+        <category>Java并发</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>开车</title>
+    <url>/blog/2016/04/09/%E5%BC%80%E8%BD%A6/</url>
+    <content><![CDATA[<p>开车主要有4个环节：启动，行驶，停入停车位和停止。</p>
+<h2 id="一、启动"><a href="#一、启动" class="headerlink" title="一、启动"></a><strong>一、启动</strong></h2><ol>
+<li>踩住刹车</li>
+<li>插入钥匙，点火</li>
+<li>挂好档位（从停车档到行驶档）</li>
+<li>松掉刹车</li>
+</ol>
+<h2 id="二、行驶"><a href="#二、行驶" class="headerlink" title="二、行驶"></a><strong>二、行驶</strong></h2><p>主要有以下几方面内容：控制方向盘，估算车身与分道线的距离，估算与前车的距离，判断是否能够变道而不与后来车相撞等。</p>
+<h3 id="2-1、控制方向盘"><a href="#2-1、控制方向盘" class="headerlink" title="2.1、控制方向盘"></a><strong>2.1、控制方向盘</strong></h3><p>为了便于说明，首先对方向盘不同位置进行标记，如图1所示。</p>
+<p>图1</p>
+<p><img src="https://blog.dslztx.top/imgs/20160409-0-1.jpg"></p>
+<p>很明显，方向盘控制模型可以简化为360度内方向盘控制模型，接下来是方向盘控制的几条原则：</p>
+<ul>
+<li>3点和9点是两个主着力点，这两个位置非常关键。左手要么不放，要么放在9点这个位置；同理，右手要么不放，要么就放在3点这个位置。千万注意，这里的3点，6点，9点，12点指代的是方向盘上处于初始状态下的绝对位置，不会随着方向盘的转动而变化。</li>
+<li>方向盘控制的360度范围内，由于生理限制，不可能由双手控制转过180度角度，因而设定“一只手控制180度角度的转动，另外一只手控制另外180度角度的转动”，处于控制状态的手称为“控制手”，处于非控制状态的手称为“辅助手”，由“控制手”发力，“辅助手”只是用来作为安全保障。</li>
+</ul>
+<p>下面是一套确定“控制手”（确定了“控制手”自然就确定了“辅助手”）的逻辑规则：</p>
+<ol>
+<li>在方向盘处于0度，180度，负180度，360度，-360度状态时，确定“控制手”</li>
+<li>当欲从左向右转时，左侧主着力点绑定的手成为“控制手”；当欲从右向左转时，右侧主着力点绑定的手成为“控制手”。比如方向盘处于0度状态时，欲从左向右转，此时9点是主着力点，9点绑定的手是左手，因而左手是“控制手”；当方向盘处于0度状态时，欲从右向左转，此时3点是主着力点，3点绑定的手是右手，因而右手是“控制手”。（当然也可以是另外一套相反的确定“控制手”的逻辑规则：当欲从左向右转时，右侧主着力点绑定的手成为“控制手”；当欲从右向左转时，左侧主着力点绑定的手成为“控制手”）<font color='red'>在实际中，只需要刚开始确定“控制手”，接下来“控制手”的确定会由于生理限制的存在而发生得很自然。</font></li>
+</ol>
+<h3 id="2-2、估算车身与分道线的距离"><a href="#2-2、估算车身与分道线的距离" class="headerlink" title="2.2、估算车身与分道线的距离"></a><strong>2.2、估算车身与分道线的距离</strong></h3><h3 id="2-3、估算与前车的距离"><a href="#2-3、估算与前车的距离" class="headerlink" title="2.3、估算与前车的距离"></a><strong>2.3、估算与前车的距离</strong></h3><h3 id="2-4、判断是否能够变道而不与后来车相撞"><a href="#2-4、判断是否能够变道而不与后来车相撞" class="headerlink" title="2.4、判断是否能够变道而不与后来车相撞"></a><strong>2.4、判断是否能够变道而不与后来车相撞</strong></h3><h2 id="三、停入停车位"><a href="#三、停入停车位" class="headerlink" title="三、停入停车位"></a><strong>三、停入停车位</strong></h2><h2 id="四、停止"><a href="#四、停止" class="headerlink" title="四、停止"></a><strong>四、停止</strong></h2><p>完全是“启动”环节的逆向操作。（注意跟“一、启动”的比照）：</p>
+<ol>
+<li>不要“松掉刹车”，就是“踩住刹车”</li>
+<li>不要“挂好档位（从停车档到行驶档）”，就是“挂好档位（从行驶档到停车档）”</li>
+<li>不要“插入钥匙，点火”，就是“拔出钥匙，熄火”</li>
+<li>不要“踩住刹车”，就是“松掉刹车”</li>
+</ol>
+<br/>
+
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="http://www.autohome.com.cn/use/201203/306279.html">http://www.autohome.com.cn/use/201203/306279.html</a></p>
+]]></content>
+      <categories>
+        <category>杂七杂八</category>
+      </categories>
+  </entry>
+  <entry>
     <title>并发工具类</title>
     <url>/blog/2021/04/25/%E5%B9%B6%E5%8F%91%E5%B7%A5%E5%85%B7%E7%B1%BB/</url>
     <content><![CDATA[<h2 id="一、CountDownLatch"><a href="#一、CountDownLatch" class="headerlink" title="一、CountDownLatch"></a><strong>一、CountDownLatch</strong></h2><h3 id="1-1、语义和使用示例"><a href="#1-1、语义和使用示例" class="headerlink" title="1.1、语义和使用示例"></a><strong>1.1、语义和使用示例</strong></h3><p>对于CountDownLatch实例对象，构造时传入一个计数值<code>int count</code>：</p>
@@ -24554,45 +24593,6 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
         <category>语言</category>
         <category>Java</category>
         <category>Java并发</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>开车</title>
-    <url>/blog/2016/04/09/%E5%BC%80%E8%BD%A6/</url>
-    <content><![CDATA[<p>开车主要有4个环节：启动，行驶，停入停车位和停止。</p>
-<h2 id="一、启动"><a href="#一、启动" class="headerlink" title="一、启动"></a><strong>一、启动</strong></h2><ol>
-<li>踩住刹车</li>
-<li>插入钥匙，点火</li>
-<li>挂好档位（从停车档到行驶档）</li>
-<li>松掉刹车</li>
-</ol>
-<h2 id="二、行驶"><a href="#二、行驶" class="headerlink" title="二、行驶"></a><strong>二、行驶</strong></h2><p>主要有以下几方面内容：控制方向盘，估算车身与分道线的距离，估算与前车的距离，判断是否能够变道而不与后来车相撞等。</p>
-<h3 id="2-1、控制方向盘"><a href="#2-1、控制方向盘" class="headerlink" title="2.1、控制方向盘"></a><strong>2.1、控制方向盘</strong></h3><p>为了便于说明，首先对方向盘不同位置进行标记，如图1所示。</p>
-<p>图1</p>
-<p><img src="https://blog.dslztx.top/imgs/20160409-0-1.jpg"></p>
-<p>很明显，方向盘控制模型可以简化为360度内方向盘控制模型，接下来是方向盘控制的几条原则：</p>
-<ul>
-<li>3点和9点是两个主着力点，这两个位置非常关键。左手要么不放，要么放在9点这个位置；同理，右手要么不放，要么就放在3点这个位置。千万注意，这里的3点，6点，9点，12点指代的是方向盘上处于初始状态下的绝对位置，不会随着方向盘的转动而变化。</li>
-<li>方向盘控制的360度范围内，由于生理限制，不可能由双手控制转过180度角度，因而设定“一只手控制180度角度的转动，另外一只手控制另外180度角度的转动”，处于控制状态的手称为“控制手”，处于非控制状态的手称为“辅助手”，由“控制手”发力，“辅助手”只是用来作为安全保障。</li>
-</ul>
-<p>下面是一套确定“控制手”（确定了“控制手”自然就确定了“辅助手”）的逻辑规则：</p>
-<ol>
-<li>在方向盘处于0度，180度，负180度，360度，-360度状态时，确定“控制手”</li>
-<li>当欲从左向右转时，左侧主着力点绑定的手成为“控制手”；当欲从右向左转时，右侧主着力点绑定的手成为“控制手”。比如方向盘处于0度状态时，欲从左向右转，此时9点是主着力点，9点绑定的手是左手，因而左手是“控制手”；当方向盘处于0度状态时，欲从右向左转，此时3点是主着力点，3点绑定的手是右手，因而右手是“控制手”。（当然也可以是另外一套相反的确定“控制手”的逻辑规则：当欲从左向右转时，右侧主着力点绑定的手成为“控制手”；当欲从右向左转时，左侧主着力点绑定的手成为“控制手”）<font color='red'>在实际中，只需要刚开始确定“控制手”，接下来“控制手”的确定会由于生理限制的存在而发生得很自然。</font></li>
-</ol>
-<h3 id="2-2、估算车身与分道线的距离"><a href="#2-2、估算车身与分道线的距离" class="headerlink" title="2.2、估算车身与分道线的距离"></a><strong>2.2、估算车身与分道线的距离</strong></h3><h3 id="2-3、估算与前车的距离"><a href="#2-3、估算与前车的距离" class="headerlink" title="2.3、估算与前车的距离"></a><strong>2.3、估算与前车的距离</strong></h3><h3 id="2-4、判断是否能够变道而不与后来车相撞"><a href="#2-4、判断是否能够变道而不与后来车相撞" class="headerlink" title="2.4、判断是否能够变道而不与后来车相撞"></a><strong>2.4、判断是否能够变道而不与后来车相撞</strong></h3><h2 id="三、停入停车位"><a href="#三、停入停车位" class="headerlink" title="三、停入停车位"></a><strong>三、停入停车位</strong></h2><h2 id="四、停止"><a href="#四、停止" class="headerlink" title="四、停止"></a><strong>四、停止</strong></h2><p>完全是“启动”环节的逆向操作。（注意跟“一、启动”的比照）：</p>
-<ol>
-<li>不要“松掉刹车”，就是“踩住刹车”</li>
-<li>不要“挂好档位（从停车档到行驶档）”，就是“挂好档位（从行驶档到停车档）”</li>
-<li>不要“插入钥匙，点火”，就是“拔出钥匙，熄火”</li>
-<li>不要“踩住刹车”，就是“松掉刹车”</li>
-</ol>
-<br/>
-
-<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="http://www.autohome.com.cn/use/201203/306279.html">http://www.autohome.com.cn/use/201203/306279.html</a></p>
-]]></content>
-      <categories>
-        <category>杂七杂八</category>
       </categories>
   </entry>
   <entry>
@@ -25049,6 +25049,21 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
       </categories>
   </entry>
   <entry>
+    <title>文档生成脚本语言</title>
+    <url>/blog/2018/07/05/%E6%96%87%E6%A1%A3%E7%94%9F%E6%88%90%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/</url>
+    <content><![CDATA[<h2 id="一、博文HTML"><a href="#一、博文HTML" class="headerlink" title="一、博文HTML"></a><strong>一、博文HTML</strong></h2><p>Markdown。</p>
+<h2 id="二、印刷级别PDF"><a href="#二、印刷级别PDF" class="headerlink" title="二、印刷级别PDF"></a><strong>二、印刷级别PDF</strong></h2><p>LaTeX。</p>
+<h2 id="三、Slide"><a href="#三、Slide" class="headerlink" title="三、Slide"></a><strong>三、Slide</strong></h2><p>基于LaTeX的Beamer。</p>
+<p>备注：<br>较常见的制作Slide的软件有Microsoft PowerPoint，Keynote。</p>
+]]></content>
+      <categories>
+        <category>语言</category>
+      </categories>
+      <tags>
+        <tag>文档生成</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>方法区</title>
     <url>/blog/2022/01/10/%E6%96%B9%E6%B3%95%E5%8C%BA/</url>
     <content><![CDATA[<p>本文默认基于64位的JDK 8（其虚拟机实现是HotSpot），除非特别说明。</p>
@@ -25067,21 +25082,6 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
         <category>Java</category>
         <category>JVM</category>
       </categories>
-  </entry>
-  <entry>
-    <title>文档生成脚本语言</title>
-    <url>/blog/2018/07/05/%E6%96%87%E6%A1%A3%E7%94%9F%E6%88%90%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/</url>
-    <content><![CDATA[<h2 id="一、博文HTML"><a href="#一、博文HTML" class="headerlink" title="一、博文HTML"></a><strong>一、博文HTML</strong></h2><p>Markdown。</p>
-<h2 id="二、印刷级别PDF"><a href="#二、印刷级别PDF" class="headerlink" title="二、印刷级别PDF"></a><strong>二、印刷级别PDF</strong></h2><p>LaTeX。</p>
-<h2 id="三、Slide"><a href="#三、Slide" class="headerlink" title="三、Slide"></a><strong>三、Slide</strong></h2><p>基于LaTeX的Beamer。</p>
-<p>备注：<br>较常见的制作Slide的软件有Microsoft PowerPoint，Keynote。</p>
-]]></content>
-      <categories>
-        <category>语言</category>
-      </categories>
-      <tags>
-        <tag>文档生成</tag>
-      </tags>
   </entry>
   <entry>
     <title>方法参数合法性定义</title>
@@ -26282,6 +26282,164 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
       </tags>
   </entry>
   <entry>
+    <title>符号与英文名称对照表</title>
+    <url>/blog/2017/06/24/%E7%AC%A6%E5%8F%B7%E4%B8%8E%E8%8B%B1%E6%96%87%E5%90%8D%E7%A7%B0%E5%AF%B9%E7%85%A7%E8%A1%A8/</url>
+    <content><![CDATA[<p>在阅读英文文献，查阅英文资料时，经常需要用到“符号”与“英文名称”的对照关系。故整理维护一份“符号与英文名称对照表”，基于的顺序是：按照美式键盘的布局，从上到下，从左到右。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>英文名称</th>
+<th>中文名称</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&#96;</td>
+<td>back quote</td>
+<td>反引号</td>
+</tr>
+<tr>
+<td>~</td>
+<td>tilde</td>
+<td>波浪号</td>
+</tr>
+<tr>
+<td>!</td>
+<td>exclamation mark</td>
+<td>感叹号</td>
+</tr>
+<tr>
+<td>@</td>
+<td>at sign</td>
+<td><code>at</code>符号</td>
+</tr>
+<tr>
+<td>#</td>
+<td>number sign</td>
+<td>井号</td>
+</tr>
+<tr>
+<td>$</td>
+<td>dollar sign</td>
+<td>美元符号</td>
+</tr>
+<tr>
+<td>%</td>
+<td>percent sign</td>
+<td>百分号</td>
+</tr>
+<tr>
+<td>^</td>
+<td>caret</td>
+<td>插入符号</td>
+</tr>
+<tr>
+<td>&amp;</td>
+<td>ampersand</td>
+<td>与符号</td>
+</tr>
+<tr>
+<td>&#42;</td>
+<td>asterisk</td>
+<td>星号</td>
+</tr>
+<tr>
+<td>()</td>
+<td>parenthesis brackets，round brackets</td>
+<td>圆括号</td>
+</tr>
+<tr>
+<td>-</td>
+<td>hyphen</td>
+<td>连字符</td>
+</tr>
+<tr>
+<td>&#95;</td>
+<td>underscore</td>
+<td>下划线</td>
+</tr>
+<tr>
+<td>&#x3D;</td>
+<td>equal sign</td>
+<td>等号</td>
+</tr>
+<tr>
+<td>+</td>
+<td>plus sign</td>
+<td>加号</td>
+</tr>
+<tr>
+<td>[]</td>
+<td>square brackets</td>
+<td>方括号</td>
+</tr>
+<tr>
+<td>{}</td>
+<td>curly brackets，braces</td>
+<td>大括号，花括号</td>
+</tr>
+<tr>
+<td>\</td>
+<td>backslash</td>
+<td>反斜线</td>
+</tr>
+<tr>
+<td>&#124;</td>
+<td>vertical bar</td>
+<td>竖线</td>
+</tr>
+<tr>
+<td>;</td>
+<td>semicolon</td>
+<td>分号</td>
+</tr>
+<tr>
+<td>:</td>
+<td>colon</td>
+<td>冒号</td>
+</tr>
+<tr>
+<td>‘</td>
+<td>single quotation marks</td>
+<td>单引号</td>
+</tr>
+<tr>
+<td>“</td>
+<td>double quotation marks</td>
+<td>双引号</td>
+</tr>
+<tr>
+<td>,</td>
+<td>comma</td>
+<td>逗号</td>
+</tr>
+<tr>
+<td>&lt;&gt;</td>
+<td>angle brackets</td>
+<td>尖括号</td>
+</tr>
+<tr>
+<td>.</td>
+<td>period，full stop</td>
+<td>句点</td>
+</tr>
+<tr>
+<td>&#x2F;</td>
+<td>slash</td>
+<td>正斜线</td>
+</tr>
+<tr>
+<td>?</td>
+<td>question mark</td>
+<td>问号</td>
+</tr>
+</tbody></table>
+]]></content>
+      <categories>
+        <category>杂七杂八</category>
+      </categories>
+  </entry>
+  <entry>
     <title>疫苗接种</title>
     <url>/blog/2018/05/21/%E7%96%AB%E8%8B%97%E6%8E%A5%E7%A7%8D/</url>
     <content><![CDATA[<h2 id="一、疫苗分类-1"><a href="#一、疫苗分类-1" class="headerlink" title="一、疫苗分类[1]"></a><strong>一、疫苗分类[1]</strong></h2><p>第一类疫苗，是指政府免费向公民提供，公民应当依照政府的规定受种的疫苗，包括国家免疫规划确定的疫苗，省、自治区、直辖市人民政府在执行国家免疫规划时增加的疫苗，以及县级以上人民政府或者其卫生主管部门组织的应急接种或者群体性预防接种所使用的疫苗。<br>第二类疫苗，是指由公民自费并且自愿受种的其他疫苗。</p>
@@ -26548,164 +26706,6 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
       <tags>
         <tag>疫苗</tag>
       </tags>
-  </entry>
-  <entry>
-    <title>符号与英文名称对照表</title>
-    <url>/blog/2017/06/24/%E7%AC%A6%E5%8F%B7%E4%B8%8E%E8%8B%B1%E6%96%87%E5%90%8D%E7%A7%B0%E5%AF%B9%E7%85%A7%E8%A1%A8/</url>
-    <content><![CDATA[<p>在阅读英文文献，查阅英文资料时，经常需要用到“符号”与“英文名称”的对照关系。故整理维护一份“符号与英文名称对照表”，基于的顺序是：按照美式键盘的布局，从上到下，从左到右。</p>
-<table>
-<thead>
-<tr>
-<th>符号</th>
-<th>英文名称</th>
-<th>中文名称</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>&#96;</td>
-<td>back quote</td>
-<td>反引号</td>
-</tr>
-<tr>
-<td>~</td>
-<td>tilde</td>
-<td>波浪号</td>
-</tr>
-<tr>
-<td>!</td>
-<td>exclamation mark</td>
-<td>感叹号</td>
-</tr>
-<tr>
-<td>@</td>
-<td>at sign</td>
-<td><code>at</code>符号</td>
-</tr>
-<tr>
-<td>#</td>
-<td>number sign</td>
-<td>井号</td>
-</tr>
-<tr>
-<td>$</td>
-<td>dollar sign</td>
-<td>美元符号</td>
-</tr>
-<tr>
-<td>%</td>
-<td>percent sign</td>
-<td>百分号</td>
-</tr>
-<tr>
-<td>^</td>
-<td>caret</td>
-<td>插入符号</td>
-</tr>
-<tr>
-<td>&amp;</td>
-<td>ampersand</td>
-<td>与符号</td>
-</tr>
-<tr>
-<td>&#42;</td>
-<td>asterisk</td>
-<td>星号</td>
-</tr>
-<tr>
-<td>()</td>
-<td>parenthesis brackets，round brackets</td>
-<td>圆括号</td>
-</tr>
-<tr>
-<td>-</td>
-<td>hyphen</td>
-<td>连字符</td>
-</tr>
-<tr>
-<td>&#95;</td>
-<td>underscore</td>
-<td>下划线</td>
-</tr>
-<tr>
-<td>&#x3D;</td>
-<td>equal sign</td>
-<td>等号</td>
-</tr>
-<tr>
-<td>+</td>
-<td>plus sign</td>
-<td>加号</td>
-</tr>
-<tr>
-<td>[]</td>
-<td>square brackets</td>
-<td>方括号</td>
-</tr>
-<tr>
-<td>{}</td>
-<td>curly brackets，braces</td>
-<td>大括号，花括号</td>
-</tr>
-<tr>
-<td>\</td>
-<td>backslash</td>
-<td>反斜线</td>
-</tr>
-<tr>
-<td>&#124;</td>
-<td>vertical bar</td>
-<td>竖线</td>
-</tr>
-<tr>
-<td>;</td>
-<td>semicolon</td>
-<td>分号</td>
-</tr>
-<tr>
-<td>:</td>
-<td>colon</td>
-<td>冒号</td>
-</tr>
-<tr>
-<td>‘</td>
-<td>single quotation marks</td>
-<td>单引号</td>
-</tr>
-<tr>
-<td>“</td>
-<td>double quotation marks</td>
-<td>双引号</td>
-</tr>
-<tr>
-<td>,</td>
-<td>comma</td>
-<td>逗号</td>
-</tr>
-<tr>
-<td>&lt;&gt;</td>
-<td>angle brackets</td>
-<td>尖括号</td>
-</tr>
-<tr>
-<td>.</td>
-<td>period，full stop</td>
-<td>句点</td>
-</tr>
-<tr>
-<td>&#x2F;</td>
-<td>slash</td>
-<td>正斜线</td>
-</tr>
-<tr>
-<td>?</td>
-<td>question mark</td>
-<td>问号</td>
-</tr>
-</tbody></table>
-]]></content>
-      <categories>
-        <category>杂七杂八</category>
-      </categories>
   </entry>
   <entry>
     <title>终端模拟器中执行命令出现乱码问题解决</title>
@@ -27629,6 +27629,36 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
       </categories>
   </entry>
   <entry>
+    <title>高速缓存一致性</title>
+    <url>/blog/2019/06/09/%E9%AB%98%E7%BA%A7%E7%BC%93%E5%AD%98%E4%B8%80%E8%87%B4%E6%80%A7/</url>
+    <content><![CDATA[<h2 id="一、高速缓存一致性"><a href="#一、高速缓存一致性" class="headerlink" title="一、高速缓存一致性"></a><strong>一、高速缓存一致性</strong></h2><p>在多CPU&#x2F;CPU核环境中，存在不同CPU&#x2F;CPU核内高速缓存数据不一致问题，为解决该问题，引入高速缓存一致性协议，MESI协议是众多高速缓存一致性协议中应用较为广泛的一种，<font color='red'>接下来就基于MESI协议进行叙述</font>，需要注意的是，MESI协议的不同具体实现可能是存在差异的。</p>
+<p>在MESI协议中，同一主存数据块在不同CPU&#x2F;CPU核内高速缓存上对应的Cache Line的状态修改是互相联动的，这免不了引入同步等待阻塞过程，降低了性能，比如“同一主存数据块在CPU&#x2F;CPU核aC，bC，cC内高速缓存上对应的Cache Line分别为aA，bA，cA，状态都为<code>S</code>”场景：</p>
+<ul>
+<li>aC修改aA，发送RW操作信号（失效信号）到内存总线，bC和cC收到该RW操作信号，将bA和cA的状态置为<code>I</code>，并发送ACK信号到内存总线，aC在收到bC和cC的两个ACK信号后，才继续将aA的状态置为<code>M</code>，否则同步等待阻塞</li>
+</ul>
+<p>针对上述问题，引入“写缓冲器”和“失效队列”，化同步为异步，优化性能。针对上述场景，现在的过程如下：</p>
+<ul>
+<li>aC修改aA，并不直接修改aA，而是将修改存入“写缓冲器”，发送RW操作信号（失效信号）到内存总线，此时aC完成该修改操作，继续做其他事情。bC和cC收到该RW操作信号，并不直接将bA和cA的状态置为<code>I</code>，而是将该失效信号存入“失效队列”，并在存入“失效队列”成功后发送ACK信号到内存总线（异步地从“失效队列”取出失效信号，将对应的Cache Line状态置为<code>I</code>），aC在收到bC和cC的两个ACK信号后，才取出“写缓冲器”的修改写入aA，并将aA的状态置为<code>M</code></li>
+</ul>
+<br/>
+
+<p>上述<code>高速缓存-写缓冲器-失效队列</code>+<code>MESI协议</code>机制，仍然会导致“狭义可见性”问题：</p>
+<ul>
+<li>在原始纯粹的多CPU&#x2F;CPU核（内部包含“高速缓存”）机制中，存在“狭义可见性”问题</li>
+<li>在引入MESI协议后，由于不能实时保持同步，故不能避免“狭义可见性”问题</li>
+<li>在引入“写缓冲器”和“失效队列”机制后，他们会额外造成“狭义可见性”问题。比如“bC收到RW操作信号，将该失效信号存入“失效队列”，紧接着读取该Cache Line，该Cache Line的状态仍为<code>S</code>，故而不会重新加载，最终读取到旧值”，“cC收到RW操作信号，将该失效信号存入“失效队列”，然后取出该失效信号并生效，即将Cache Line的状态置为<code>I</code>，紧接着读取该Cache Line，由于该Cache Line的状态为<code>I</code>，重新加载，但是此时aC对aA的修改仍然存放在“写缓冲器”，状态也为<code>S</code>，故最终读取到旧值”</li>
+</ul>
+<h2 id="二、扩展"><a href="#二、扩展" class="headerlink" title="二、扩展"></a><strong>二、扩展</strong></h2><h3 id="2-1、与“可见性”的关系"><a href="#2-1、与“可见性”的关系" class="headerlink" title="2.1、与“可见性”的关系"></a><strong>2.1、与“可见性”的关系</strong></h3><p>如上所述，上述<code>高速缓存-写缓冲器-失效队列</code>+<code>MESI协议</code>机制，“狭义可见性”问题不可避免，只能通过添加合适的内存屏障加以解决。</p>
+<h3 id="2-2、与“原子性”的关系"><a href="#2-2、与“原子性”的关系" class="headerlink" title="2.2、与“原子性”的关系"></a><strong>2.2、与“原子性”的关系</strong></h3><p><font color='red'>MESI协议，只能用来保证多CPU&#x2F;CPU核内的高速缓存一致性，并不能帮助使得汇编指令是原子的</font>。比如“现有CPU核A和B，执行相同的‘自增1’汇编指令C，可分别以AC和BC代指，C所涉及的变量V在Cache Line D上，可分别以AD&#x2F;AV和BD&#x2F;BV代指，假定AV和BV的初始值为0，并发执行AC和BC，由于AD和BD并未被缓存锁定（也没有内存总线锁的锁定，在X86指令架构中，<code>LOCK指令前缀</code>会发出<code>#LOCK</code>信号，即“内存总线锁信号”），因此AC和BC获取得到的AV和BV的值可能都为0，此时AC和BC的执行结果都为1，最终变量V在内存中的值为1，这与AC和BC原子化执行的效果不等价，在整个过程中，MESI协议正常工作但是并没有帮助使得AC和BC的执行是原子的，否则AC和BC的执行结果应该是1&#x2F;2或者2&#x2F;1”。</p>
+<br/>
+
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="https://blog.csdn.net/qq_30055391/article/details/84892936">https://blog.csdn.net/qq_30055391/article/details/84892936</a><br>[2]<a href="https://stackoverflow.com/questions/29880015/lock-prefix-vs-mesi-protocol">https://stackoverflow.com/questions/29880015/lock-prefix-vs-mesi-protocol</a><br>[3]<a href="https://zhuanlan.zhihu.com/p/146374416">https://zhuanlan.zhihu.com/p/146374416</a><br>[4]<a href="https://juejin.im/post/6844903927654121486">https://juejin.im/post/6844903927654121486</a></p>
+]]></content>
+      <categories>
+        <category>计算机组成原理</category>
+      </categories>
+  </entry>
+  <entry>
     <title>高速缓存</title>
     <url>/blog/2019/06/07/%E9%AB%98%E9%80%9F%E7%BC%93%E5%AD%98/</url>
     <content><![CDATA[<p>高速缓存，英文名为“CPU Cache”，下面可简称缓存&#x2F;Cache。</p>
@@ -27667,36 +27697,6 @@ Google中通过`markdown slide`或者`markdown ppt`关键词搜索得到上述�
 <br/>
 
 <h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]CSAPP：《Computer Systems: A Programmer’s Perspective》<br>[2]<a href="http://www.ssdfans.com/blog/2018/07/27/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAcache%E5%86%99%E7%AD%96%E7%95%A5/">http://www.ssdfans.com/blog/2018/07/27/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAcache%E5%86%99%E7%AD%96%E7%95%A5/</a><br>[3]<a href="https://blog.csdn.net/hs794502825/article/details/37937949">https://blog.csdn.net/hs794502825/article/details/37937949</a><br>[4]<a href="https://blog.csdn.net/dongyanxia1000/article/details/53392315">https://blog.csdn.net/dongyanxia1000/article/details/53392315</a><br>[5]<a href="https://blog.csdn.net/dark5669/article/details/53895744">https://blog.csdn.net/dark5669/article/details/53895744</a><br>[6]<a href="https://blog.csdn.net/Move_now/article/details/68488996">https://blog.csdn.net/Move_now/article/details/68488996</a></p>
-]]></content>
-      <categories>
-        <category>计算机组成原理</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>高速缓存一致性</title>
-    <url>/blog/2019/06/09/%E9%AB%98%E7%BA%A7%E7%BC%93%E5%AD%98%E4%B8%80%E8%87%B4%E6%80%A7/</url>
-    <content><![CDATA[<h2 id="一、高速缓存一致性"><a href="#一、高速缓存一致性" class="headerlink" title="一、高速缓存一致性"></a><strong>一、高速缓存一致性</strong></h2><p>在多CPU&#x2F;CPU核环境中，存在不同CPU&#x2F;CPU核内高速缓存数据不一致问题，为解决该问题，引入高速缓存一致性协议，MESI协议是众多高速缓存一致性协议中应用较为广泛的一种，<font color='red'>接下来就基于MESI协议进行叙述</font>，需要注意的是，MESI协议的不同具体实现可能是存在差异的。</p>
-<p>在MESI协议中，同一主存数据块在不同CPU&#x2F;CPU核内高速缓存上对应的Cache Line的状态修改是互相联动的，这免不了引入同步等待阻塞过程，降低了性能，比如“同一主存数据块在CPU&#x2F;CPU核aC，bC，cC内高速缓存上对应的Cache Line分别为aA，bA，cA，状态都为<code>S</code>”场景：</p>
-<ul>
-<li>aC修改aA，发送RW操作信号（失效信号）到内存总线，bC和cC收到该RW操作信号，将bA和cA的状态置为<code>I</code>，并发送ACK信号到内存总线，aC在收到bC和cC的两个ACK信号后，才继续将aA的状态置为<code>M</code>，否则同步等待阻塞</li>
-</ul>
-<p>针对上述问题，引入“写缓冲器”和“失效队列”，化同步为异步，优化性能。针对上述场景，现在的过程如下：</p>
-<ul>
-<li>aC修改aA，并不直接修改aA，而是将修改存入“写缓冲器”，发送RW操作信号（失效信号）到内存总线，此时aC完成该修改操作，继续做其他事情。bC和cC收到该RW操作信号，并不直接将bA和cA的状态置为<code>I</code>，而是将该失效信号存入“失效队列”，并在存入“失效队列”成功后发送ACK信号到内存总线（异步地从“失效队列”取出失效信号，将对应的Cache Line状态置为<code>I</code>），aC在收到bC和cC的两个ACK信号后，才取出“写缓冲器”的修改写入aA，并将aA的状态置为<code>M</code></li>
-</ul>
-<br/>
-
-<p>上述<code>高速缓存-写缓冲器-失效队列</code>+<code>MESI协议</code>机制，仍然会导致“狭义可见性”问题：</p>
-<ul>
-<li>在原始纯粹的多CPU&#x2F;CPU核（内部包含“高速缓存”）机制中，存在“狭义可见性”问题</li>
-<li>在引入MESI协议后，由于不能实时保持同步，故不能避免“狭义可见性”问题</li>
-<li>在引入“写缓冲器”和“失效队列”机制后，他们会额外造成“狭义可见性”问题。比如“bC收到RW操作信号，将该失效信号存入“失效队列”，紧接着读取该Cache Line，该Cache Line的状态仍为<code>S</code>，故而不会重新加载，最终读取到旧值”，“cC收到RW操作信号，将该失效信号存入“失效队列”，然后取出该失效信号并生效，即将Cache Line的状态置为<code>I</code>，紧接着读取该Cache Line，由于该Cache Line的状态为<code>I</code>，重新加载，但是此时aC对aA的修改仍然存放在“写缓冲器”，状态也为<code>S</code>，故最终读取到旧值”</li>
-</ul>
-<h2 id="二、扩展"><a href="#二、扩展" class="headerlink" title="二、扩展"></a><strong>二、扩展</strong></h2><h3 id="2-1、与“可见性”的关系"><a href="#2-1、与“可见性”的关系" class="headerlink" title="2.1、与“可见性”的关系"></a><strong>2.1、与“可见性”的关系</strong></h3><p>如上所述，上述<code>高速缓存-写缓冲器-失效队列</code>+<code>MESI协议</code>机制，“狭义可见性”问题不可避免，只能通过添加合适的内存屏障加以解决。</p>
-<h3 id="2-2、与“原子性”的关系"><a href="#2-2、与“原子性”的关系" class="headerlink" title="2.2、与“原子性”的关系"></a><strong>2.2、与“原子性”的关系</strong></h3><p><font color='red'>MESI协议，只能用来保证多CPU&#x2F;CPU核内的高速缓存一致性，并不能帮助使得汇编指令是原子的</font>。比如“现有CPU核A和B，执行相同的‘自增1’汇编指令C，可分别以AC和BC代指，C所涉及的变量V在Cache Line D上，可分别以AD&#x2F;AV和BD&#x2F;BV代指，假定AV和BV的初始值为0，并发执行AC和BC，由于AD和BD并未被缓存锁定（也没有内存总线锁的锁定，在X86指令架构中，<code>LOCK指令前缀</code>会发出<code>#LOCK</code>信号，即“内存总线锁信号”），因此AC和BC获取得到的AV和BV的值可能都为0，此时AC和BC的执行结果都为1，最终变量V在内存中的值为1，这与AC和BC原子化执行的效果不等价，在整个过程中，MESI协议正常工作但是并没有帮助使得AC和BC的执行是原子的，否则AC和BC的执行结果应该是1&#x2F;2或者2&#x2F;1”。</p>
-<br/>
-
-<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a><strong>参考文献</strong></h2><p>[1]<a href="https://blog.csdn.net/qq_30055391/article/details/84892936">https://blog.csdn.net/qq_30055391/article/details/84892936</a><br>[2]<a href="https://stackoverflow.com/questions/29880015/lock-prefix-vs-mesi-protocol">https://stackoverflow.com/questions/29880015/lock-prefix-vs-mesi-protocol</a><br>[3]<a href="https://zhuanlan.zhihu.com/p/146374416">https://zhuanlan.zhihu.com/p/146374416</a><br>[4]<a href="https://juejin.im/post/6844903927654121486">https://juejin.im/post/6844903927654121486</a></p>
 ]]></content>
       <categories>
         <category>计算机组成原理</category>
