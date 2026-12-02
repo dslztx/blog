@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 8.1.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/blog/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/blog/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/blog/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/blog/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/blog/css/main.css">
+
+
+<link rel="stylesheet" href="/blog/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"dslztx.github.io","root":"/blog/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="HTTP&#x2F;1.0是1996年正式标准化的初代商用HTTP协议（RFC1945），告别了极简的HTTP&#x2F;0.9原型，奠定了现代HTTP协议的基础规范，是第一个被广泛普及的HTTP版本。 一、选用的传输层协议选用的传输层协议：TCP协议。 二、报文格式首先介绍“连接”和“报文”二层模型：  HTTP&#x2F;1.0连接：所有数据都在HTTP&#x2F;1.0连接上传输，HTTP&amp;">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HTTP#1.0协议">
+<meta property="og:url" content="https://dslztx.github.io/blog/2026/07/06/HTTP-1.0/index.html">
+<meta property="og:site_name" content="dslztx">
+<meta property="og:description" content="HTTP&#x2F;1.0是1996年正式标准化的初代商用HTTP协议（RFC1945），告别了极简的HTTP&#x2F;0.9原型，奠定了现代HTTP协议的基础规范，是第一个被广泛普及的HTTP版本。 一、选用的传输层协议选用的传输层协议：TCP协议。 二、报文格式首先介绍“连接”和“报文”二层模型：  HTTP&#x2F;1.0连接：所有数据都在HTTP&#x2F;1.0连接上传输，HTTP&amp;">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.dslztx.top/imgs/20260706-1-1.svg">
+<meta property="article:published_time" content="2026-07-06T09:12:35.000Z">
+<meta property="article:modified_time" content="2026-12-02T03:04:03.999Z">
+<meta property="article:author" content="dslztx">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.dslztx.top/imgs/20260706-1-1.svg">
+
+<link rel="canonical" href="https://dslztx.github.io/blog/2026/07/06/HTTP-1.0/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>HTTP#1.0协议 | dslztx</title>
+  
+
+
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?49fef4ace861beab604aeacea5240e39";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/blog/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">dslztx</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/blog/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/blog/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/blog/categories/" rel="section"><i class="fa fa-th fa-fw"></i>专题</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://dslztx.github.io/blog/2026/07/06/HTTP-1.0/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/blog/images/head.png">
+      <meta itemprop="name" content="dslztx">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="dslztx">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          HTTP#1.0协议
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-07-06 17:12:35" itemprop="dateCreated datePublished" datetime="2026-07-06T17:12:35+08:00">2026-07-06</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-02 11:04:03" itemprop="dateModified" datetime="2026-12-02T11:04:03+08:00">2026-12-02</time>
+              </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">专题于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/blog/categories/%E7%BD%91%E7%BB%9C%E5%8E%9F%E7%90%86/" itemprop="url" rel="index"><span itemprop="name">网络原理</span></a>
+                </span>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus：</span>
+    
+    <a title="disqus" href="/blog/2026/07/06/HTTP-1.0/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2026/07/06/HTTP-1.0/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>HTTP&#x2F;1.0是1996年正式标准化的初代商用HTTP协议（RFC1945），告别了极简的HTTP&#x2F;0.9原型，奠定了现代HTTP协议的基础规范，是第一个被广泛普及的HTTP版本。</p>
+<h2 id="一、选用的传输层协议"><a href="#一、选用的传输层协议" class="headerlink" title="一、选用的传输层协议"></a><strong>一、选用的传输层协议</strong></h2><p>选用的传输层协议：TCP协议。</p>
+<h2 id="二、报文格式"><a href="#二、报文格式" class="headerlink" title="二、报文格式"></a><strong>二、报文格式</strong></h2><p>首先介绍“连接”和“报文”二层模型：</p>
+<ol>
+<li>HTTP&#x2F;1.0连接：所有数据都在HTTP&#x2F;1.0连接上传输，HTTP&#x2F;1.0连接底层是TCP连接</li>
+<li>HTTP&#x2F;1.0报文：文本协议格式</li>
+</ol>
+<p>HTTP&#x2F;1.0文本协议格式具体如下：</p>
+<ul>
+<li>首部（Header）：ASCII文本</li>
+<li>载荷（Payload）：跟载荷类型有关，比如“HTML文本”，“TEXT文本”，“二进制字节流”等</li>
+</ul>
+<h3 id="2-1、请求报文格式"><a href="#2-1、请求报文格式" class="headerlink" title="2.1、请求报文格式"></a><strong>2.1、请求报文格式</strong></h3><p>整体结构 &#x3D; 首部（请求行+请求头域+空行） + 可选载荷（请求体）。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">请求行\r\n</span><br><span class="line">请求头Key: Value\r\n</span><br><span class="line">请求头Key: Value\r\n</span><br><span class="line">\r\n</span><br><span class="line">请求体</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-1-1、首部"><a href="#2-1-1、首部" class="headerlink" title="2.1.1、首部"></a><strong>2.1.1、首部</strong></h4><h5 id="2-1-1-1、请求行"><a href="#2-1-1-1、请求行" class="headerlink" title="2.1.1.1、请求行"></a><strong>2.1.1.1、请求行</strong></h5><p>格式：<code>方法 资源路径 协议版本\r\n</code>。</p>
+<p>固定三段，空格分隔：</p>
+<ul>
+<li>方法：GET&#x2F;POST&#x2F;HEAD（HTTP&#x2F;1.0仅支持这3种）<ul>
+<li>GET：获取资源，参数放URL，无请求体</li>
+<li>POST：提交数据，参数放请求体，有请求体</li>
+<li>HEAD：轻量化GET（对于响应，只需要响应头，不需要响应体），获取资源，参数放URL，无请求体</li>
+</ul>
+</li>
+<li>资源路径：不带域名的资源路径</li>
+<li>协议版本：固定HTTP&#x2F;1.0</li>
+</ul>
+<p>示例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">POST /login HTTP/1.0</span><br></pre></td></tr></table></figure>
+
+<h5 id="2-1-1-2、请求头域"><a href="#2-1-1-2、请求头域" class="headerlink" title="2.1.1.2、请求头域"></a><strong>2.1.1.2、请求头域</strong></h5><p>格式：多行键值对——<code>Key: Value</code>。</p>
+<p>HTTP&#x2F;1.0常用请求头：</p>
+<ul>
+<li>User-Agent：告知服务器客户端的软件名称、版本等信息</li>
+<li>Content-Length：在POST请求中，告知请求体的字节大小，这对于服务器正确接收和理解请求数据至关重要</li>
+<li>Content-Type：在POST请求中，告知服务器请求体中数据的类型、字符编码等，比如<code>Content-Type: text/html; charset=utf-8</code>，<code>Content-Type: image/jpeg</code>，<code>Content-Type: application/octet-stream</code>等</li>
+<li>Content-Encoding：在POST请求中，告知服务器请求体的压缩格式</li>
+</ul>
+<p>示例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">User-Agent: Mozilla/3.0</span><br><span class="line">Content-Type: application/x-www-form-urlencoded</span><br><span class="line">Content-Length: 25</span><br><span class="line">Content-Encoding: x-gzip</span><br></pre></td></tr></table></figure>
+
+<h5 id="2-1-1-3、空行"><a href="#2-1-1-3、空行" class="headerlink" title="2.1.1.3、空行"></a><strong>2.1.1.3、空行</strong></h5><p>单独一行<code>\r\n</code>，标志请求头结束，后面是请求体。</p>
+<h4 id="2-1-2-可选载荷（请求体）"><a href="#2-1-2-可选载荷（请求体）" class="headerlink" title="2.1.2. 可选载荷（请求体）"></a><strong>2.1.2. 可选载荷（请求体）</strong></h4><p><code>GET</code>和<code>HEAD</code>方法无请求体，<code>POST</code>方法有请求体。</p>
+<p>请求体是纯粹的二进制字节流，由<code>Content-Type</code>和<code>Content-Encoding</code>共同决定，比如：</p>
+<ul>
+<li><code>Content-Type: application/octet-stream</code> &amp;&amp; <code>Content-Encoding: x-gzip</code>：原文是字节流，再经过x-gzip压缩得到请求体字节流</li>
+<li><code>Content-Type: text/plain; charset=utf-8</code>：原文是纯文本，以“utf-8”字符编码提取得到请求体字节流</li>
+</ul>
+<p>完整HTTP&#x2F;1.0 POST请求示例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">POST /login HTTP/1.0</span><br><span class="line">User-Agent: Mozilla/3.0</span><br><span class="line">Content-Type: application/x-www-form-urlencoded</span><br><span class="line">Content-Length: 30</span><br><span class="line"></span><br><span class="line">username=admin&amp;password=123456</span><br></pre></td></tr></table></figure>
+
+<p>完整HTTP&#x2F;1.0 GET请求示例（无请求体）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">GET /index.html?name=test HTTP/1.0</span><br><span class="line">User-Agent: Mozilla/3.0</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-2、响应报文格式"><a href="#2-2、响应报文格式" class="headerlink" title="2.2、响应报文格式"></a><strong>2.2、响应报文格式</strong></h3><p>结构 &#x3D; 首部（状态行+响应头域+空行） + 可选载荷（响应体）</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">状态行\r\n</span><br><span class="line">响应头Key: Value\r\n</span><br><span class="line">响应头Key: Value\r\n</span><br><span class="line">\r\n</span><br><span class="line">响应体</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-2-1-首部"><a href="#2-2-1-首部" class="headerlink" title="2.2.1. 首部"></a><strong>2.2.1. 首部</strong></h4><h5 id="2-2-1-1、状态行"><a href="#2-2-1-1、状态行" class="headerlink" title="2.2.1.1、状态行"></a><strong>2.2.1.1、状态行</strong></h5><p>格式：<code>协议版本 状态码 状态原因短语\r\n</code></p>
+<p>固定三段，空格分隔：</p>
+<ul>
+<li>协议版本：固定HTTP&#x2F;1.0</li>
+<li>状态码：告知请求结果状态，常见的有：<ul>
+<li>200：成功</li>
+<li>302：重定向</li>
+<li>404：找不到资源</li>
+<li>500：服务异常</li>
+</ul>
+</li>
+<li>状态原因短语：对状态码的简要介绍，对人友好，程序无需关注，可以自定义，但RFC协议里有建议的状态原因短语</li>
+</ul>
+<p>示例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">HTTP/1.0 200 OK</span><br><span class="line">HTTP/1.0 302 Moved Temporarily</span><br><span class="line">HTTP/1.0 404 Not Found</span><br><span class="line">HTTP/1.0 500 Internal Server Error</span><br></pre></td></tr></table></figure>
+
+<h5 id="2-2-1-2、响应头域"><a href="#2-2-1-2、响应头域" class="headerlink" title="2.2.1.2、响应头域"></a><strong>2.2.1.2、响应头域</strong></h5><p>格式：多行键值对——<code>Key: Value</code>。</p>
+<p>HTTP&#x2F;1.0常用响应头：</p>
+<ul>
+<li>Date: 服务器报文生成UTC时间</li>
+<li>Server: 服务器软件信息</li>
+<li>Content-Length：告知响应体的字节大小，这对于客户端正确接收和理解响应数据至关重要。跟请求头中的“Content-Length”语义一致，只不过换了角色</li>
+<li>Content-Type：告知客户端响应体中数据的类型、字符编码等，比如<code>Content-Type: text/html; charset=utf-8</code>，<code>Content-Type: image/jpeg</code>，<code>Content-Type: application/octet-stream</code>等。跟请求头中的“Content-Type”语义一致，只不过换了角色</li>
+<li>Content-Encoding：告知客户端响应体的压缩格式。跟请求头中的“Content-Encoding”语义一致，只不过换了角色</li>
+</ul>
+<p>示例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Date: Tue, 03 Jun 2025 09:10:00 GMT</span><br><span class="line">Server: Apache/1.3</span><br><span class="line">Content-Type: text/html</span><br><span class="line">Content-Length: 26</span><br></pre></td></tr></table></figure>
+
+<h5 id="2-2-1-3、空行"><a href="#2-2-1-3、空行" class="headerlink" title="2.2.1.3、空行"></a><strong>2.2.1.3、空行</strong></h5><p>单独一行<code>\r\n</code>，标志响应头结束，后面是响应体。</p>
+<h4 id="2-2-2、可选载荷（响应体）"><a href="#2-2-2、可选载荷（响应体）" class="headerlink" title="2.2.2、可选载荷（响应体）"></a><strong>2.2.2、可选载荷（响应体）</strong></h4><p>响应体，服务器返回的真实数据：HTML、图片、文件等。</p>
+<p>响应体是纯粹的二进制字节流，由<code>Content-Type</code>和<code>Content-Encoding</code>共同决定，比如：</p>
+<ul>
+<li><code>Content-Type: application/octet-stream</code> &amp;&amp; <code>Content-Encoding: x-gzip</code>：原文是字节流，再经过x-gzip压缩得到响应体字节流</li>
+<li><code>Content-Type: text/plain; charset=utf-8</code>：原文是纯文本，以“utf-8”字符编码提取得到响应体字节流</li>
+</ul>
+<p>完整HTTP&#x2F;1.0响应体示例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">HTTP/1.0 200 OK</span><br><span class="line">Content-Type: text/html</span><br><span class="line">Content-Length: 52</span><br><span class="line">Date: Tue, 01 Jun 2026 02:00:00 GMT</span><br><span class="line"></span><br><span class="line">&lt;html&gt;</span><br><span class="line">&lt;body&gt;</span><br><span class="line">&lt;h1&gt;Hello Http1.0&lt;/h1&gt;</span><br><span class="line">&lt;/body&gt;</span><br><span class="line">&lt;/html&gt;</span><br></pre></td></tr></table></figure>
+
+<h2 id="三、HTTP事务"><a href="#三、HTTP事务" class="headerlink" title="三、HTTP事务"></a><strong>三、HTTP事务</strong></h2><p>在HTTP&#x2F;1.0，只有一个HTTP事务——“业务事务”。</p>
+<p>接下来介绍业务事务：</p>
+<ol>
+<li>业务事务：客户端发起请求（由请求报文构成）、服务器进行响应（由响应报文构成）</li>
+<li>生命周期：交谈级</li>
+<li>传输载体：<code>传输载体生命周期要求大于等于业务事务 + 内部请求响应关联通过“有序发送接收”实现 + 为简单健壮设计故 -&gt; 最终要求传输载体生命周期须跟该事务一致都为交谈级</code>，最后选用HTTP&#x2F;1.0短连接（<font color='red'>即TCP短连接，TCP连接默认是长连接，这里是特殊的存在</font>）方案，即：HTTP&#x2F;1.0短连接上载且只承载一个业务事务，伴随该事务结束该连接关闭</li>
+<li>请求响应关联<ul>
+<li>内部：有序发送接收</li>
+<li><code>业务事务</code>之间：不同HTTP&#x2F;1.0连接</li>
+</ul>
+</li>
+</ol>
+<p>性能：</p>
+<ol>
+<li>客户端服务器会话有N个业务事务，需要N条HTTP&#x2F;1.0连接，最终：会话最多HTTP&#x2F;1.0连接数量 &#x3D; 顺时最多HTTP业务事务数量</li>
+<li>单次业务事务RT &#x3D; 单次业务事务本身RT + HTTP&#x2F;1.0连接建立RT</li>
+</ol>
+<h2 id="四、通信时序"><a href="#四、通信时序" class="headerlink" title="四、通信时序"></a><strong>四、通信时序</strong></h2><p>通信时序：</p>
+<ol>
+<li>HTTP&#x2F;1.0连接建立时机：业务事务客户端每次请求建立新的HTTP&#x2F;1.0连接</li>
+<li>HTTP&#x2F;1.0连接关闭条件：<ul>
+<li>正常关闭：<ul>
+<li>服务器一旦响应完成，则立即关闭HTTP&#x2F;1.0连接，体现HTTP&#x2F;1.0连接是短连接</li>
+</ul>
+</li>
+<li>异常关闭<ul>
+<li>HTTP&#x2F;1.0会话出现严重故障，比如“协议解析失败（例如请求体&#x2F;响应体长度与<code>Content-Length</code>头不匹配）”，“服务器拒绝响应”</li>
+<li>TCP连接因网络故障等原因直接关闭</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>时序图见下图1</li>
+</ol>
+<p>图1</p>
+<p><img src="https://blog.dslztx.top/imgs/20260706-1-1.svg"></p>
+<h2 id="五、实验"><a href="#五、实验" class="headerlink" title="五、实验"></a><strong>五、实验</strong></h2><p>Web服务使用<a target="_blank" rel="noopener" href="https://github.com/dslztx/blog-material/tree/master/http/web.py">这个</a>。</p>
+<h3 id="5-1、GET请求"><a href="#5-1、GET请求" class="headerlink" title="5.1、GET请求"></a><strong>5.1、GET请求</strong></h3><p>见“<a target="_blank" rel="noopener" href="https://github.com/dslztx/blog-material/tree/master/http/http%231.0/get">Get实验</a>”。</p>
+<h3 id="5-2、POST请求"><a href="#5-2、POST请求" class="headerlink" title="5.2、POST请求"></a><strong>5.2、POST请求</strong></h3><p>见“<a target="_blank" rel="noopener" href="https://github.com/dslztx/blog-material/tree/master/http/http%231.0/post">Post实验</a>”。</p>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>您的支持将鼓励我继续分享！</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    打赏
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/blog/images/wechatpay.jpg" alt="dslztx 微信支付">
+        <p>微信支付</p>
+      </div>
+
+  </div>
+</div>
+
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>本文作者： </strong>dslztx
+  </li>
+  <li class="post-copyright-link">
+    <strong>本文链接：</strong>
+    <a href="https://dslztx.github.io/blog/2026/07/06/HTTP-1.0/" title="HTTP#1.0协议">https://dslztx.github.io/blog/2026/07/06/HTTP-1.0/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/blog/2026/06/01/%E5%9F%BA%E4%BA%8ETransformer%E5%AE%9E%E7%8E%B0%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" rel="prev" title="基于Transformer实现大语言模型">
+      <i class="fa fa-chevron-left"></i> 基于Transformer实现大语言模型
+    </a></div>
+      <div class="post-nav-item">
+    <a href="/blog/2026/11/26/Go-vs-Java/" rel="next" title="Go vs Java">
+      Go vs Java <i class="fa fa-chevron-right"></i>
+    </a></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+    
+  <div class="comments">
+    <div id="disqus_thread">
+      <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+    </div>
+  </div>
+  
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E9%80%89%E7%94%A8%E7%9A%84%E4%BC%A0%E8%BE%93%E5%B1%82%E5%8D%8F%E8%AE%AE"><span class="nav-text">一、选用的传输层协议</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%8A%A5%E6%96%87%E6%A0%BC%E5%BC%8F"><span class="nav-text">二、报文格式</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1%E3%80%81%E8%AF%B7%E6%B1%82%E6%8A%A5%E6%96%87%E6%A0%BC%E5%BC%8F"><span class="nav-text">2.1、请求报文格式</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#2-1-1%E3%80%81%E9%A6%96%E9%83%A8"><span class="nav-text">2.1.1、首部</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#2-1-1-1%E3%80%81%E8%AF%B7%E6%B1%82%E8%A1%8C"><span class="nav-text">2.1.1.1、请求行</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2-1-1-2%E3%80%81%E8%AF%B7%E6%B1%82%E5%A4%B4%E5%9F%9F"><span class="nav-text">2.1.1.2、请求头域</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2-1-1-3%E3%80%81%E7%A9%BA%E8%A1%8C"><span class="nav-text">2.1.1.3、空行</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2-1-2-%E5%8F%AF%E9%80%89%E8%BD%BD%E8%8D%B7%EF%BC%88%E8%AF%B7%E6%B1%82%E4%BD%93%EF%BC%89"><span class="nav-text">2.1.2. 可选载荷（请求体）</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2%E3%80%81%E5%93%8D%E5%BA%94%E6%8A%A5%E6%96%87%E6%A0%BC%E5%BC%8F"><span class="nav-text">2.2、响应报文格式</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#2-2-1-%E9%A6%96%E9%83%A8"><span class="nav-text">2.2.1. 首部</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#2-2-1-1%E3%80%81%E7%8A%B6%E6%80%81%E8%A1%8C"><span class="nav-text">2.2.1.1、状态行</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2-2-1-2%E3%80%81%E5%93%8D%E5%BA%94%E5%A4%B4%E5%9F%9F"><span class="nav-text">2.2.1.2、响应头域</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2-2-1-3%E3%80%81%E7%A9%BA%E8%A1%8C"><span class="nav-text">2.2.1.3、空行</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2-2-2%E3%80%81%E5%8F%AF%E9%80%89%E8%BD%BD%E8%8D%B7%EF%BC%88%E5%93%8D%E5%BA%94%E4%BD%93%EF%BC%89"><span class="nav-text">2.2.2、可选载荷（响应体）</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81HTTP%E4%BA%8B%E5%8A%A1"><span class="nav-text">三、HTTP事务</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E9%80%9A%E4%BF%A1%E6%97%B6%E5%BA%8F"><span class="nav-text">四、通信时序</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%AE%9E%E9%AA%8C"><span class="nav-text">五、实验</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1%E3%80%81GET%E8%AF%B7%E6%B1%82"><span class="nav-text">5.1、GET请求</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-2%E3%80%81POST%E8%AF%B7%E6%B1%82"><span class="nav-text">5.2、POST请求</span></a></li></ol></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="dslztx"
+      src="/blog/images/head.png">
+  <p class="site-author-name" itemprop="name">dslztx</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/blog/archives">
+          <span class="site-state-item-count">341</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/blog/categories/">
+          
+        <span class="site-state-item-count">53</span>
+        <span class="site-state-item-name">专题</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">38</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/blog/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">dslztx</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/blog/lib/anime.min.js"></script>
+  <script src="/blog/lib/velocity/velocity.min.js"></script>
+  <script src="/blog/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/blog/js/utils.js"></script>
+
+<script src="/blog/js/motion.js"></script>
+
+
+<script src="/blog/js/schemes/pisces.js"></script>
+
+
+<script src="/blog/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/blog/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+<script>
+  function loadCount() {
+    var d = document, s = d.createElement('script');
+    s.src = 'https://httpsdslztxgithubioblog.disqus.com/count.js';
+    s.id = 'dsq-count-scr';
+    (d.head || d.body).appendChild(s);
+  }
+  // defer loading until the whole page loading is completed
+  window.addEventListener('load', loadCount, false);
+</script>
+<script>
+  var disqus_config = function() {
+    this.page.url = "https://dslztx.github.io/blog/2026/07/06/HTTP-1.0/";
+    this.page.identifier = "2026/07/06/HTTP-1.0/";
+    this.page.title = "HTTP#1.0协议";
+    };
+  NexT.utils.loadComments(document.querySelector('#disqus_thread'), () => {
+    if (window.DISQUS) {
+      DISQUS.reset({
+        reload: true,
+        config: disqus_config
+      });
+    } else {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://httpsdslztxgithubioblog.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', '' + +new Date());
+      (d.head || d.body).appendChild(s);
+    }
+  });
+</script>
+
+</body>
+</html>
